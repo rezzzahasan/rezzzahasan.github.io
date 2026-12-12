@@ -1,175 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Reza Hasan portfolio</title>
-  <meta name="claude:search" content="A personal portfolio page for a data analyst and web developer. It shows a profile card with links, work experience, projects, skills and certificates in one clean mobile-friendly column. Similar to a link-in-bio page combined with a résumé." />
-  <meta name="description" content="Muhammad Reza Hasan — Data Analyst & Visualization intern at Telkom Indonesia and web developer." />
+  <meta name="claude:search" content="A playful link-in-bio portfolio for a data analyst and web developer, styled like a design-tool canvas. It has a dotted grid background, a headline in a selection box, a swinging ID card on a lanyard, a dark featured card and colourful folder cards that open project lists. Similar to a Linktree page mixed with a Figma canvas." />
+  <meta name="description" content="Muhammad Reza Hasan — Data Analyst & Visualization intern di Telkom Indonesia dan web developer." />
   <link rel="icon" href="img/profile.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main>
-    <!-- Profile -->
-    <header class="card hero">
-      <svg class="cover" viewBox="0 0 640 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="640" height="180" class="c-bg" />
-        <g class="c-bars">
-          <rect x="24" y="112" width="34" height="68" rx="6" />
-          <rect x="70" y="88" width="34" height="92" rx="6" />
-          <rect x="116" y="100" width="34" height="80" rx="6" />
-          <rect x="162" y="64" width="34" height="116" rx="6" />
-          <rect x="208" y="76" width="34" height="104" rx="6" />
-          <rect x="254" y="44" width="34" height="136" rx="6" />
-          <rect x="300" y="58" width="34" height="122" rx="6" />
-          <rect x="346" y="30" width="34" height="150" rx="6" />
-          <rect x="392" y="50" width="34" height="130" rx="6" />
-          <rect x="438" y="22" width="34" height="158" rx="6" />
-          <rect x="484" y="38" width="34" height="142" rx="6" />
-          <rect x="530" y="14" width="34" height="166" rx="6" />
-          <rect x="576" y="26" width="34" height="154" rx="6" />
-        </g>
-        <polyline class="c-line" points="41,100 87,78 133,88 179,54 225,64 271,34 317,46 363,20 409,38 455,12 501,26 547,6 593,16" />
-        <circle class="c-dot" cx="547" cy="6" r="7" />
-      </svg>
-      <img class="avatar" src="img/profile.png" alt="Reza Hasan avatar" width="104" height="104" />
-      <div class="who">
-        <h1>Muhammad Reza Hasan</h1>
-        <p class="handle">@rezzzahasan</p>
-        <p class="role">Data Analyst &amp; Visualization · Web Developer</p>
-        <p class="status"><span class="pulse"></span>Intern at Telkom Indonesia</p>
-        <p class="bio">
-          Information Systems graduate from Universitas Hasanuddin. I turn raw
-          numbers into clear dashboards and reports, and I build simple,
-          phone-friendly web apps for small businesses.
-        </p>
+    <!-- Top bar -->
+    <div class="bar">
+      <span class="logo">r</span><b>rezzzahasan</b>
+      <button id="share" class="share" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+        Share
+      </button>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="intro">
+        <p class="bubble"><span id="say">halo, aku Reza</span></p>
+        <p class="script">ngolah data jadi</p>
+        <h1 class="sel">cerita.<i></i><i></i><i></i><i></i></h1>
+        <p class="lead">Data Analyst &amp; Web Developer.<br /><b>Lulusan Sistem Informasi Unhas, sekarang magang di Telkom Indonesia.</b></p>
+      </div>
+
+      <div class="lanyard" aria-label="Kartu identitas Reza">
+        <div class="strap"><span>REZA</span></div>
+        <div class="clip"></div>
+        <div class="idcard">
+          <div class="id-top"><span class="logo sm">r</span>rezzzahasan<em>ID</em></div>
+          <img src="img/profile.png" alt="Foto profil Reza" width="200" height="200" />
+          <p class="id-name">REZA H.</p>
+          <p class="id-role">DATA ANALYST</p>
+          <div class="id-foot"><span class="barcode"></span>@rezzzahasan</div>
+          <span class="burst" aria-hidden="true"></span>
+        </div>
       </div>
     </header>
 
-    <!-- Links -->
-    <nav class="links" aria-label="Links">
-      <a class="btn primary" href="https://drive.google.com/file/d/1SWbAhfsrhw9AKVfNYlN1IPBoV_8SDHQS/view?usp=drive_link" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
-        Download CV
-      </a>
-      <a class="btn" href="https://www.linkedin.com/in/reza-hasan-8b924921b/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v1.6c.6-1 1.9-1.9 3.6-1.9 3 0 3.9 1.9 3.9 4.8V20h-4v-5.6c0-1.4-.3-2.5-1.7-2.5-1.5 0-1.8 1.1-1.8 2.5V20h-4z"/></svg>
-        LinkedIn
-      </a>
-      <a class="btn" href="https://wa.me/6289526295267" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.2-.5-2.4-1.7-2.9-2.9l1-1-1-2z"/></svg>
-        WhatsApp <span class="sub">+62 895-2629-5267</span>
-      </a>
-      <a class="btn" href="mailto:muhammadrezahasan1173@gmail.com">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        Email <span class="sub">muhammadrezahasan1173@gmail.com</span>
-      </a>
-      <div class="row">
-        <a class="btn small" href="https://github.com/rezzzahasan" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn small" href="https://www.instagram.com/rezzzahasan/" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </nav>
-
-    <!-- Experience -->
-    <section>
-      <h2>Experience</h2>
-      <ol class="timeline">
-        <li class="card">
-          <p class="when">Nov 2026 – present</p>
-          <h3>Data Analyst &amp; Visualization Intern</h3>
-          <p class="where">Telkom Indonesia · Performance, Risk &amp; Quality (PRQ)</p>
-          <p>Preparing data and building dashboards and reports that help the PRQ unit
-            monitor performance, risk and quality.</p>
-          <ul class="chips"><li>Excel</li><li>Power BI</li><li>Telkom internal tools</li></ul>
-        </li>
-        <li class="card">
-          <p class="when">Dec 2023 – Jan 2024</p>
-          <h3>UI/UX Designer, Project-Based Internship</h3>
-          <p class="where">Niagahoster</p>
-          <p>Redesigned the landing page and checkout flow for web hosting packages
-            to make purchasing simpler.</p>
-          <ul class="chips"><li>Figma</li><li>Wireframing</li><li>Prototyping</li></ul>
-        </li>
-      </ol>
+    <!-- Featured: experience -->
+    <p class="label"># Pengalaman</p>
+    <section class="dark">
+      <p class="badge"><span></span>SEDANG MAGANG</p>
+      <h2>Telkom Indonesia</h2>
+      <p><b>Data Analyst &amp; Visualization Intern.</b> Unit Performance, Risk &amp; Quality (PRQ), Nov 2026 sampai sekarang.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>Menyiapkan data dan membuat dashboard serta laporan untuk memantau performa, risiko, dan kualitas.</li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Excel, Power BI, dan tools internal Telkom.</li>
+      </ul>
+      <a class="cta" href="https://drive.google.com/file/d/1SWbAhfsrhw9AKVfNYlN1IPBoV_8SDHQS/view?usp=drive_link" target="_blank" rel="noopener">Lihat CV saya <span aria-hidden="true">→</span></a>
     </section>
 
-    <!-- Projects -->
-    <section>
-      <h2>Projects</h2>
-      <article class="card project feature">
-        <div class="phone" aria-hidden="true">
-          <div class="ph-top">Today's sales</div>
-          <div class="ph-big">Rp —</div>
-          <div class="ph-rows">
-            <span style="--w:82%"></span><span style="--w:56%"></span><span style="--w:68%"></span><span style="--w:38%"></span>
-          </div>
-          <div class="ph-tabs"><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div>
-          <p class="tag">Web App · Google Apps Script</p>
-          <h3>Maestro Motor sales app</h3>
-          <p>A sales system for a motorcycle parts and service shop. It records
-            sales of parts and service jobs, stock in and out, returns, and staff
-            wages. The owner checks sales, income and stock from a phone, with a
-            simple iOS-style layout that is easy for older users to read.</p>
-          <ul class="chips"><li>Google Apps Script</li><li>Google Sheets</li><li>HTML/CSS/JS</li></ul>
-        </div>
-      </article>
-
-      <div class="grid">
-        <article class="card project">
-          <img src="img/Niagahoster.png" alt="Niagahoster redesign preview" loading="lazy" width="512" height="277" />
-          <p class="tag">UI/UX · Redesign</p>
-          <h3>Niagahoster</h3>
-          <p>Landing page and checkout flow redesign to improve the experience of
-            buying web hosting packages.</p>
-        </article>
-        <article class="card project">
-          <img src="img/HiColleagues.png" alt="HiColleagues landing page preview" loading="lazy" width="512" height="277" />
-          <p class="tag">UI/UX · Redesign</p>
-          <h3>HiColleagues landing page</h3>
-          <p>Landing page redesign in Figma with a clearer layout and visual hierarchy.</p>
-        </article>
-        <article class="card project">
-          <img src="img/ratu-boga.png" alt="Ratu Boga website preview" loading="lazy" width="512" height="277" />
-          <p class="tag">Web Development</p>
-          <h3>Ratu Boga</h3>
-          <p>Designed and built the core pages of the Ratu Boga website.</p>
-        </article>
-      </div>
+    <!-- Folders -->
+    <p class="label"># Folder</p>
+    <section class="folders">
+      <button class="folder blue" type="button" data-open="maestro">
+        <span class="papers"><span class="paper"><span class="mini-phone"></span></span><span class="paper"><span class="mini-bars"></span></span></span>
+        <span class="front"><b>Web App</b><small>Maestro Motor</small></span>
+      </button>
+      <button class="folder purple" type="button" data-open="uiux">
+        <span class="papers"><span class="paper"><img src="img/Niagahoster.png" alt="" /></span><span class="paper"><img src="img/HiColleagues.png" alt="" /></span><span class="paper"><img src="img/ratu-boga.png" alt="" /></span></span>
+        <span class="front"><b>UI/UX</b><small>3 proyek</small></span>
+        <span class="cursor c-blue">kamu</span>
+      </button>
+      <a class="folder green" href="https://github.com/rezzzahasan" target="_blank" rel="noopener">
+        <span class="papers"><span class="paper code"><i></i><i></i><i></i><i></i></span><span class="paper code"><i></i><i></i><i></i></span></span>
+        <span class="front"><b>Repo GitHub ↗</b><small>15 repo</small></span>
+      </a>
+      <button class="folder red" type="button" data-open="cert">
+        <span class="papers"><span class="paper"><img src="img/Certificate-Niagahoster.png" alt="" /></span><span class="paper"><img src="img/Certificate-MySkill.png" alt="" /></span></span>
+        <span class="front"><b>Sertifikat</b><small>Niagahoster, MySkill</small></span>
+        <span class="cursor c-purple">data</span>
+      </button>
     </section>
 
     <!-- Skills -->
-    <section>
-      <h2>Skills</h2>
-      <div class="card skills">
-        <div><h3>Data</h3><ul class="chips"><li>Excel</li><li>Power BI</li><li>Data visualization</li><li>Reporting</li></ul></div>
-        <div><h3>Web</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Google Apps Script</li></ul></div>
-        <div><h3>Design</h3><ul class="chips"><li>Figma</li><li>Photoshop</li><li>UI/UX</li></ul></div>
-      </div>
-    </section>
+    <p class="label"># Keahlian</p>
+    <ul class="stickers">
+      <li>Excel</li><li>Power BI</li><li>Visualisasi data</li><li>Google Apps Script</li><li>HTML/CSS/JS</li><li>Figma</li><li>Photoshop</li>
+    </ul>
 
-    <!-- Certificates -->
-    <section>
-      <h2>Certificates</h2>
-      <div class="grid two">
-        <figure class="card cert">
-          <img src="img/Certificate-Niagahoster.png" alt="Niagahoster internship certificate" loading="lazy" width="500" height="357" />
-          <figcaption><b>UI/UX Designer Project-Based Internship</b><span>Niagahoster · Dec 2023 – Jan 2024</span></figcaption>
-        </figure>
-        <figure class="card cert">
-          <img src="img/Certificate-MySkill.png" alt="MySkill Figma certificate" loading="lazy" width="500" height="282" />
-          <figcaption><b>Figma for UI/UX Design</b><span>MySkill · Feb 2024</span></figcaption>
-        </figure>
-      </div>
-    </section>
+    <!-- Contact -->
+    <p class="label"># Kontak</p>
+    <a class="coffee" href="https://wa.me/6289526295267" target="_blank" rel="noopener">
+      <span class="cup" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 18h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z"/><path d="M34 21h3a4 4 0 0 1 0 8h-3M16 8c0 3 3 3 3 6M23 8c0 3 3 3 3 6"/></svg></span>
+      <span><b>Ngopi &amp; ngobrol yuk</b><small>WhatsApp +62 895-2629-5267</small></span>
+      <span class="arr" aria-hidden="true">↗</span>
+    </a>
+    <div class="pills">
+      <a href="https://www.linkedin.com/in/reza-hasan-8b924921b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/rezzzahasan/" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:muhammadrezahasan1173@gmail.com">Email</a>
+    </div>
+    <p class="mail">muhammadrezahasan1173@gmail.com</p>
   </main>
 
   <footer>© <span id="year">2026</span> Muhammad Reza Hasan</footer>
+
+  <!-- Folder contents -->
+  <dialog id="sheet">
+    <div class="sheet-head"><h3 id="sheet-title"></h3><button id="close" type="button" aria-label="Tutup">✕</button></div>
+    <div id="sheet-body"></div>
+  </dialog>
+  <p id="toast" class="toast" role="status"></p>
 
   <script src="script.js"></script>
 </body>
