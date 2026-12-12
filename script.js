@@ -1,15 +1,131 @@
 {
-  // Footer year
+  // ---------- Text in both languages ----------
+  const T = {
+    id: {
+      script: "dari angka jadi",
+      big: "insight.",
+      lead: "Data Analyst &amp; Web Developer.<br /><b>Lulusan Sistem Informasi Unhas, sekarang magang di Telkom Indonesia.</b>",
+      lExp: "# Pengalaman",
+      badge: "SEDANG MAGANG",
+      role: "<b>Data Analyst &amp; Visualization Intern.</b> Unit Performance, Risk &amp; Quality (PRQ), Nov 2026 sampai sekarang.",
+      t1: "Menyiapkan data dan membuat dashboard serta laporan untuk memantau performa, risiko, dan kualitas.",
+      t2: "Excel, Power BI, dan tools internal Telkom.",
+      cta: "Lihat CV saya",
+      lFolder: "# Folder",
+      nProj: "3 proyek",
+      you: "kamu",
+      cert: "Sertifikat",
+      nCert: "2 sertifikat",
+      lSkill: "# Keahlian",
+      dataviz: "Visualisasi data",
+      lContact: "# Kontak",
+      coffee: "Ngopi &amp; ngobrol yuk",
+      close: "Tutup",
+      copied: "Link disalin",
+      say: ["halo, aku Reza", "magang di Telkom", "suka bikin dashboard", "lulusan Unhas"]
+    },
+    en: {
+      script: "from numbers to",
+      big: "insight.",
+      lead: "Data Analyst &amp; Web Developer.<br /><b>Information Systems graduate from Hasanuddin University, now interning at Telkom Indonesia.</b>",
+      lExp: "# Experience",
+      badge: "CURRENT INTERNSHIP",
+      role: "<b>Data Analyst &amp; Visualization Intern.</b> Performance, Risk &amp; Quality (PRQ) unit, Nov 2026 to present.",
+      t1: "Preparing data and building dashboards and reports to monitor performance, risk and quality.",
+      t2: "Excel, Power BI and Telkom's internal tools.",
+      cta: "View my CV",
+      lFolder: "# Folders",
+      nProj: "3 projects",
+      you: "you",
+      cert: "Certificates",
+      nCert: "2 certificates",
+      lSkill: "# Skills",
+      dataviz: "Data visualization",
+      lContact: "# Contact",
+      coffee: "Let's grab a coffee &amp; chat",
+      close: "Close",
+      copied: "Link copied",
+      say: ["hi, I'm Reza", "intern at Telkom", "I love dashboards", "Unhas graduate"]
+    }
+  };
+
+  const folders = {
+    id: {
+      maestro: { title: "Web App", items: [
+        { t: "Aplikasi penjualan Maestro Motor", s: "Google Apps Script · Google Sheets",
+          d: "Sistem penjualan untuk toko sparepart dan jasa service motor. Mencatat penjualan barang dan service, stok masuk dan keluar, retur, serta upah karyawan. Pemilik bisa memantau penjualan, pemasukan, dan stok dari HP dengan tampilan sederhana ala iOS." }
+      ]},
+      uiux: { title: "UI/UX", items: [
+        { img: "img/Niagahoster.png", t: "Niagahoster", s: "Redesign · Project-Based Internship, Des 2023 – Jan 2024",
+          d: "Redesign landing page dan alur checkout supaya pembelian paket hosting lebih mudah." },
+        { img: "img/HiColleagues.png", t: "HiColleagues", s: "Redesign landing page",
+          d: "Redesign landing page di Figma dengan susunan dan hierarki visual yang lebih jelas." },
+        { img: "img/ratu-boga.png", t: "Ratu Boga", s: "Web development",
+          d: "Mendesain dan membangun halaman utama website Ratu Boga." }
+      ]},
+      cert: { title: "Sertifikat", items: [
+        { img: "img/Certificate-Niagahoster.png", t: "UI/UX Designer Project-Based Internship", s: "Niagahoster · Des 2023 – Jan 2024" },
+        { img: "img/Certificate-MySkill.png", t: "Figma for UI/UX Design", s: "MySkill · Feb 2024" }
+      ]}
+    },
+    en: {
+      maestro: { title: "Web App", items: [
+        { t: "Maestro Motor sales app", s: "Google Apps Script · Google Sheets",
+          d: "A sales system for a motorcycle parts and service shop. It records sales of parts and service jobs, stock in and out, returns, and staff wages. The owner checks sales, income and stock from a phone with a simple iOS-style layout." }
+      ]},
+      uiux: { title: "UI/UX", items: [
+        { img: "img/Niagahoster.png", t: "Niagahoster", s: "Redesign · Project-Based Internship, Dec 2023 – Jan 2024",
+          d: "Redesigned the landing page and checkout flow to make buying hosting packages easier." },
+        { img: "img/HiColleagues.png", t: "HiColleagues", s: "Landing page redesign",
+          d: "Landing page redesign in Figma with a clearer layout and visual hierarchy." },
+        { img: "img/ratu-boga.png", t: "Ratu Boga", s: "Web development",
+          d: "Designed and built the core pages of the Ratu Boga website." }
+      ]},
+      cert: { title: "Certificates", items: [
+        { img: "img/Certificate-Niagahoster.png", t: "UI/UX Designer Project-Based Internship", s: "Niagahoster · Dec 2023 – Jan 2024" },
+        { img: "img/Certificate-MySkill.png", t: "Figma for UI/UX Design", s: "MySkill · Feb 2024" }
+      ]}
+    }
+  };
+
+  // ---------- Language switch ----------
+  let lang = "id";
+  try {
+    const saved = localStorage.getItem("lang");
+    if (saved === "id" || saved === "en") lang = saved;
+    else if (!/^id|^ms/i.test(navigator.language || "")) lang = "en";
+  } catch (e) { /* storage blocked */ }
+
+  const langBtn = document.getElementById("lang");
+  const say = document.getElementById("say");
+  let n = 0;
+
+  const apply = () => {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = t[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
+    langBtn.dataset.on = lang;
+    n = 0;
+    if (say) say.textContent = t.say[0];
+  };
+
+  langBtn.addEventListener("click", () => {
+    lang = lang === "id" ? "en" : "id";
+    try { localStorage.setItem("lang", lang); } catch (e) { /* ignore */ }
+    apply();
+  });
+  apply();
+
+  // ---------- Footer year ----------
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // Rotating speech bubble
-  const lines = ["halo, aku Reza", "magang di Telkom", "suka bikin dashboard", "lulusan Unhas"];
-  const say = document.getElementById("say");
+  // ---------- Rotating speech bubble ----------
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let n = 0;
   if (say && !calm) {
     setInterval(() => {
+      const lines = T[lang].say;
       n = (n + 1) % lines.length;
       say.parentElement.classList.remove("pop");
       void say.offsetWidth;
@@ -18,7 +134,7 @@
     }, 2600);
   }
 
-  // Toast
+  // ---------- Toast ----------
   const toast = document.getElementById("toast");
   const show = (msg) => {
     toast.textContent = msg;
@@ -26,45 +142,17 @@
     setTimeout(() => toast.classList.remove("on"), 2200);
   };
 
-  // Share button
+  // ---------- Share ----------
   document.getElementById("share").addEventListener("click", async () => {
     const url = location.href;
     try {
       if (navigator.share) { await navigator.share({ title: "Reza Hasan", url }); return; }
     } catch (e) { /* cancelled or blocked */ }
-    try { await navigator.clipboard.writeText(url); show("Link disalin"); }
+    try { await navigator.clipboard.writeText(url); show(T[lang].copied); }
     catch (e) { show(url); }
   });
 
-  // Folder contents
-  const folders = {
-    maestro: {
-      title: "Web App",
-      items: [
-        { t: "Maestro Motor sales app", s: "Google Apps Script · Google Sheets",
-          d: "Sistem penjualan untuk toko sparepart dan jasa service motor. Mencatat penjualan barang dan service, stok masuk dan keluar, retur, serta upah karyawan. Pemilik bisa memantau penjualan, pemasukan, dan stok dari HP dengan tampilan sederhana ala iOS." }
-      ]
-    },
-    uiux: {
-      title: "UI/UX",
-      items: [
-        { img: "img/Niagahoster.png", t: "Niagahoster", s: "Redesign · Project-Based Internship, Des 2023 – Jan 2024",
-          d: "Redesign landing page dan alur checkout supaya pembelian paket hosting lebih mudah." },
-        { img: "img/HiColleagues.png", t: "HiColleagues", s: "Redesign landing page",
-          d: "Redesign landing page di Figma dengan susunan dan hierarki visual yang lebih jelas." },
-        { img: "img/ratu-boga.png", t: "Ratu Boga", s: "Web development",
-          d: "Mendesain dan membangun halaman utama website Ratu Boga." }
-      ]
-    },
-    cert: {
-      title: "Sertifikat",
-      items: [
-        { img: "img/Certificate-Niagahoster.png", t: "UI/UX Designer Project-Based Internship", s: "Niagahoster · Des 2023 – Jan 2024" },
-        { img: "img/Certificate-MySkill.png", t: "Figma for UI/UX Design", s: "MySkill · Feb 2024" }
-      ]
-    }
-  };
-
+  // ---------- Folder sheet ----------
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sheet = document.getElementById("sheet");
   const body = document.getElementById("sheet-body");
@@ -72,7 +160,7 @@
 
   document.querySelectorAll("[data-open]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const f = folders[btn.dataset.open];
+      const f = folders[lang][btn.dataset.open];
       title.textContent = f.title;
       body.innerHTML = f.items.map((i) => `
         <article class="item">
