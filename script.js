@@ -111,6 +111,8 @@
   // The first entry is shown as the featured one.
   const TABLEAU_PROFILE = "https://public.tableau.com/app/profile/muhamad.reza.hasan/vizzes";
   const VIZ = [
+    { url: "https://public.tableau.com/views/TB_H071211010_MuhamadRezaHasan/Dashboard1",
+      title: "Dashboard Tableau", id: "", en: "" },
     // { url: "https://public.tableau.com/app/profile/muhamad.reza.hasan/viz/WorkbookName/SheetName",
     //   title: "Judul viz",
     //   id: "Satu kalimat isi viz.", en: "One sentence about the viz." },
@@ -176,6 +178,7 @@
         <span class="viz-card"><span class="all-in"><span class="plus" aria-hidden="true">↗</span><b>${esc(t.vizAll)}</b><small>${esc(t.vizAllSub)}</small></span></span>
       </a>`;
     track.closest(".vizzes").classList.toggle("solo", !VIZ.length);
+    track.closest(".vizzes").classList.toggle("few", VIZ.length < 2);
   }
 
   langBtn.addEventListener("click", () => {
