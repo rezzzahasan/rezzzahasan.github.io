@@ -45,14 +45,14 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 .logo.sm { width: 18px; height: 18px; font-size: 11px; border-radius: 5px; background: #fff; color: var(--blue); }
 .bar b { font-weight: 700; margin-right: 6px; }
 .share {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; justify-content: center;
   border: 0; border-radius: 10px; padding: 0 14px; background: var(--blue); color: #fff; font-weight: 700;
 }
 .lang {
-  display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 3px;
+  display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 3px;
   border: 0; border-radius: 10px; background: #ececea;
 }
-.lang span { display: grid; place-items: center; min-width: 30px; height: 34px; border-radius: 8px; font-size: 13px; font-weight: 800; color: var(--muted); }
+.lang span { display: grid; place-items: center; min-width: 32px; height: 38px; border-radius: 8px; font-size: 13px; font-weight: 800; color: var(--muted); }
 .lang[data-on="id"] [data-l="id"], .lang[data-on="en"] [data-l="en"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .share svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -230,11 +230,6 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
   border-bottom: 1px solid #ececea;
 }
 .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; background: #fff; }
-.star-badge {
-  position: absolute; left: 10px; top: 10px; font-style: normal;
-  background: var(--yellow); color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: .04em;
-  padding: 3px 9px; border-radius: 99px; box-shadow: 0 2px 6px rgba(0,0,0,.2);
-}
 .viz-meta { display: grid; gap: 2px; padding: 12px 14px 14px; }
 .viz-meta b { font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
 .viz-meta small { font-size: 14px; font-weight: 700; color: var(--blue); }
@@ -407,6 +402,8 @@ dialog {
   width: min(520px, 100% - 24px); max-height: 85vh; border: 0; border-radius: 22px;
   padding: 0; background: #fff; color: var(--ink); overflow: auto;
 }
+/* keep the page behind an open sheet from scrolling (iOS) */
+html:has(dialog[open]) { overflow: hidden; }
 dialog::backdrop { background: rgba(20,20,20,.45); }
 .sheet-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; background: #fff; border-bottom: 1px solid #ececea; }
 .sheet-head h3 { margin: 0; font-size: 20px; }

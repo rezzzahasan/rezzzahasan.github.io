@@ -12,7 +12,6 @@
       vizAllSub: "di Tableau Public",
       vizLink: "Buka di Tableau Public",
       vizLoad: "Memuat dashboard…",
-      featured: "UNGGULAN",
       lExp: "# Pengalaman",
       badge: "SEDANG MAGANG",
       role: "<b>Data Analyst &amp; Visualization Intern.</b> Unit Performance, Risk &amp; Quality (PRQ), Nov 2026 sampai sekarang.",
@@ -21,6 +20,7 @@
       cta: "Lihat CV saya",
       lFolder: "# Karya",
       lFeat: "# Proyek unggulan",
+      share: "Bagikan",
       featBadge: "STUDI KASUS",
       featSub: "Web app kasir, stok, dan upah untuk bengkel keluarga. Dipakai pemilik dan 2 kasir.",
       s1: "Masalah", s2: "Proses", s3: "Insight",
@@ -51,7 +51,6 @@
       vizAllSub: "on Tableau Public",
       vizLink: "Open on Tableau Public",
       vizLoad: "Loading dashboard…",
-      featured: "FEATURED",
       lExp: "# Experience",
       badge: "CURRENT INTERNSHIP",
       role: "<b>Data Analyst &amp; Visualization Intern.</b> Performance, Risk &amp; Quality (PRQ) unit, Nov 2026 to present.",
@@ -60,6 +59,7 @@
       cta: "View my CV",
       lFolder: "# Work",
       lFeat: "# Featured project",
+      share: "Share",
       featBadge: "CASE STUDY",
       featSub: "A cashier, stock and wage web app for my family's repair shop. Used by the owner and 2 cashiers.",
       s1: "Problem", s2: "Process", s3: "Insight",
@@ -225,7 +225,7 @@
 
   // ---------- Tableau Public vizzes ----------
   // To add a viz: copy its link from Tableau Public and add one entry.
-  // The first entry is shown as the featured one.
+  // The first entry gets a selected-frame outline.
   const TABLEAU_PROFILE = "https://public.tableau.com/app/profile/muhamad.reza.hasan/vizzes";
   const VIZ = [
     { url: "https://public.tableau.com/views/TB_H071211010_MuhamadRezaHasan/Dashboard1",
@@ -279,11 +279,10 @@
       if (!p) return "";
       return `
       <button class="viz${i === 0 ? " star" : ""}" type="button" data-viz="${i}">
-        <span class="frame-tag">▢ ${esc(String(i + 1).padStart(2, "0"))} · ${esc(v.title)}</span>
+        <span class="frame-tag"><span aria-hidden="true">▢</span> Frame ${esc(String(i + 1).padStart(2, "0"))}</span>
         <span class="viz-card">
           <span class="thumb">
             <img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()" />
-            ${i === 0 ? `<em class="star-badge">★ ${esc(t.featured)}</em>` : ""}
           </span>
           <span class="viz-meta"><b>${esc(v.title)}</b><small>${esc(t.vizOpen)} <span aria-hidden="true">→</span></small></span>
         </span>
@@ -291,7 +290,7 @@
     }).join("");
     track.innerHTML = cards + `
       <a class="viz all" href="${TABLEAU_PROFILE}" target="_blank" rel="noopener">
-        <span class="frame-tag">▢ Tableau Public</span>
+        <span class="frame-tag"><span aria-hidden="true">▢</span> Tableau Public</span>
         <span class="viz-card"><span class="all-in"><span class="plus" aria-hidden="true">↗</span><b>${esc(t.vizAll)}</b><small>${esc(t.vizAllSub)}</small></span></span>
       </a>`;
     track.closest(".vizzes").classList.toggle("solo", !VIZ.length);
