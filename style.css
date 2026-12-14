@@ -132,7 +132,7 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 .vizzes { margin: 0 -16px; }
 .viz-track {
   display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: 4px 16px 14px; scroll-padding: 0 16px; scrollbar-width: none;
+  padding: 8px 16px 14px; scroll-padding: 0 16px; scrollbar-width: none;
 }
 .viz-track::-webkit-scrollbar { display: none; }
 .viz {
@@ -381,7 +381,7 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   .cta { max-width: 300px; }
   .folders { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 14px; }
   .vizzes { margin: 0 -32px; }
-  .viz-track { padding: 4px 32px 14px; scroll-padding: 0 32px; }
+  .viz-track { padding: 8px 32px 14px; scroll-padding: 0 32px; }
   .viz { flex-basis: 46%; }
   .viz.all { flex-basis: 28%; }
   .label-row:has(+ .vizzes.few) .hint { display: none; }
@@ -416,7 +416,7 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   .ticks { grid-template-columns: 1fr 1fr; }
   .folders { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
   .vizzes { margin: 0 -6px; }
-  .viz-track { padding: 4px 6px 14px; scroll-padding: 0 6px; }
+  .viz-track { padding: 8px 6px 14px; scroll-padding: 0 6px; }
   .viz { flex-basis: 62%; }
   .viz.all { flex-basis: 34%; }
   .folder { height: 190px; }
