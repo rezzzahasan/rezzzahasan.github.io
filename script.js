@@ -232,7 +232,10 @@
   const TABLEAU_PROFILE = `${PROFILE}/vizzes`;
   const VIZ = [
     { url: "https://public.tableau.com/views/TB_H071211010_MuhamadRezaHasan/Dashboard1",
-      title: "Dashboard Tableau", id: "", en: "" },
+      title: { id: "Dashboard Penjualan Ritel", en: "Retail Sales Dashboard" },
+      tag: { id: "Tugas Besar Visualisasi Informasi", en: "Information Visualization project" },
+      id: "Menjawab 4 pertanyaan bisnis: perbandingan penjualan distributor Chicago, Los Angeles, dan New Orleans, tren penjualan bulanan 2023, performa penjualan per negara, dan produk terlaris 3 bulan terakhir.",
+      en: "Answers 4 business questions: how the Chicago, Los Angeles and New Orleans distributors compare, the monthly sales trend in 2023, sales by country, and the best-selling products of the last 3 months." },
     // { url: "https://public.tableau.com/app/profile/muhamad.reza.hasan/viz/WorkbookName/SheetName",
     //   title: "Judul viz",
     //   id: "Satu kalimat isi viz.", en: "One sentence about the viz." },
@@ -240,6 +243,7 @@
 
   // Workbook and sheet names from a Tableau Public link
   const vizTrack = document.getElementById("viz-track");
+  const vt = (x) => (typeof x === "string" ? x : x[lang]); // text that may differ per language
   const pad2 = (k) => String(k).padStart(2, "0");
   const ptsList = (a) => `<ul class="pts">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const vizParts = (url) => {
@@ -285,18 +289,18 @@
       if (!p) return "";
       return `
       <button class="viz${i === 0 ? " star" : ""}" type="button" data-viz="${i}">
-        <span class="frame-tag"><span aria-hidden="true">▢</span> Frame ${pad2(i + 1)}</span>
+        <span class="frame-tag">${esc(v.tag ? v.tag[lang] : "")}</span>
         <span class="viz-card">
           <span class="thumb">
             <img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()" />
           </span>
-          <span class="viz-meta"><b>${esc(v.title)}</b><small>${esc(t.vizOpen)} <span aria-hidden="true">→</span></small></span>
+          <span class="viz-meta"><b>${esc(vt(v.title))}</b><small>${esc(t.vizOpen)} <span aria-hidden="true">→</span></small></span>
         </span>
       </button>`;
     }).join("");
     track.innerHTML = cards + `
       <a class="viz all" href="${TABLEAU_PROFILE}" target="_blank" rel="noopener">
-        <span class="frame-tag"><span aria-hidden="true">▢</span> Tableau Public</span>
+        <span class="frame-tag" aria-hidden="true">&nbsp;</span>
         <span class="viz-card"><span class="all-in"><span class="plus" aria-hidden="true">↗</span><b>${esc(t.vizAll)}</b><small>${esc(t.vizAllSub)}</small></span></span>
       </a>`;
     const box = track.closest(".vizzes");
@@ -370,6 +374,41 @@
     });
   }
 
+  // ---------- Headline frame: pull a corner handle, it springs back (text stays put) ----------
+  const box = document.querySelector(".sel-box");
+  if (box) {
+    const size = box.querySelector(".sel-size");
+    const dirs = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+    let st = null;
+    box.querySelectorAll("i").forEach((h, k) => {
+      h.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        st = { x: e.clientX, y: e.clientY, k, w: box.offsetWidth, h: box.offsetHeight };
+        box.classList.add("drag");
+        h.setPointerCapture(e.pointerId);
+      });
+      h.addEventListener("pointermove", (e) => {
+        if (!st) return;
+        const [sx, sy] = dirs[st.k];
+        // grow the frame from the bottom-right edge whichever corner is pulled
+        const gx = Math.max(-st.w * 0.4, Math.min(160, (e.clientX - st.x) * sx));
+        const gy = Math.max(-st.h * 0.4, Math.min(100, (e.clientY - st.y) * sy));
+        box.style.setProperty("--gx", `${gx}px`);
+        box.style.setProperty("--gy", `${gy}px`);
+        size.textContent = `${Math.round(st.w + gx)} × ${Math.round(st.h + gy)}`;
+      });
+      const drop = () => {
+        if (!st) return;
+        st = null;
+        box.classList.remove("drag");
+        box.style.removeProperty("--gx");
+        box.style.removeProperty("--gy");
+      };
+      h.addEventListener("pointerup", drop);
+      h.addEventListener("pointercancel", drop);
+    });
+  }
+
   // ---------- Toast ----------
   const toast = document.getElementById("toast");
   const show = (msg) => {
@@ -421,10 +460,10 @@
     const v = VIZ[+btn.dataset.viz];
     const p = vizParts(v.url);
     const t = T[lang];
-    title.textContent = v.title;
+    title.textContent = vt(v.title);
     body.innerHTML = `
       <div class="viz-frame"><p class="viz-wait">${esc(t.vizLoad)}</p>
-        <iframe src="${esc(p.embed)}" title="${esc(v.title)}" loading="lazy" allowfullscreen></iframe></div>
+        <iframe src="${esc(p.embed)}" title="${esc(vt(v.title))}" loading="lazy" allowfullscreen></iframe></div>
       ${v[lang] ? `<p class="viz-desc">${esc(v[lang])}</p>` : ""}
       <a class="cta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t.vizLink)} <span aria-hidden="true">↗</span></a>`;
     sheet.classList.add("wide");
