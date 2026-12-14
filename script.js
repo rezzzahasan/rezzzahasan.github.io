@@ -425,3 +425,90 @@
   document.getElementById("close").addEventListener("click", () => sheet.close());
   sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
 }
+
+/* ---------- Lanyard physics ----------
+   The strap swings like a pendulum from its top, the card hangs from the clip
+   with its own lagging swing and twists a little with speed. Drag the card to
+   swing it; scrolling nudges it. Only transform is written each frame. */
+(() => {
+  const lan = document.querySelector(".lanyard");
+  if (!lan) return;
+  const card = lan.querySelector(".idcard");
+  const face = lan.querySelector(".id-face");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let a = 2, va = 0;          // strap angle (deg) and velocity
+  let b = 0, vb = 0;          // card angle relative to strap
+  let tw = 0;                 // card twist (rotateY)
+  let t = 0, last = 0, raf = 0, visible = true;
+  let drag = null;            // { off, prevA, prevT }
+  const K = 16, C = 1.1, KB = 70, CB = 7;
+  const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+
+  const pivot = () => {
+    const r = lan.offsetParent.getBoundingClientRect();
+    return { x: r.left + lan.offsetLeft + lan.offsetWidth / 2, y: r.top + lan.offsetTop };
+  };
+  const angleAt = (e) => {
+    const p = pivot();
+    return -Math.atan2(e.clientX - p.x, e.clientY - p.y) * 180 / Math.PI;
+  };
+
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min((now - (last || now)) / 1000, 1 / 30) || 1 / 60;
+    last = now; t += dt;
+    let acc;
+    if (drag) {
+      acc = 0;
+    } else {
+      const breeze = 6 * Math.sin(t * 1.25) + 3 * Math.sin(t * 2.1 + 1);
+      acc = -K * (a - 1) - C * va + breeze;
+      va += acc * dt; a += va * dt;
+    }
+    a = clamp(a, 50);
+    const accB = -KB * b - CB * vb - (drag ? 0 : acc) * 0.45;
+    vb += accB * dt; b = clamp(b + vb * dt, 28);
+    tw += (clamp(va * 0.18, 28) - tw) * Math.min(1, dt * 8);
+
+    lan.style.transform = `rotate(${a.toFixed(2)}deg)`;
+    card.style.transform = `perspective(700px) rotate(${b.toFixed(2)}deg) rotateY(${tw.toFixed(2)}deg)`;
+    face.style.setProperty("--sx", `${clamp((a + b) * 2.2 - tw * 1.6, 45).toFixed(1)}%`);
+    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  const start = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+
+  card.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    card.setPointerCapture(e.pointerId);
+    card.classList.add("drag");
+    drag = { off: a - angleAt(e), prevA: a, prevT: performance.now() };
+    va = 0;
+  });
+  card.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const now = performance.now();
+    const na = clamp(angleAt(e) + drag.off, 50);
+    const dt = Math.max((now - drag.prevT) / 1000, 1 / 120);
+    va = va * 0.5 + ((na - drag.prevA) / dt) * 0.5;
+    a = na; drag.prevA = na; drag.prevT = now;
+  });
+  const release = () => {
+    if (!drag) return;
+    drag = null; card.classList.remove("drag");
+    va = clamp(va, 400);
+  };
+  card.addEventListener("pointerup", release);
+  card.addEventListener("pointercancel", release);
+  card.addEventListener("lostpointercapture", release);
+
+  let lastY = scrollY;
+  addEventListener("scroll", () => {
+    const d = scrollY - lastY; lastY = scrollY;
+    if (!drag) va += clamp(d * 0.6, 40);
+  }, { passive: true });
+
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; start(); }).observe(lan);
+  document.addEventListener("visibilitychange", start);
+  start();
+})();
