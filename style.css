@@ -333,6 +333,14 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
 .item .pts { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
 .item .pts li { position: relative; padding-left: 20px; color: var(--ink); font-size: 15px; line-height: 1.45; }
 .item .pts li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 7px; height: 7px; border-radius: 2px; background: var(--blue); }
+/* Case study steps: problem -> process -> insight */
+.cs { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 0; }
+.cs-step { position: relative; padding: 0 0 18px 26px; border-left: 2px dashed #d9d9d4; margin-left: 9px; }
+.cs-step:last-child { border-left-color: transparent; padding-bottom: 0; }
+.cs-k { display: flex; align-items: center; gap: 8px; margin: 0 0 4px -37px !important; font-weight: 800; color: var(--ink) !important; font-size: 16px; }
+.cs-k span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--blue); color: #fff; font-size: 10px; font-weight: 800; }
+.cs-step:nth-child(3) .cs-k span { background: var(--yellow); color: var(--ink); }
+.cs-step .pts { margin-top: 8px; }
 
 .toast {
   position: fixed; left: 50%; bottom: 24px; translate: -50% 20px; opacity: 0;
