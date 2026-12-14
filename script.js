@@ -370,6 +370,51 @@
     });
   }
 
+  // ---------- Headline frame: drag to move, pull a corner to resize, springs back ----------
+  const frame = document.querySelector(".sel");
+  if (frame) {
+    const size = frame.querySelector(".sel-size");
+    const corners = [[-1, -1], [1, -1], [-1, 1], [1, 1]]; // which way each handle grows the box
+    let st = null;
+    const show = (s) => {
+      const r = frame.getBoundingClientRect();
+      size.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}${s ? ` · ${Math.round(s * 100)}%` : ""}`;
+    };
+    frame.addEventListener("pointerdown", (e) => {
+      const k = [...frame.querySelectorAll("i")].indexOf(e.target);
+      const r = frame.getBoundingClientRect();
+      st = { x: e.clientX, y: e.clientY, k, w: r.width, h: r.height };
+      if (k >= 0) {
+        const [sx, sy] = corners[k];
+        frame.style.transformOrigin = `${sx < 0 ? "right" : "left"} ${sy < 0 ? "bottom" : "top"}`;
+      }
+      frame.classList.add("drag");
+      frame.setPointerCapture(e.pointerId);
+      show();
+    });
+    frame.addEventListener("pointermove", (e) => {
+      if (!st) return;
+      const dx = e.clientX - st.x, dy = e.clientY - st.y;
+      if (st.k < 0) {
+        frame.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.max(-6, Math.min(6, dx / 20))}deg)`;
+        show();
+      } else {
+        const [sx, sy] = corners[st.k];
+        const s = Math.max(0.6, Math.min(1.6, 1 + (dx * sx / st.w + dy * sy / st.h) / 2));
+        frame.style.transform = `scale(${s})`;
+        show(s);
+      }
+    });
+    const drop = () => {
+      if (!st) return;
+      st = null;
+      frame.classList.remove("drag");
+      frame.style.transform = "";
+    };
+    frame.addEventListener("pointerup", drop);
+    frame.addEventListener("pointercancel", drop);
+  }
+
   // ---------- Toast ----------
   const toast = document.getElementById("toast");
   const show = (msg) => {
