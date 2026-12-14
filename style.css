@@ -149,7 +149,7 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.6),
     0 1px 1px rgba(0,0,0,.25), 0 10px 16px -8px rgba(0,0,0,.4), 0 28px 38px -22px rgba(0,0,0,.45);
-  transform-origin: 50% 4px; touch-action: none; cursor: grab;
+  transform-origin: 50% 4px; touch-action: pan-y; cursor: grab;
   -webkit-user-select: none; user-select: none;
 }
 .idcard.drag { cursor: grabbing; }
