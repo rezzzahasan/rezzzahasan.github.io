@@ -487,7 +487,7 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   .label { margin-top: 40px; font-size: 15px; }
   .dark { padding: 22px; }
   .ticks { grid-template-columns: 1fr 1fr; gap: 14px 22px; }
-  .tools { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .tools { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
   .stats { max-width: 520px; }
   .stats b { font-size: 26px; }
   .cta { max-width: 300px; }
