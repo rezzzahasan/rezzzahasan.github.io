@@ -232,7 +232,10 @@
   const TABLEAU_PROFILE = `${PROFILE}/vizzes`;
   const VIZ = [
     { url: "https://public.tableau.com/views/TB_H071211010_MuhamadRezaHasan/Dashboard1",
-      title: "Dashboard Tableau", id: "", en: "" },
+      title: { id: "Dashboard Penjualan Ritel", en: "Retail Sales Dashboard" },
+      tag: { id: "Tugas Besar Visualisasi Informasi", en: "Information Visualization project" },
+      id: "Menjawab 4 pertanyaan bisnis: perbandingan penjualan distributor Chicago, Los Angeles, dan New Orleans, tren penjualan bulanan 2023, performa penjualan per negara, dan produk terlaris 3 bulan terakhir.",
+      en: "Answers 4 business questions: how the Chicago, Los Angeles and New Orleans distributors compare, the monthly sales trend in 2023, sales by country, and the best-selling products of the last 3 months." },
     // { url: "https://public.tableau.com/app/profile/muhamad.reza.hasan/viz/WorkbookName/SheetName",
     //   title: "Judul viz",
     //   id: "Satu kalimat isi viz.", en: "One sentence about the viz." },
@@ -240,6 +243,7 @@
 
   // Workbook and sheet names from a Tableau Public link
   const vizTrack = document.getElementById("viz-track");
+  const vt = (x) => (typeof x === "string" ? x : x[lang]); // text that may differ per language
   const pad2 = (k) => String(k).padStart(2, "0");
   const ptsList = (a) => `<ul class="pts">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const vizParts = (url) => {
@@ -285,18 +289,18 @@
       if (!p) return "";
       return `
       <button class="viz${i === 0 ? " star" : ""}" type="button" data-viz="${i}">
-        <span class="frame-tag"><span aria-hidden="true">▢</span> Frame ${pad2(i + 1)}</span>
+        <span class="frame-tag">${esc(v.tag ? v.tag[lang] : "")}</span>
         <span class="viz-card">
           <span class="thumb">
             <img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()" />
           </span>
-          <span class="viz-meta"><b>${esc(v.title)}</b><small>${esc(t.vizOpen)} <span aria-hidden="true">→</span></small></span>
+          <span class="viz-meta"><b>${esc(vt(v.title))}</b><small>${esc(t.vizOpen)} <span aria-hidden="true">→</span></small></span>
         </span>
       </button>`;
     }).join("");
     track.innerHTML = cards + `
       <a class="viz all" href="${TABLEAU_PROFILE}" target="_blank" rel="noopener">
-        <span class="frame-tag"><span aria-hidden="true">▢</span> Tableau Public</span>
+        <span class="frame-tag" aria-hidden="true">&nbsp;</span>
         <span class="viz-card"><span class="all-in"><span class="plus" aria-hidden="true">↗</span><b>${esc(t.vizAll)}</b><small>${esc(t.vizAllSub)}</small></span></span>
       </a>`;
     const box = track.closest(".vizzes");
@@ -456,10 +460,10 @@
     const v = VIZ[+btn.dataset.viz];
     const p = vizParts(v.url);
     const t = T[lang];
-    title.textContent = v.title;
+    title.textContent = vt(v.title);
     body.innerHTML = `
       <div class="viz-frame"><p class="viz-wait">${esc(t.vizLoad)}</p>
-        <iframe src="${esc(p.embed)}" title="${esc(v.title)}" loading="lazy" allowfullscreen></iframe></div>
+        <iframe src="${esc(p.embed)}" title="${esc(vt(v.title))}" loading="lazy" allowfullscreen></iframe></div>
       ${v[lang] ? `<p class="viz-desc">${esc(v[lang])}</p>` : ""}
       <a class="cta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t.vizLink)} <span aria-hidden="true">↗</span></a>`;
     sheet.classList.add("wide");
