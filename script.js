@@ -35,7 +35,7 @@
       lSkill: "# Keahlian",
       dataviz: "Visualisasi data",
       lContact: "# Kontak",
-      coffee: "Ngopi &amp; ngobrol yuk",
+      coffee: "Ada proyek? Chat aku aja",
       close: "Tutup",
       copied: "Link disalin",
       say: ["halo, aku Reza", "magang di Telkom", "suka bikin dashboard", "lulusan Unhas"]
@@ -74,7 +74,7 @@
       lSkill: "# Skills",
       dataviz: "Data visualization",
       lContact: "# Contact",
-      coffee: "Let's grab a coffee &amp; chat",
+      coffee: "Got a project? Just text me",
       close: "Close",
       copied: "Link copied",
       say: ["hi, I'm Reza", "intern at Telkom", "I love dashboards", "Unhas graduate"]
