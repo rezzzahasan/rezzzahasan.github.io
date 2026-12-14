@@ -25,7 +25,7 @@
       you: "Designer",
       hr: "Analyst",
       cert: "Sertifikat",
-      data: "Proyek Data",
+      data: "Analisis Data",
       nCert: "5 sertifikat",
       lSkill: "# Keahlian",
       dataviz: "Visualisasi data",
@@ -59,7 +59,7 @@
       you: "Designer",
       hr: "Analyst",
       cert: "Certificates",
-      data: "Data Projects",
+      data: "Data Analysis",
       nCert: "5 certificates",
       lSkill: "# Skills",
       dataviz: "Data visualization",
@@ -74,7 +74,7 @@
   // Folder contents. Optional fields: img (picture), d (story), pts (key points).
   const folders = {
     id: {
-      data: { title: "Proyek Data", items: [
+      data: { title: "Analisis Data", items: [
         { img: "img/karirnex-dashboard.jpg", t: "Analisis Penjualan Omnichannel: 10.000 Transaksi",
           s: "Excel · PivotTable · VBA · Bootcamp KarirNex, Agu 2026",
           d: "Studi kasus toko oleh-oleh dengan tiga sheet yang saling terhubung: 2.500 pelanggan, 10.000 transaksi, dan 54.961 baris detail produk (data latihan, bukan data toko asli). Saya mengolahnya dari data mentah sampai jadi dashboard dan laporan yang siap dibaca.",
@@ -126,7 +126,7 @@
       ]}
     },
     en: {
-      data: { title: "Data Projects", items: [
+      data: { title: "Data Analysis", items: [
         { img: "img/karirnex-dashboard.jpg", t: "Omnichannel Sales Analysis: 10,000 Transactions",
           s: "Excel · PivotTable · VBA · KarirNex Bootcamp, Aug 2026",
           d: "A case study of a souvenir shop with three linked sheets: 2,500 customers, 10,000 transactions and 54,961 product lines (practice data, not a real store's). I took it from raw data all the way to a dashboard and a ready-to-read report.",
