@@ -145,7 +145,7 @@
   const apply = () => {
     const t = T[lang];
     document.documentElement.lang = lang;
-    document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = t[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n]").forEach((el) => { if (t[el.dataset.i18n] != null) el.innerHTML = t[el.dataset.i18n]; });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
     langBtn.dataset.on = lang;
     renderViz();
