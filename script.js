@@ -5,6 +5,14 @@
       script: "dari angka jadi",
       big: "insight.",
       lead: "Data Analyst &amp; Web Developer.<br /><b>Lulusan Sistem Informasi Unhas, sekarang magang di Telkom Indonesia.</b>",
+      lViz: "# Dashboard Tableau",
+      vizHint: "geser →",
+      vizOpen: "Coba interaktif",
+      vizAll: "Lihat semua viz",
+      vizAllSub: "di Tableau Public",
+      vizLink: "Buka di Tableau Public",
+      vizLoad: "Memuat dashboard…",
+      featured: "UNGGULAN",
       lExp: "# Pengalaman",
       badge: "SEDANG MAGANG",
       role: "<b>Data Analyst &amp; Visualization Intern.</b> Unit Performance, Risk &amp; Quality (PRQ), Nov 2026 sampai sekarang.",
@@ -28,6 +36,14 @@
       script: "from numbers to",
       big: "insight.",
       lead: "Data Analyst &amp; Web Developer.<br /><b>Information Systems graduate from Hasanuddin University, now interning at Telkom Indonesia.</b>",
+      lViz: "# Tableau Dashboards",
+      vizHint: "swipe →",
+      vizOpen: "Try it live",
+      vizAll: "See all vizzes",
+      vizAllSub: "on Tableau Public",
+      vizLink: "Open on Tableau Public",
+      vizLoad: "Loading dashboard…",
+      featured: "FEATURED",
       lExp: "# Experience",
       badge: "CURRENT INTERNSHIP",
       role: "<b>Data Analyst &amp; Visualization Intern.</b> Performance, Risk &amp; Quality (PRQ) unit, Nov 2026 to present.",
@@ -88,6 +104,30 @@
     }
   };
 
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ---------- Tableau Public vizzes ----------
+  // To add a viz: copy its link from Tableau Public and add one entry.
+  // The first entry is shown as the featured one.
+  const TABLEAU_PROFILE = "https://public.tableau.com/app/profile/muhamad.reza.hasan/vizzes";
+  const VIZ = [
+    // { url: "https://public.tableau.com/app/profile/muhamad.reza.hasan/viz/WorkbookName/SheetName",
+    //   title: "Judul viz",
+    //   id: "Satu kalimat isi viz.", en: "One sentence about the viz." },
+  ];
+
+  // Workbook and sheet names from a Tableau Public link
+  const vizParts = (url) => {
+    const m = String(url).match(/\/(?:viz|views)\/([^/?#]+)\/([^/?#]+)/);
+    if (!m) return null;
+    const [, wb, sh] = m;
+    return {
+      thumb: `https://public.tableau.com/static/images/${wb.slice(0, 2)}/${wb}/${sh}/1.png`,
+      embed: `https://public.tableau.com/views/${wb}/${sh}?:showVizHome=no&:embed=y&:display_count=n&:origin=viz_share_link`,
+      link: `https://public.tableau.com/app/profile/muhamad.reza.hasan/viz/${wb}/${sh}`
+    };
+  };
+
   // ---------- Language switch ----------
   let lang = "id";
   try {
@@ -106,9 +146,37 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = t[el.dataset.i18n]; });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
     langBtn.dataset.on = lang;
+    renderViz();
     n = 0;
     if (say) say.textContent = t.say[0];
   };
+
+  function renderViz() {
+    const track = document.getElementById("viz-track");
+    if (!track) return;
+    const t = T[lang];
+    const cards = VIZ.map((v, i) => {
+      const p = vizParts(v.url);
+      if (!p) return "";
+      return `
+      <button class="viz${i === 0 ? " star" : ""}" type="button" data-viz="${i}">
+        <span class="frame-tag">▢ ${esc(String(i + 1).padStart(2, "0"))} · ${esc(v.title)}</span>
+        <span class="viz-card">
+          <span class="thumb">
+            <img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()" />
+            ${i === 0 ? `<em class="star-badge">★ ${esc(t.featured)}</em>` : ""}
+          </span>
+          <span class="viz-meta"><b>${esc(v.title)}</b><small>${esc(t.vizOpen)} <span aria-hidden="true">→</span></small></span>
+        </span>
+      </button>`;
+    }).join("");
+    track.innerHTML = cards + `
+      <a class="viz all" href="${TABLEAU_PROFILE}" target="_blank" rel="noopener">
+        <span class="frame-tag">▢ Tableau Public</span>
+        <span class="viz-card"><span class="all-in"><span class="plus" aria-hidden="true">↗</span><b>${esc(t.vizAll)}</b><small>${esc(t.vizAllSub)}</small></span></span>
+      </a>`;
+    track.closest(".vizzes").classList.toggle("solo", !VIZ.length);
+  }
 
   langBtn.addEventListener("click", () => {
     lang = lang === "id" ? "en" : "id";
@@ -162,7 +230,6 @@
   });
 
   // ---------- Folder sheet ----------
-  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sheet = document.getElementById("sheet");
   const body = document.getElementById("sheet-body");
   const title = document.getElementById("sheet-title");
@@ -181,6 +248,26 @@
       sheet.showModal();
     });
   });
+  // Tableau viz opens in the same sheet; the iframe loads only on tap
+  document.getElementById("viz-track").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-viz]");
+    if (!btn) return;
+    const v = VIZ[+btn.dataset.viz];
+    const p = vizParts(v.url);
+    const t = T[lang];
+    title.textContent = v.title;
+    body.innerHTML = `
+      <div class="viz-frame"><p class="viz-wait">${esc(t.vizLoad)}</p>
+        <iframe src="${esc(p.embed)}" title="${esc(v.title)}" loading="lazy" allowfullscreen></iframe></div>
+      ${v[lang] ? `<p class="viz-desc">${esc(v[lang])}</p>` : ""}
+      <a class="cta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t.vizLink)} <span aria-hidden="true">↗</span></a>`;
+    sheet.classList.add("wide");
+    sheet.showModal();
+  });
+  sheet.addEventListener("close", () => {
+    if (sheet.classList.contains("wide")) { sheet.classList.remove("wide"); body.innerHTML = ""; }
+  });
+
   document.getElementById("close").addEventListener("click", () => sheet.close());
   sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
 }
