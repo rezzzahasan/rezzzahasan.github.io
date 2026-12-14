@@ -20,11 +20,13 @@
       t2: "Excel, Power BI, dan tools internal Telkom.",
       cta: "Lihat CV saya",
       lFolder: "# Folder",
-      nProj: "3 proyek",
+      nProj: "4 proyek",
+      nData: "2 proyek",
       you: "Designer",
       hr: "Analyst",
       cert: "Sertifikat",
-      nCert: "2 sertifikat",
+      data: "Analisis Data",
+      nCert: "5 sertifikat",
       lSkill: "# Keahlian",
       dataviz: "Visualisasi data",
       lContact: "# Kontak",
@@ -52,11 +54,13 @@
       t2: "Excel, Power BI and Telkom's internal tools.",
       cta: "View my CV",
       lFolder: "# Folders",
-      nProj: "3 projects",
+      nProj: "4 projects",
+      nData: "2 projects",
       you: "Designer",
       hr: "Analyst",
       cert: "Certificates",
-      nCert: "2 certificates",
+      data: "Data Analysis",
+      nCert: "5 certificates",
       lSkill: "# Skills",
       dataviz: "Data visualization",
       lContact: "# Contact",
@@ -67,13 +71,45 @@
     }
   };
 
+  // Folder contents. Optional fields: img (picture), d (story), pts (key points).
   const folders = {
     id: {
+      data: { title: "Analisis Data", items: [
+        { img: "img/karirnex-dashboard.jpg", t: "Analisis Penjualan Omnichannel: 10.000 Transaksi",
+          s: "Excel · PivotTable · VBA · Bootcamp KarirNex, Agu 2026",
+          d: "Studi kasus toko oleh-oleh dengan tiga sheet yang saling terhubung: 2.500 pelanggan, 10.000 transaksi, dan 54.961 baris detail produk (data latihan, bukan data toko asli). Saya mengolahnya dari data mentah sampai jadi dashboard dan laporan yang siap dibaca.",
+          pts: [
+            "Menjawab pertanyaan bisnis dengan COUNTIF dan SUMIFS, lalu mengelompokkan 10.000 transaksi secara otomatis memakai nested IF.",
+            "Membangun dashboard interaktif dengan PivotTable dan PivotChart: pendapatan Rp9,17 M, 89,6% pesanan selesai, puncak transaksi di bulan Mei.",
+            "Memperbaiki bug macro VBA yang salah membaca kolom, lalu memakainya untuk membuat laporan PowerPoint otomatis.",
+            "Merangkum semua temuan jadi laporan Word 14 halaman dan deck presentasi."
+          ] },
+        { t: "Dashboard Kepegawaian Rumah Sakit",
+          s: "Power BI · Proyek kuliah, Des 2023",
+          d: "Dashboard satu halaman untuk melihat komposisi pegawai sebuah RSUD di Makassar (data 2022) dalam sekali lihat.",
+          pts: [
+            "Kartu ringkasan jumlah pegawai, laki-laki, dan perempuan.",
+            "Grafik komposisi berdasarkan pendidikan, pangkat golongan, dan kelas jabatan.",
+            "Filter jabatan supaya pembaca bisa menyaring datanya sendiri."
+          ] }
+      ]},
       maestro: { title: "Web App", items: [
-        { t: "Aplikasi penjualan Maestro Motor", s: "Google Apps Script · Google Sheets",
-          d: "Sistem penjualan untuk toko sparepart dan jasa service motor. Mencatat penjualan barang dan service, stok masuk dan keluar, retur, serta upah karyawan. Pemilik bisa memantau penjualan, pemasukan, dan stok dari HP dengan tampilan sederhana ala iOS." }
+        { t: "Aplikasi Penjualan Maestro Motor", s: "Google Apps Script · Google Sheets · Dipakai sehari-hari",
+          d: "Web app untuk toko sparepart dan bengkel motor. Semua transaksi tercatat di satu tempat, dan pemilik bisa memantau penjualan, pemasukan, serta stok langsung dari HP.",
+          pts: [
+            "Mencatat penjualan barang dan jasa service, stok masuk dan keluar, serta retur.",
+            "Mengelola upah karyawan, baik yang dibayar langsung maupun gaji bulanan.",
+            "Tampilan sederhana ala iOS dengan tulisan besar, nyaman dipakai di layar HP."
+          ] }
       ]},
       uiux: { title: "UI/UX", items: [
+        { img: "img/yukuliah.jpg", t: "YuKuliah: Aplikasi Rekomendasi Kampus", s: "Skripsi · Design Thinking · Figma, 2026",
+          d: "Ada 4.416 perguruan tinggi aktif di Indonesia, dan calon mahasiswa sering kebanjiran informasi. YuKuliah membantu mereka menemukan jurusan dan kampus yang cocok lewat tes minat RIASEC, pencarian kampus, serta info pendaftaran dan beasiswa.",
+          pts: [
+            "Wawancara 5 calon pengguna, lalu menyusun persona, user flow, sitemap, dan design system.",
+            "Prototipe dari wireframe sampai high-fidelity di Figma.",
+            "Uji usability dengan SUS pada 20 responden: skor 84,75, kategori Excellent (grade A)."
+          ] },
         { img: "img/Niagahoster.png", t: "Niagahoster", s: "Redesign · Project-Based Internship, Des 2023 – Jan 2024",
           d: "Redesign landing page dan alur checkout supaya pembelian paket hosting lebih mudah." },
         { img: "img/HiColleagues.png", t: "HiColleagues", s: "Redesign landing page",
@@ -82,16 +118,50 @@
           d: "Mendesain dan membangun halaman utama website Ratu Boga." }
       ]},
       cert: { title: "Sertifikat", items: [
-        { img: "img/Certificate-Niagahoster.png", t: "UI/UX Designer Project-Based Internship", s: "Niagahoster · Des 2023 – Jan 2024" },
-        { img: "img/Certificate-MySkill.png", t: "Figma for UI/UX Design", s: "MySkill · Feb 2024" }
+        { img: "img/cert-karirnex.jpg", t: "Microsoft Office Specialist: Excel, Word & PowerPoint", s: "KarirNex · Agu 2026 · Predikat EXPERT" },
+        { img: "img/cert-msib.jpg", t: "Studi Independen Web Development (MSIB Batch 6)", s: "Infinite Learning · Feb – Jun 2024" },
+        { img: "img/Certificate-Niagahoster.png", t: "UI/UX Designer Project-Based Internship", s: "Niagahoster × Rakamin · Des 2023 – Jan 2024" },
+        { img: "img/Certificate-MySkill.png", t: "Figma for UI/UX Design", s: "MySkill · Feb 2024" },
+        { img: "img/cert-myskill-dashboard.jpg", t: "Designing Dashboard UI", s: "MySkill · Jan 2024" }
       ]}
     },
     en: {
+      data: { title: "Data Analysis", items: [
+        { img: "img/karirnex-dashboard.jpg", t: "Omnichannel Sales Analysis: 10,000 Transactions",
+          s: "Excel · PivotTable · VBA · KarirNex Bootcamp, Aug 2026",
+          d: "A case study of a souvenir shop with three linked sheets: 2,500 customers, 10,000 transactions and 54,961 product lines (practice data, not a real store's). I took it from raw data all the way to a dashboard and a ready-to-read report.",
+          pts: [
+            "Answered business questions with COUNTIF and SUMIFS, then auto-grouped all 10,000 transactions with nested IFs.",
+            "Built an interactive PivotTable and PivotChart dashboard: Rp9.17B revenue, 89.6% of orders completed, transactions peaking in May.",
+            "Fixed a VBA macro bug that read the wrong column, then used it to generate a PowerPoint report automatically.",
+            "Wrapped the findings into a 14-page Word report and a presentation deck."
+          ] },
+        { t: "Hospital Staff Dashboard",
+          s: "Power BI · University project, Dec 2023",
+          d: "A one-page dashboard showing the staff make-up of a public hospital in Makassar (2022 data) at a glance.",
+          pts: [
+            "Summary cards for total, male and female staff.",
+            "Charts by education level, civil-service rank and job class.",
+            "A job filter so readers can slice the data themselves."
+          ] }
+      ]},
       maestro: { title: "Web App", items: [
-        { t: "Maestro Motor sales app", s: "Google Apps Script · Google Sheets",
-          d: "A sales system for a motorcycle parts and service shop. It records sales of parts and service jobs, stock in and out, returns, and staff wages. The owner checks sales, income and stock from a phone with a simple iOS-style layout." }
+        { t: "Maestro Motor Sales App", s: "Google Apps Script · Google Sheets · In daily use",
+          d: "A web app for a motorcycle parts and repair shop. Every transaction lives in one place, and the owner can check sales, income and stock straight from a phone.",
+          pts: [
+            "Records sales of parts and service jobs, stock in and out, and returns.",
+            "Handles staff wages, both paid on the spot and as a monthly salary.",
+            "A simple iOS-style layout with large text, easy to use on a phone."
+          ] }
       ]},
       uiux: { title: "UI/UX", items: [
+        { img: "img/yukuliah.jpg", t: "YuKuliah: Campus Recommendation App", s: "Undergraduate thesis · Design Thinking · Figma, 2026",
+          d: "Indonesia has 4,416 active universities, and future students are often buried in information. YuKuliah helps them find a fitting major and campus through a RIASEC interest test, campus search, and admission and scholarship info.",
+          pts: [
+            "Interviewed 5 potential users, then built personas, user flows, a sitemap and a design system.",
+            "Prototyped from wireframes to high fidelity in Figma.",
+            "Usability-tested with SUS on 20 respondents: a score of 84.75, rated Excellent (grade A)."
+          ] },
         { img: "img/Niagahoster.png", t: "Niagahoster", s: "Redesign · Project-Based Internship, Dec 2023 – Jan 2024",
           d: "Redesigned the landing page and checkout flow to make buying hosting packages easier." },
         { img: "img/HiColleagues.png", t: "HiColleagues", s: "Landing page redesign",
@@ -100,8 +170,11 @@
           d: "Designed and built the core pages of the Ratu Boga website." }
       ]},
       cert: { title: "Certificates", items: [
-        { img: "img/Certificate-Niagahoster.png", t: "UI/UX Designer Project-Based Internship", s: "Niagahoster · Dec 2023 – Jan 2024" },
-        { img: "img/Certificate-MySkill.png", t: "Figma for UI/UX Design", s: "MySkill · Feb 2024" }
+        { img: "img/cert-karirnex.jpg", t: "Microsoft Office Specialist: Excel, Word & PowerPoint", s: "KarirNex · Aug 2026 · EXPERT level" },
+        { img: "img/cert-msib.jpg", t: "Independent Study in Web Development (MSIB Batch 6)", s: "Infinite Learning · Feb – Jun 2024" },
+        { img: "img/Certificate-Niagahoster.png", t: "UI/UX Designer Project-Based Internship", s: "Niagahoster × Rakamin · Dec 2023 – Jan 2024" },
+        { img: "img/Certificate-MySkill.png", t: "Figma for UI/UX Design", s: "MySkill · Feb 2024" },
+        { img: "img/cert-myskill-dashboard.jpg", t: "Designing Dashboard UI", s: "MySkill · Jan 2024" }
       ]}
     }
   };
@@ -216,6 +289,33 @@
     }, 2600);
   }
 
+  // ---------- Multiplayer cursors roam across every folder ----------
+  const deck = document.querySelector(".folders");
+  if (deck) {
+    const curs = [...deck.querySelectorAll(".cursor")];
+    const cards = [...deck.querySelectorAll(".folder")];
+    const at = curs.map(() => -1);
+    const place = (c, i) => {
+      // pick a folder neither cursor is on right now
+      let k, tries = 0;
+      do { k = Math.floor(Math.random() * cards.length); } while (at.includes(k) && ++tries < 20);
+      at[i] = k;
+      const f = cards[k];
+      const x = Math.min(f.offsetLeft + f.offsetWidth * (0.2 + Math.random() * 0.55), deck.clientWidth - c.offsetWidth - 4);
+      const y = f.offsetTop + f.offsetHeight * (0.22 + Math.random() * 0.45);
+      c.style.setProperty("--x", `${Math.round(x)}px`);
+      c.style.setProperty("--y", `${Math.round(y)}px`);
+    };
+    curs.forEach(place);
+    if (!calm && cards.length > 1) {
+      curs.forEach((c, i) => {
+        const hop = () => { if (!document.hidden) place(c, i); setTimeout(hop, 2200 + Math.random() * 1600); };
+        setTimeout(hop, 900 + i * 1100);
+      });
+    }
+    addEventListener("resize", () => curs.forEach(place));
+  }
+
   // ---------- Toast ----------
   const toast = document.getElementById("toast");
   const show = (msg) => {
@@ -249,6 +349,7 @@
           <h4>${esc(i.t)}</h4>
           <p class="sub">${esc(i.s)}</p>
           ${i.d ? `<p>${esc(i.d)}</p>` : ""}
+          ${i.pts ? `<ul class="pts">${i.pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         </article>`).join("");
       sheet.showModal();
     });
