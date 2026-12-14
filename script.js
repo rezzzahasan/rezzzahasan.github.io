@@ -370,49 +370,39 @@
     });
   }
 
-  // ---------- Headline frame: drag to move, pull a corner to resize, springs back ----------
-  const frame = document.querySelector(".sel");
-  if (frame) {
-    const size = frame.querySelector(".sel-size");
-    const corners = [[-1, -1], [1, -1], [-1, 1], [1, 1]]; // which way each handle grows the box
+  // ---------- Headline frame: pull a corner handle, it springs back (text stays put) ----------
+  const box = document.querySelector(".sel-box");
+  if (box) {
+    const size = box.querySelector(".sel-size");
+    const dirs = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
     let st = null;
-    const show = (s) => {
-      const r = frame.getBoundingClientRect();
-      size.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}${s ? ` · ${Math.round(s * 100)}%` : ""}`;
-    };
-    frame.addEventListener("pointerdown", (e) => {
-      const k = [...frame.querySelectorAll("i")].indexOf(e.target);
-      const r = frame.getBoundingClientRect();
-      st = { x: e.clientX, y: e.clientY, k, w: r.width, h: r.height };
-      if (k >= 0) {
-        const [sx, sy] = corners[k];
-        frame.style.transformOrigin = `${sx < 0 ? "right" : "left"} ${sy < 0 ? "bottom" : "top"}`;
-      }
-      frame.classList.add("drag");
-      frame.setPointerCapture(e.pointerId);
-      show();
+    box.querySelectorAll("i").forEach((h, k) => {
+      h.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        st = { x: e.clientX, y: e.clientY, k, w: box.offsetWidth, h: box.offsetHeight };
+        box.classList.add("drag");
+        h.setPointerCapture(e.pointerId);
+      });
+      h.addEventListener("pointermove", (e) => {
+        if (!st) return;
+        const [sx, sy] = dirs[st.k];
+        // grow the frame from the bottom-right edge whichever corner is pulled
+        const gx = Math.max(-st.w * 0.4, Math.min(160, (e.clientX - st.x) * sx));
+        const gy = Math.max(-st.h * 0.4, Math.min(100, (e.clientY - st.y) * sy));
+        box.style.setProperty("--gx", `${gx}px`);
+        box.style.setProperty("--gy", `${gy}px`);
+        size.textContent = `${Math.round(st.w + gx)} × ${Math.round(st.h + gy)}`;
+      });
+      const drop = () => {
+        if (!st) return;
+        st = null;
+        box.classList.remove("drag");
+        box.style.removeProperty("--gx");
+        box.style.removeProperty("--gy");
+      };
+      h.addEventListener("pointerup", drop);
+      h.addEventListener("pointercancel", drop);
     });
-    frame.addEventListener("pointermove", (e) => {
-      if (!st) return;
-      const dx = e.clientX - st.x, dy = e.clientY - st.y;
-      if (st.k < 0) {
-        frame.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.max(-6, Math.min(6, dx / 20))}deg)`;
-        show();
-      } else {
-        const [sx, sy] = corners[st.k];
-        const s = Math.max(0.6, Math.min(1.6, 1 + (dx * sx / st.w + dy * sy / st.h) / 2));
-        frame.style.transform = `scale(${s})`;
-        show(s);
-      }
-    });
-    const drop = () => {
-      if (!st) return;
-      st = null;
-      frame.classList.remove("drag");
-      frame.style.transform = "";
-    };
-    frame.addEventListener("pointerup", drop);
-    frame.addEventListener("pointercancel", drop);
   }
 
   // ---------- Toast ----------
