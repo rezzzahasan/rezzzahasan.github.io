@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261214e" />
+  <link rel="stylesheet" href="style.css?v=20261214f" />
 </head>
 <body>
   <main>
@@ -87,13 +87,14 @@
       <button class="folder purple" type="button" data-open="uiux">
         <span class="papers"><span class="paper"><img src="img/yukuliah.jpg" alt="" /></span><span class="paper"><img src="img/Niagahoster.png" alt="" /></span><span class="paper"><img src="img/ratu-boga.png" alt="" /></span></span>
         <span class="front"><b>UI/UX</b><small data-i18n="nProj">4 proyek</small></span>
-        <span class="cursor c-blue" data-i18n="you">Designer</span>
       </button>
       <button class="folder red" type="button" data-open="cert">
         <span class="papers"><span class="paper"><img src="img/Certificate-Niagahoster.png" alt="" /></span><span class="paper"><img src="img/cert-karirnex.jpg" alt="" /></span></span>
         <span class="front"><b data-i18n="cert">Sertifikat</b><small data-i18n="nCert">5 sertifikat</small></span>
-        <span class="cursor c-purple" data-i18n="hr">Analyst</span>
       </button>
+      <!-- Multiplayer cursors roam across every folder (script.js) -->
+      <span class="cursor c-blue" data-i18n="you" aria-hidden="true">Designer</span>
+      <span class="cursor c-purple" data-i18n="hr" aria-hidden="true">Analyst</span>
     </section>
 
     <!-- Skills -->
@@ -128,6 +129,6 @@
   </dialog>
   <p id="toast" class="toast" role="status"></p>
 
-  <script src="script.js?v=20261214e"></script>
+  <script src="script.js?v=20261214f"></script>
 </body>
 </html>

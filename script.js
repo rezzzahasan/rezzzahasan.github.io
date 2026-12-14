@@ -289,6 +289,33 @@
     }, 2600);
   }
 
+  // ---------- Multiplayer cursors roam across every folder ----------
+  const deck = document.querySelector(".folders");
+  if (deck) {
+    const curs = [...deck.querySelectorAll(".cursor")];
+    const cards = [...deck.querySelectorAll(".folder")];
+    const at = curs.map(() => -1);
+    const place = (c, i) => {
+      // pick a folder neither cursor is on right now
+      let k, tries = 0;
+      do { k = Math.floor(Math.random() * cards.length); } while (at.includes(k) && ++tries < 20);
+      at[i] = k;
+      const f = cards[k];
+      const x = Math.min(f.offsetLeft + f.offsetWidth * (0.2 + Math.random() * 0.55), deck.clientWidth - c.offsetWidth - 4);
+      const y = f.offsetTop + f.offsetHeight * (0.22 + Math.random() * 0.45);
+      c.style.setProperty("--x", `${Math.round(x)}px`);
+      c.style.setProperty("--y", `${Math.round(y)}px`);
+    };
+    curs.forEach(place);
+    if (!calm && cards.length > 1) {
+      curs.forEach((c, i) => {
+        const hop = () => { if (!document.hidden) place(c, i); setTimeout(hop, 2200 + Math.random() * 1600); };
+        setTimeout(hop, 900 + i * 1100);
+      });
+    }
+    addEventListener("resize", () => curs.forEach(place));
+  }
+
   // ---------- Toast ----------
   const toast = document.getElementById("toast");
   const show = (msg) => {
