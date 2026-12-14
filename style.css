@@ -283,8 +283,9 @@ dialog .cta { color: #fff; }
   content: ""; position: absolute; left: -12px; top: -12px; width: 14px; height: 14px;
   background: inherit; clip-path: polygon(0 0, 100% 45%, 50% 55%, 40% 100%);
 }
-.c-blue { background: var(--sel); }
-.c-purple { background: var(--purple); }
+.c-blue { background: #FF8E4C; color: #1A1A1A; }
+.c-purple { background: #2F6BFF; color: #fff; }
+.c-blue, .c-purple { box-shadow: 0 0 0 2px #fff, 0 3px 8px rgba(0,0,0,.18); }
 
 /* Skill stickers */
 .stickers { list-style: none; padding: 0 3px 3px 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
