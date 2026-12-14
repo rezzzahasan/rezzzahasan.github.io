@@ -361,6 +361,21 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .c-purple { background: #2F6BFF; color: #fff; }
 .c-blue, .c-purple { box-shadow: 0 0 0 2px #fff, 0 3px 8px rgba(0,0,0,.18); }
 
+/* Hero stats row */
+.stats { grid-column: 1 / -1; list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stats li { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 10px 10px 9px; display: grid; gap: 2px; box-shadow: 3px 3px 0 var(--ink); }
+.stats b { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
+.stats span { font-size: 12.5px; line-height: 1.25; color: var(--muted); font-weight: 600; }
+
+/* Tool icons */
+.tools { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; }
+.tools li { display: grid; justify-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; text-align: center; line-height: 1.2; }
+.ico {
+  display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px;
+  background: var(--c); color: var(--t); font-weight: 900; font-size: 18px; letter-spacing: -0.02em;
+  border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+}
+
 /* Skill stickers */
 .stickers { list-style: none; padding: 0 3px 3px 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .stickers li {
@@ -472,6 +487,9 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   .label { margin-top: 40px; font-size: 15px; }
   .dark { padding: 22px; }
   .ticks { grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+  .tools { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .stats { max-width: 520px; }
+  .stats b { font-size: 26px; }
   .cta { max-width: 300px; }
   .folders { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .vizzes { margin: 0 -32px; }
