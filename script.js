@@ -94,12 +94,28 @@
           ] }
       ]},
       maestro: { title: "Web App", items: [
-        { t: "Aplikasi Penjualan Maestro Motor", s: "Google Apps Script · Google Sheets · Dipakai sehari-hari",
-          d: "Web app untuk toko sparepart dan bengkel motor. Semua transaksi tercatat di satu tempat, dan pemilik bisa memantau penjualan, pemasukan, serta stok langsung dari HP.",
-          pts: [
-            "Mencatat penjualan barang dan jasa service, stok masuk dan keluar, serta retur.",
-            "Mengelola upah karyawan, baik yang dibayar langsung maupun gaji bulanan.",
-            "Tampilan sederhana ala iOS dengan tulisan besar, nyaman dipakai di layar HP."
+        { t: "Aplikasi Penjualan Maestro Motor", s: "Vibe coding · Self-hosted · Mulai Okt 2026",
+          d: "Web app kasir, stok, dan upah untuk bengkel dan toko sparepart keluarga. Dibangun sesuai kebutuhan pemilik, bukan sebaliknya.",
+          cs: [
+            { k: "Masalah", p: "Toko belum punya pencatatan. Nota hanya dibuat kalau pelanggan minta.",
+              pts: [
+                "Stok sering selisih, dan barang kadang dipesan dobel padahal masih ada.",
+                "Jasa Service yang sudah dibayar langsung oleh pelanggan kadang ditagih lagi ke toko.",
+                "Untuk memastikan siapa bekerja dan jam berapa, pemilik harus memutar ulang CCTV."
+              ] },
+            { k: "Proses", p: "Dibangun mulai Oktober 2026 setelah lulus, dengan vibe coding (dibantu AI) di laptop, lalu di-deploy sendiri memakai domain gratis dan laptop sebagai server.",
+              pts: [
+                "Toko pernah mencoba aplikasi kasir berbayar, tapi fiturnya terlalu banyak dan membingungkan. Jadi aplikasi ini hanya berisi fitur yang benar-benar dipakai.",
+                "Diuji langsung oleh penggunanya: pemilik dan dua kasir yang bergantian hari.",
+                "Tiap revisi berangkat dari pertanyaan sederhana: bagian mana yang susah saat input data, cek stok, dan di kasir, sampai apakah tulisan dan warnanya cukup jelas."
+              ] },
+            { k: "Insight", p: "Sekarang alur uang dan barang di toko jauh lebih jelas.",
+              pts: [
+                "Penjualan barang, jasa Service, stok masuk dan keluar, retur, serta upah karyawan tercatat di satu tempat.",
+                "Stok bisa dicek sebelum order, dan pembayaran upah Service tercatat sehingga mudah dicocokkan.",
+                "Datanya memperlihatkan barang paling laku, waktu paling ramai, dan porsi jasa Service dibanding penjualan barang.",
+                "Pelajaran terbesar: untuk pengguna orang tua, fitur sedikit tapi tepat lebih berguna daripada aplikasi yang lengkap."
+              ] }
           ] }
       ]},
       uiux: { title: "UI/UX", items: [
@@ -146,12 +162,28 @@
           ] }
       ]},
       maestro: { title: "Web App", items: [
-        { t: "Maestro Motor Sales App", s: "Google Apps Script · Google Sheets · In daily use",
-          d: "A web app for a motorcycle parts and repair shop. Every transaction lives in one place, and the owner can check sales, income and stock straight from a phone.",
-          pts: [
-            "Records sales of parts and service jobs, stock in and out, and returns.",
-            "Handles staff wages, both paid on the spot and as a monthly salary.",
-            "A simple iOS-style layout with large text, easy to use on a phone."
+        { t: "Maestro Motor Sales App", s: "Vibe coding · Self-hosted · Started Oct 2026",
+          d: "A cashier, stock and wage web app for my family's motorcycle repair and parts shop. Built around what the owner needs, not the other way round.",
+          cs: [
+            { k: "Problem", p: "The shop kept no records. Receipts were written only when a customer asked for one.",
+              pts: [
+                "Stock often didn't add up, and parts were sometimes reordered while still on the shelf.",
+                "Service jobs already paid for by the customer were sometimes claimed again from the shop.",
+                "To check who worked and when, the owner had to rewind the CCTV footage."
+              ] },
+            { k: "Process", p: "Started in October 2026 after graduating. Vibe coded (AI-assisted) on my laptop, then self-deployed on a free domain with the laptop as the server.",
+              pts: [
+                "The shop had tried a paid POS app, but it had so many features it confused the owner. This app only has the features the shop actually uses.",
+                "Tested by its real users: the owner and two cashiers who work on different days.",
+                "Every revision started from simple questions: what's hard when entering data, checking stock or at the till, down to whether the text and colours are clear enough."
+              ] },
+            { k: "Insight", p: "Money and stock at the shop are now far clearer.",
+              pts: [
+                "Sales of parts and service jobs, stock in and out, returns and staff wages all live in one place.",
+                "Stock can be checked before ordering, and service wage payments are recorded, so they're easy to reconcile.",
+                "The data shows the best-selling items, the busiest times, and the share of service work versus parts sales.",
+                "Biggest lesson: for older users, a few well-chosen features beat a complete app."
+              ] }
           ] }
       ]},
       uiux: { title: "UI/UX", items: [
@@ -350,6 +382,12 @@
           <p class="sub">${esc(i.s)}</p>
           ${i.d ? `<p>${esc(i.d)}</p>` : ""}
           ${i.pts ? `<ul class="pts">${i.pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          ${i.cs ? `<ol class="cs">${i.cs.map((c, n) => `
+            <li class="cs-step">
+              <p class="cs-k"><span>${String(n + 1).padStart(2, "0")}</span>${esc(c.k)}</p>
+              <p>${esc(c.p)}</p>
+              <ul class="pts">${c.pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+            </li>`).join("")}</ol>` : ""}
         </article>`).join("");
       sheet.showModal();
     });
