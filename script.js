@@ -12,7 +12,6 @@
       vizAllSub: "di Tableau Public",
       vizLink: "Buka di Tableau Public",
       vizLoad: "Memuat dashboard…",
-      featured: "UNGGULAN",
       lExp: "# Pengalaman",
       badge: "SEDANG MAGANG",
       role: "<b>Data Analyst &amp; Visualization Intern.</b> Unit Performance, Risk &amp; Quality (PRQ), Nov 2026 sampai sekarang.",
@@ -21,6 +20,7 @@
       cta: "Lihat CV saya",
       lFolder: "# Karya",
       lFeat: "# Proyek unggulan",
+      share: "Bagikan",
       featBadge: "STUDI KASUS",
       featSub: "Web app kasir, stok, dan upah untuk bengkel keluarga. Dipakai pemilik dan 2 kasir.",
       s1: "Masalah", s2: "Proses", s3: "Insight",
@@ -51,7 +51,6 @@
       vizAllSub: "on Tableau Public",
       vizLink: "Open on Tableau Public",
       vizLoad: "Loading dashboard…",
-      featured: "FEATURED",
       lExp: "# Experience",
       badge: "CURRENT INTERNSHIP",
       role: "<b>Data Analyst &amp; Visualization Intern.</b> Performance, Risk &amp; Quality (PRQ) unit, Nov 2026 to present.",
@@ -60,6 +59,7 @@
       cta: "View my CV",
       lFolder: "# Work",
       lFeat: "# Featured project",
+      share: "Share",
       featBadge: "CASE STUDY",
       featSub: "A cashier, stock and wage web app for my family's repair shop. Used by the owner and 2 cashiers.",
       s1: "Problem", s2: "Process", s3: "Insight",
@@ -225,8 +225,9 @@
 
   // ---------- Tableau Public vizzes ----------
   // To add a viz: copy its link from Tableau Public and add one entry.
-  // The first entry is shown as the featured one.
-  const TABLEAU_PROFILE = "https://public.tableau.com/app/profile/muhamad.reza.hasan/vizzes";
+  // The first entry gets a selected-frame outline.
+  const PROFILE = "https://public.tableau.com/app/profile/muhamad.reza.hasan";
+  const TABLEAU_PROFILE = `${PROFILE}/vizzes`;
   const VIZ = [
     { url: "https://public.tableau.com/views/TB_H071211010_MuhamadRezaHasan/Dashboard1",
       title: "Dashboard Tableau", id: "", en: "" },
@@ -236,6 +237,9 @@
   ];
 
   // Workbook and sheet names from a Tableau Public link
+  const vizTrack = document.getElementById("viz-track");
+  const pad2 = (k) => String(k).padStart(2, "0");
+  const ptsList = (a) => `<ul class="pts">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const vizParts = (url) => {
     const m = String(url).match(/\/(?:viz|views)\/([^/?#]+)\/([^/?#]+)/);
     if (!m) return null;
@@ -243,7 +247,7 @@
     return {
       thumb: `https://public.tableau.com/static/images/${wb.slice(0, 2)}/${wb}/${sh}/1.png`,
       embed: `https://public.tableau.com/views/${wb}/${sh}?:showVizHome=no&:embed=y&:display_count=n&:origin=viz_share_link`,
-      link: `https://public.tableau.com/app/profile/muhamad.reza.hasan/viz/${wb}/${sh}`
+      link: `${PROFILE}/viz/${wb}/${sh}`
     };
   };
 
@@ -271,7 +275,7 @@
   };
 
   function renderViz() {
-    const track = document.getElementById("viz-track");
+    const track = vizTrack;
     if (!track) return;
     const t = T[lang];
     const cards = VIZ.map((v, i) => {
@@ -279,11 +283,10 @@
       if (!p) return "";
       return `
       <button class="viz${i === 0 ? " star" : ""}" type="button" data-viz="${i}">
-        <span class="frame-tag">▢ ${esc(String(i + 1).padStart(2, "0"))} · ${esc(v.title)}</span>
+        <span class="frame-tag"><span aria-hidden="true">▢</span> Frame ${pad2(i + 1)}</span>
         <span class="viz-card">
           <span class="thumb">
             <img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()" />
-            ${i === 0 ? `<em class="star-badge">★ ${esc(t.featured)}</em>` : ""}
           </span>
           <span class="viz-meta"><b>${esc(v.title)}</b><small>${esc(t.vizOpen)} <span aria-hidden="true">→</span></small></span>
         </span>
@@ -291,11 +294,12 @@
     }).join("");
     track.innerHTML = cards + `
       <a class="viz all" href="${TABLEAU_PROFILE}" target="_blank" rel="noopener">
-        <span class="frame-tag">▢ Tableau Public</span>
+        <span class="frame-tag"><span aria-hidden="true">▢</span> Tableau Public</span>
         <span class="viz-card"><span class="all-in"><span class="plus" aria-hidden="true">↗</span><b>${esc(t.vizAll)}</b><small>${esc(t.vizAllSub)}</small></span></span>
       </a>`;
-    track.closest(".vizzes").classList.toggle("solo", !VIZ.length);
-    track.closest(".vizzes").classList.toggle("few", VIZ.length < 2);
+    const box = track.closest(".vizzes");
+    box.classList.toggle("solo", !VIZ.length);
+    box.classList.toggle("few", VIZ.length < 2);
   }
 
   langBtn.addEventListener("click", () => {
@@ -355,7 +359,13 @@
         setTimeout(hop, 900 + i * 1100);
       });
     }
-    addEventListener("resize", () => curs.forEach(place));
+    // phones fire resize when the URL bar hides; only re-place when the width really changes
+    let deckW = deck.clientWidth;
+    addEventListener("resize", () => {
+      if (deck.clientWidth === deckW) return;
+      deckW = deck.clientWidth;
+      curs.forEach(place);
+    });
   }
 
   // ---------- Toast ----------
@@ -391,19 +401,19 @@
           <h4>${esc(i.t)}</h4>
           <p class="sub">${esc(i.s)}</p>
           ${i.d ? `<p>${esc(i.d)}</p>` : ""}
-          ${i.pts ? `<ul class="pts">${i.pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-          ${i.cs ? `<ol class="cs">${i.cs.map((c, n) => `
+          ${i.pts ? ptsList(i.pts) : ""}
+          ${i.cs ? `<ol class="cs">${i.cs.map((c, k) => `
             <li class="cs-step">
-              <p class="cs-k"><span>${String(n + 1).padStart(2, "0")}</span>${esc(c.k)}</p>
+              <p class="cs-k"><span>${pad2(k + 1)}</span>${esc(c.k)}</p>
               <p>${esc(c.p)}</p>
-              <ul class="pts">${c.pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+              ${ptsList(c.pts)}
             </li>`).join("")}</ol>` : ""}
         </article>`).join("");
       sheet.showModal();
     });
   });
   // Tableau viz opens in the same sheet; the iframe loads only on tap
-  document.getElementById("viz-track").addEventListener("click", (e) => {
+  vizTrack.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-viz]");
     if (!btn) return;
     const v = VIZ[+btn.dataset.viz];
