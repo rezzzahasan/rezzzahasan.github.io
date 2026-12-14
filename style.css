@@ -96,25 +96,92 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
   transform-origin: 50% 0; z-index: 3;
   animation: swing 4.5s ease-in-out infinite;
 }
+.js .lanyard { animation: none; transform: rotate(2deg); }
 @keyframes swing { 0%,100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
+
+/* Woven fabric strap: fine weave lines, rounded shading, stitched edges */
 .strap {
-  width: 22px; height: 150px; background: var(--sel);
-  display: grid; place-items: center; overflow: hidden;
+  position: relative; width: 22px; height: 150px; overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 1px, transparent 1px 2px),
+    linear-gradient(90deg, #1a5fc9 0%, #2d7ff9 22%, #3b8bff 50%, #2d7ff9 78%, #1755b8 100%);
+  box-shadow: 2px 3px 6px -2px rgba(0,0,0,.35);
 }
-.strap span { writing-mode: vertical-rl; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
-.clip { width: 18px; height: 16px; border: 3px solid #a9a9a4; border-top: 0; border-radius: 0 0 6px 6px; margin-top: -2px; }
+.strap::before, .strap::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 0;
+  border-left: 1px dashed rgba(255,255,255,.38);
+}
+.strap::before { left: 2px; }
+.strap::after { right: 2px; }
+.strap span {
+  position: absolute; left: 50%; bottom: 6px; translate: -50% 0;
+  writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap;
+  color: #fff; font-size: 8.5px; font-weight: 800; letter-spacing: .12em;
+  text-shadow: 0 1px 0 rgba(0,0,0,.18); opacity: .95;
+}
+
+/* Metal hardware: crimp cap, split ring, swivel clasp */
+.hook { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: -3px; z-index: 1; }
+.hook i { display: block; }
+.crimp {
+  width: 26px; height: 11px; border-radius: 3px 3px 4px 4px;
+  background: linear-gradient(90deg, #7a7f86, #eef0f2 30%, #b9bec4 52%, #f7f8f9 70%, #80858c);
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.18), 0 2px 3px -1px rgba(0,0,0,.35);
+}
+.ring {
+  width: 16px; height: 16px; margin-top: -3px; border-radius: 50%;
+  background: radial-gradient(circle, transparent 4.4px, #6f747a 4.9px, #f3f4f6 5.9px, #b3b8be 6.9px, #6c7177 7.7px, transparent 8.2px);
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.3));
+}
+.clasp {
+  position: relative; width: 10px; height: 22px; margin-top: -4px; border-radius: 5px 5px 4px 4px;
+  background: linear-gradient(90deg, #73787f, #f1f3f5 35%, #aeb3b9 60%, #7a7f86);
+  box-shadow: 0 2px 3px -1px rgba(0,0,0,.4);
+}
+.clasp::after { content: ""; position: absolute; left: 4px; top: 5px; width: 2px; height: 11px; border-radius: 1px; background: rgba(0,0,0,.35); }
+
+/* Hard plastic badge holder */
 .idcard {
-  position: relative; width: 140px; background: #fff; border-radius: 16px;
-  border: 4px solid var(--ink); padding: 6px; margin-top: -2px;
-  display: grid; gap: 7px;
-  box-shadow: 0 18px 30px -16px rgba(0,0,0,.45);
+  position: relative; width: 140px; margin-top: -9px;
+  padding: 13px 5px 5px; border-radius: 16px;
+  background: linear-gradient(160deg, #2e2f33 0%, #141518 45%, #0b0b0d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.6),
+    0 1px 1px rgba(0,0,0,.25), 0 10px 16px -8px rgba(0,0,0,.4), 0 28px 38px -22px rgba(0,0,0,.45);
+  transform-origin: 50% 4px; touch-action: none; cursor: grab;
+  -webkit-user-select: none; user-select: none;
 }
-.idcard .photo { display: block; object-fit: cover; background: #d6e4f5; width: 100%; height: auto; aspect-ratio: 1; border-radius: 9px; }
+.idcard.drag { cursor: grabbing; }
+.slot {
+  position: absolute; left: 50%; top: 4px; translate: -50% 0;
+  width: 30px; height: 6px; border-radius: 3px;
+  background: var(--bg); box-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.12);
+}
+.id-face {
+  position: relative; overflow: hidden; display: grid; gap: 7px;
+  background: linear-gradient(180deg, #fff, #f7f7f5); border-radius: 11px; padding: 6px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.idcard .photo { display: block; object-fit: cover; background: #d6e4f5; width: 100%; height: auto; aspect-ratio: 1; border-radius: 7px; -webkit-user-drag: none; pointer-events: none; }
 .id-info { display: grid; justify-items: start; gap: 4px; padding: 0 2px; }
-.id-name { margin: 0; font-weight: 900; font-size: 15px; line-height: 1; letter-spacing: -0.01em; }
+.id-name { margin: 0; font-weight: 900; font-size: 15px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
 .id-role { margin: 0; background: var(--ink); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .06em; padding: 3px 6px; border-radius: 4px; }
 .id-foot { display: flex; align-items: center; gap: 6px; padding: 0 2px 2px; font-size: 8px; font-weight: 700; color: var(--muted); }
 .barcode { flex: 1; height: 14px; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 3px, var(--ink) 3px 5px, transparent 5px 6px); }
+/* Glossy plastic sleeve: soft top glare + a diagonal streak that slides as the card moves */
+.sheen {
+  position: absolute; inset: 0 -100%; pointer-events: none; mix-blend-mode: screen;
+  background:
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,.38) 46%, rgba(255,255,255,.08) 50%, transparent 56%),
+    linear-gradient(112deg, transparent 58%, rgba(255,255,255,.14) 61%, transparent 64%);
+  transform: translateX(var(--sx, 0%));
+}
+.id-face::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,.35), transparent 22%, transparent 80%, rgba(0,0,0,.04));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
 .claude {
   position: absolute; right: -16px; top: -16px; width: 38px; height: 38px;
   display: grid; place-items: center; background: #fff; border-radius: 50%;
@@ -377,7 +444,9 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   .sel { font-size: 96px; }
   .lead { font-size: 19px; max-width: 46ch; }
   .strap { height: 170px; width: 26px; }
-  .idcard { width: 180px; border-radius: 20px; padding: 8px; gap: 9px; }
+  .idcard { width: 180px; border-radius: 20px; padding: 15px 7px 7px; }
+  .id-face { gap: 9px; padding: 8px; border-radius: 14px; }
+  .crimp { width: 30px; }
     .id-name { font-size: 19px; }
   .id-role { font-size: 11px; }
   .id-foot { font-size: 10px; }
@@ -449,6 +518,8 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .lanyard, .bubble.pop { animation: none; }
+  .sheen { transform: none; }
+  .idcard { cursor: auto; }
   .cursor { transition: none; }
   .folder, .paper, .cta, .coffee, .toast, .viz-card { transition: none; }
   .js .reveal { opacity: 1; translate: none; transition: none; }
