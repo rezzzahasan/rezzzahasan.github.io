@@ -195,12 +195,31 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .viz-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .viz-wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); font-weight: 600; }
 .viz-desc { margin: 0; color: var(--muted); }
-dialog .cta { color: #fff; }
+dialog .cta, .dark .cta { color: #fff; }
+
+/* Featured project card */
+.feat {
+  display: grid; gap: 8px; width: 100%; text-align: left; cursor: pointer;
+  background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px 18px 16px;
+  box-shadow: 5px 5px 0 var(--ink); transition: transform .15s, box-shadow .15s;
+}
+.feat:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.feat-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.feat-badge { font-style: normal; background: var(--blue); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .05em; padding: 4px 10px; border-radius: 99px; }
+.feat-app { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #e9eef6; }
+.feat-app .mini-phone { width: 18px; height: 32px; border-width: 2.5px; border-radius: 5px; }
+.feat-title { font-size: clamp(26px, 7vw, 32px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
+.feat-sub { color: var(--muted); font-size: 15px; }
+.feat-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.feat-steps span { background: #f0f0ee; border-radius: 8px; padding: 4px 10px; font-size: 13px; font-weight: 700; }
+.feat-steps span:last-child { background: var(--yellow); }
+.feat-steps i { font-style: normal; color: var(--muted); font-size: 13px; }
+.feat-cta { margin-top: 6px; font-weight: 800; color: var(--blue); }
 
 /* Dark featured card */
 .dark {
-  background: #1c1c1c; color: #fff; border-radius: 22px; padding: 22px 20px 20px;
-  box-shadow: 0 20px 36px -22px rgba(0,0,0,.6);
+  background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 20px; padding: 18px 18px 18px;
+  box-shadow: 5px 5px 0 var(--ink);
 }
 .dark .badge {
   display: inline-flex; align-items: center; gap: 7px; margin: 0;
@@ -213,11 +232,11 @@ dialog .cta { color: #fff; }
 .co { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .co-logo { display: grid; place-items: center; width: 38px; height: 36px; flex: none; }
 .co-logo img { width: 100%; height: 100%; object-fit: contain; }
-.dark > p { margin: 0; color: #bdbdbd; }
-.dark > p b { color: #fff; }
-.ticks { list-style: none; padding: 0; margin: 16px 0 18px; display: grid; gap: 10px; color: #d8d8d8; font-size: 15px; }
+.dark > p { margin: 0; color: var(--muted); font-size: 15px; }
+.dark > p b { color: var(--ink); }
+.ticks { list-style: none; padding: 0; margin: 14px 0 16px; display: grid; gap: 10px; color: var(--ink); font-size: 15px; }
 .ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
-.ticks svg { width: 20px; height: 20px; fill: none; stroke: var(--yellow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-top: 1px; }
+.ticks svg { width: 20px; height: 20px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-top: 1px; }
 .cta {
   display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 54px;
   background: var(--blue); border-radius: 14px; font-weight: 800; font-size: 17px;
@@ -392,7 +411,7 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   .claude { width: 46px; height: 46px; right: -18px; top: -18px; }
   .claude svg { width: 36px; height: 36px; }
   .label { margin-top: 40px; font-size: 15px; }
-  .dark { padding: 28px; border-radius: 26px; }
+  .dark { padding: 22px; }
   .ticks { grid-template-columns: 1fr 1fr; gap: 14px 22px; }
   .cta { max-width: 300px; }
   .folders { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 14px; }
@@ -458,6 +477,6 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   html { scroll-behavior: auto; }
   .lanyard, .bubble.pop { animation: none; }
   .cursor { transition: none; }
-  .folder, .paper, .cta, .coffee, .toast, .viz-card { transition: none; }
+  .folder, .paper, .cta, .coffee, .toast, .viz-card, .feat { transition: none; }
   .js .reveal { opacity: 1; translate: none; transition: none; }
 }
