@@ -264,7 +264,7 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
   background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px 18px 16px;
   box-shadow: 5px 5px 0 var(--ink); transition: var(--hover);
 }
-.viz:hover .viz-card { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+@media (hover: hover) and (pointer: fine) { .viz:hover .viz-card { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); } }
 .viz-card .feat-badge { text-transform: uppercase; }
 .viz-logo { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 12px; background: #e9eef6; }
 .thumb {
@@ -288,7 +288,6 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
   box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 14px -10px rgba(0,0,0,.35); transition: var(--hover);
 }
 .viz-more span { display: grid; place-items: center; width: 20px; height: 20px; margin-right: -6px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 11px; }
-.viz-more:hover { transform: translateY(-2px); }
 .viz-tools { display: flex; align-items: center; gap: 12px; }
 .vizzes.few { margin: 0; }
 .vizzes.few .viz-track { padding: 0; overflow: visible; }
@@ -307,7 +306,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
   background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px 18px 16px;
   box-shadow: 5px 5px 0 var(--ink); transition: var(--hover);
 }
-.feat:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+@media (hover: hover) and (pointer: fine) { .feat:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); } }
 .feat-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .feat-badge { font-style: normal; background: var(--blue); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .05em; padding: 4px 10px; border-radius: 99px; }
 .feat-app { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #e9eef6; }
@@ -348,7 +347,6 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
   box-shadow: inset 0 -3px 0 rgba(0,0,0,.25);
   transition: var(--hover);
 }
-.cta:hover { transform: translateY(-2px); }
 
 /* Folder cards */
 .folders { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; padding-top: 10px; }
@@ -376,8 +374,8 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .paper:nth-child(2) { transform: rotate(4deg) translateY(-2px); }
 .paper:nth-child(3) { transform: rotate(9deg); }
 .paper img { width: 100%; height: 100%; object-fit: cover; }
-.folder:hover { transform: translateY(-3px); }
-.folder:hover .paper { translate: 0 -10px; }
+@media (hover: hover) and (pointer: fine) { .folder:hover { transform: translateY(-3px); } }
+@media (hover: hover) and (pointer: fine) { .folder:hover .paper { translate: 0 -10px; } }
 .front {
   position: absolute; left: 0; right: 0; bottom: 0; height: 60%;
   background: var(--c); border-radius: 14px; color: #fff; padding: 14px;
@@ -416,7 +414,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
   list-style: none; margin: 0; padding: 0 14px 0 0; display: flex; gap: 14px; flex: none;
   animation: marquee 32s linear infinite;
 }
-.tools:hover .tools-row { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .tools:hover .tools-row { animation-play-state: paused; } }
 @keyframes marquee { to { transform: translateX(-100%); } }
 .tools li { display: grid; justify-items: center; align-content: start; gap: 6px; width: 78px; font-size: 12.5px; font-weight: 700; text-align: center; line-height: 1.2; }
 .ico {
@@ -449,7 +447,18 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
   background: #fff; border-radius: 12px; font-weight: 700;
   box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 16px -10px rgba(0,0,0,.3);
 }
-.mail { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 0; overflow-wrap: anywhere; }
+.mail { display: table; margin: 12px auto 0; overflow-wrap: anywhere; }
+.mail a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  color: var(--muted); font-size: 14px; border: 2px dashed transparent; border-radius: 12px;
+  transition: color .25s ease, border-color .25s ease, background-color .25s ease, var(--hover);
+}
+.mail a::after { content: "⧉"; font-size: 13px; opacity: .55; transition: opacity .25s ease; }
+.mail a.done::after { content: "✓"; opacity: 1; color: #1f9d55; }
+@media (hover: hover) and (pointer: fine) {
+  .mail a:hover { color: var(--ink); border-color: var(--ink); background: #fff; }
+  .mail a:hover::after { opacity: 1; }
+}
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 16px 40px; }
 
 /* Folder sheet */
@@ -506,7 +515,6 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 16px -10px rgba(0,0,0,.3); transition: var(--hover);
 }
 .quick a.wa { background: var(--ink); color: #fff; }
-.quick a:hover { transform: translateY(-2px); }
 
 /* ---------- One style for the whole page ----------
    Everything you can tap: 2px ink outline + hard offset shadow, lifts on hover.
@@ -518,18 +526,29 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   transition: var(--hover);
 }
 .bar { transition: none; }
-.pills a:hover, .viz-more:hover, .quick a:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-hi); }
+@media (hover: hover) and (pointer: fine) { .pills a:hover, .viz-more:hover, .quick a:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-hi); } }
 .viz-more span { margin-right: -4px; border-radius: 6px; }
 .cta { border: var(--line); border-radius: 12px; box-shadow: var(--pop); transition: var(--hover); }
-.cta:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-hi); }
+@media (hover: hover) and (pointer: fine) { .cta:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-hi); } }
 .coffee {
   border: var(--line); border-radius: 20px; rotate: 0deg; box-shadow: 5px 5px 0 var(--ink);
   transition: var(--hover);
 }
-.coffee:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+@media (hover: hover) and (pointer: fine) { .coffee:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); } }
 .coffee .cup { border-radius: 12px; }
 .stickers li { border-radius: 99px; box-shadow: none; padding: 7px 14px; }
 .ico { border-radius: 12px; box-shadow: none; }
+
+/* Press: same on phone and desktop — the thing sinks into its shadow */
+.pills a:active, .viz-more:active, .quick a:active, .cta:active {
+  transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); transition-duration: .08s;
+}
+.coffee:active, .feat:active, .viz:active .viz-card {
+  transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); transition-duration: .08s;
+}
+.folder:active { transform: translateY(1px) scale(.98); transition-duration: .08s; }
+.mail a:active { transform: scale(.97); transition-duration: .08s; }
+a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Scroll reveal */
 .js .reveal { opacity: 0; translate: 0 24px; transition: opacity .6s ease, translate .6s var(--ease), var(--hover); }
@@ -574,7 +593,7 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   .coffee { padding: 16px 22px 16px 16px; }
   .coffee b { font-size: 20px; }
   .pills { justify-content: flex-start; }
-  .mail { text-align: left; }
+  .mail { margin-left: -14px; }
 }
 
 /* ---------- Desktop ---------- */
@@ -626,7 +645,7 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   .sheen { transform: none; }
   .idcard { cursor: auto; }
   .cursor { transition: none; }
-  .folder, .paper, .cta, .coffee, .toast, .viz-card, .feat, .viz-more, .pills a, .quick a { transition: none; }
+  .folder, .paper, .cta, .coffee, .toast, .viz-card, .feat, .viz-more, .pills a, .quick a, .mail a { transition: none; }
   .tools { flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; margin-inline: 0; }
   .tools-row { animation: none; flex-wrap: wrap; flex: 1 1 100%; padding: 0 16px; }
   .tools-row[aria-hidden] { display: none; }

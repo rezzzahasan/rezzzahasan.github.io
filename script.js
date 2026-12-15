@@ -39,6 +39,8 @@
       coffee: "Ada proyek? Chat aku aja",
       close: "Tutup",
       copied: "Link disalin",
+      mailCopied: "Email disalin",
+      mailTip: "Salin email",
       say: ["Halo, aku Reza 👋", "Lagi magang di Telkom", "Doyan ngulik data", "Anak SI UNHAS 🎓", "Yuk ngobrol soal data"]
     },
     en: {
@@ -79,6 +81,8 @@
       coffee: "Got a project? Just text me",
       close: "Close",
       copied: "Link copied",
+      mailCopied: "Email copied",
+      mailTip: "Copy email",
       say: ["Hey, I'm Reza 👋", "Interning at Telkom", "I nerd out on data", "UNHAS grad 🎓", "Let's talk data"]
     }
   };
@@ -274,6 +278,7 @@
     const t = T[lang];
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach((el) => { if (t[el.dataset.i18n] != null) el.innerHTML = t[el.dataset.i18n]; });
+    const mailEl = document.getElementById("mail"); if (mailEl) mailEl.title = t.mailTip;
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
     langBtn.dataset.on = lang;
     renderViz();
@@ -447,6 +452,18 @@
     toast.classList.add("on");
     setTimeout(() => toast.classList.remove("on"), 2200);
   };
+
+  // ---------- Email: tap copies the address (mail apps are often not set up) ----------
+  const mail = document.getElementById("mail");
+  if (mail) mail.addEventListener("click", async (e) => {
+    try {
+      await navigator.clipboard.writeText(mail.textContent.trim());
+      e.preventDefault();
+      mail.title = T[lang].mailTip;
+      mail.classList.add("done"); show(T[lang].mailCopied);
+      setTimeout(() => mail.classList.remove("done"), 2200);
+    } catch (err) { /* no clipboard: let mailto open */ }
+  });
 
   // ---------- Share ----------
   document.getElementById("share").addEventListener("click", async () => {
