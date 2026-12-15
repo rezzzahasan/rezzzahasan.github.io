@@ -287,14 +287,14 @@
       const p = vizParts(v.url);
       if (!p) return "";
       return `
-      <button class="viz" type="button" data-viz="${i}">
-        <span class="viz-card">
-          <span class="feat-top">${v.tag ? `<em class="feat-badge">${esc(vt(v.tag))}</em>` : "<span></span>"}<span class="viz-logo" aria-hidden="true"><img src="img/tools/tableau.svg" alt="" width="26" height="26" /></span></span>
-          <b class="feat-title">${esc(vt(v.title))}</b>
+      <button class="viz" type="button" data-viz="${i}"${v.img ? ` aria-label="${esc(vt(v.title))}"` : ""}>
+        <span class="viz-card${v.img ? " own" : ""}">
+          ${v.img ? "" : `<span class="feat-top">${v.tag ? `<em class="feat-badge">${esc(vt(v.tag))}</em>` : "<span></span>"}<span class="viz-logo" aria-hidden="true"><img src="img/tools/tableau.svg" alt="" width="26" height="26" /></span></span>
+          <b class="feat-title">${esc(vt(v.title))}</b>`}
           <span class="thumb${v.img ? " own" : ""}">
             <img src="${esc(v.img || p.thumb)}" alt="" loading="lazy" onerror="this.remove()" />
           </span>
-          <span class="feat-cta">${esc(t.vizOpen)} <span aria-hidden="true">→</span></span>
+          <span class="feat-cta">${esc(t.vizOpen)} <span aria-hidden="true">→</span>${v.img ? `<img class="viz-mini" src="img/tools/tableau.svg" alt="" width="22" height="22" />` : ""}</span>
         </span>
       </button>`;
     }).join("");
