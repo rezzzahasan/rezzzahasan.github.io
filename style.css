@@ -334,7 +334,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .edu-list small { display: block; color: var(--muted); font-size: 13px; }
 .edu-dot { display: grid; place-items: center; width: 40px; height: 40px; }
 .edu-dot:empty::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); }
-.edu-uni img { width: 34px; height: 40px; object-fit: contain; }
+.edu-uni img { width: 40px; height: 40px; object-fit: contain; }
 .lead .uni-logo { display: inline-block; width: auto; height: 1.15em; margin: 0 1px 0 5px; vertical-align: -0.2em; }
 .co-logo { display: grid; place-items: center; width: 38px; height: 36px; flex: none; }
 .co-logo img { width: 100%; height: 100%; object-fit: contain; }
