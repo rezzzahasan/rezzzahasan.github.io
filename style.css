@@ -490,11 +490,21 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .shark-lane { position: relative; align-self: stretch; height: 70px; margin: -6px 0 2px; }
 .shark { position: absolute; left: 0; bottom: 0; width: 68px; will-change: transform; }
 .shark-btn { display: block; width: 68px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.shark-btn img { display: block; width: 68px; height: 64px; transition: translate .12s ease; }
-.shark.r .shark-btn img { scale: -1 1; }
-.shark.up .shark-btn img { translate: 0 -2px; }
-.shark.hi .shark-btn img { scale: 1; animation: sway .5s ease-in-out 3 alternate; transform-origin: 50% 100%; }
+.shark-btn { position: relative; }
+.shark-body { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; }
+.shark-body img { position: absolute; inset: 0; width: 68px; height: 64px; }
+.shark .w2 { opacity: 0; }
+.shark .wv { opacity: 0; }
+.shark.r .w1, .shark.r .w2 { scale: -1 1; }
+.shark.hi .w1, .shark.hi .w2 { opacity: 0 !important; }
+.shark.hi .wv { opacity: 1; }
+.shark.hi .shark-body { animation: sway .5s ease-in-out 3 alternate; }
 @keyframes sway { from { rotate: -6deg; } to { rotate: 6deg; } }
+/* soft contact shadow under the feet */
+.shark-shadow {
+  position: absolute; left: 14px; right: 14px; bottom: -3px; height: 8px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.28), rgba(0,0,0,0)); opacity: .9;
+}
 .shark-say {
   position: absolute; bottom: calc(100% + 6px); left: calc(50% + var(--sx, 0px)); translate: -50% 6px; white-space: nowrap;
   padding: 8px 12px; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px;
@@ -503,7 +513,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 }
 .shark-say::after { content: ""; position: absolute; left: calc(50% - var(--sx, 0px)); top: 100%; translate: -50% -50%; width: 10px; height: 10px; background: #fff; border: solid var(--ink); border-width: 0 2px 2px 0; rotate: 45deg; margin-top: 1px; }
 .shark.hi .shark-say { opacity: 1; translate: -50% 0; pointer-events: auto; }
-@media (prefers-reduced-motion: reduce) { .shark.hi .shark-btn img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .shark.hi .shark-body { animation: none; } }
 
 .mail {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; overflow-wrap: anywhere;
