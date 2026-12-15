@@ -359,10 +359,9 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .exp-list b { display: block; font-size: 16px; line-height: 1.3; }
 .exp-list small { display: block; color: var(--muted); font-size: 13px; font-weight: 600; }
 .exp-list p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; }
-.exp-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #fff; font-weight: 900; font-size: 15px; }
-.exp-k { background: var(--green); }
-.exp-il { background: var(--purple); }
-.exp-n { background: var(--blue); }
+.exp-logo img { width: 36px; height: 36px; object-fit: contain; }
+.exp-dark { background: #000; overflow: hidden; }
+.exp-dark img { width: 44px; height: 44px; }
 @media (min-width: 700px) { .exp-more { padding: 6px 22px 22px; } }
 .lead .uni-logo { display: inline-block; width: auto; height: 1.15em; margin: 0 1px 0 5px; vertical-align: -0.2em; }
 .co-logo { display: grid; place-items: center; width: 38px; height: 36px; flex: none; }
