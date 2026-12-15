@@ -455,14 +455,14 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 }
 .foot small { font-size: 13px; }
 .mail {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; margin: 0 -12px;
-  color: var(--muted); border: 2px dashed transparent; border-radius: 12px; overflow-wrap: anywhere;
-  transition: color .25s ease, border-color .25s ease, background-color .25s ease, var(--hover);
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; overflow-wrap: anywhere;
+  color: var(--muted); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
+  transition: color .25s ease, text-decoration-color .25s ease, var(--hover);
 }
 .mail::after { content: "⧉"; font-size: 13px; opacity: .55; transition: opacity .25s ease; }
 .mail.done::after { content: "✓"; opacity: 1; color: #1f9d55; }
 @media (hover: hover) and (pointer: fine) {
-  .mail:hover { color: var(--ink); border-color: var(--ink); background: #fff; }
+  .mail:hover { color: var(--ink); text-decoration-color: currentColor; }
   .mail:hover::after { opacity: 1; }
 }
 
