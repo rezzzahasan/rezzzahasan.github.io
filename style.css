@@ -57,20 +57,7 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0,1fr) 150px; column-gap: 12px; margin-top: 18px; align-items: start; }
 .hero .lead { grid-column: 1 / -1; }
-.intro { padding-top: 8px; min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-.bubble {
-  position: relative; display: inline-block; margin: 0 0 14px;
-  background: var(--ink); color: #fff; font-weight: 600; font-size: 15px;
-  padding: 8px 14px; border-radius: 10px; white-space: nowrap; box-sizing: border-box;
-  transition: width .35s var(--ease);
-}
-#say { display: inline-block; transition: opacity .2s ease; }
-.bubble::after {
-  content: ""; position: absolute; left: 18px; bottom: -7px;
-  border: 7px solid transparent; border-bottom: 0; border-top-color: var(--ink);
-}
-.bubble.pop { animation: pop .35s ease; }
-@keyframes pop { from { transform: scale(.85); opacity: .3; } to { transform: none; opacity: 1; } }
+.intro { padding-top: 8px; min-height: 246px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .script {
   margin: 0; font: italic 400 clamp(34px, 9vw, 46px)/1 "Instrument Serif", Georgia, serif;
   color: #3a3a3a; letter-spacing: -0.01em;
@@ -136,7 +123,7 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 
 /* Woven fabric strap: fine weave lines, rounded shading, stitched edges */
 .strap {
-  position: relative; width: 22px; height: 150px; overflow: hidden;
+  position: relative; width: 22px; height: 96px; overflow: hidden;
   background:
     repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 1px, transparent 1px 2px),
@@ -508,10 +495,10 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   .bar b { font-size: 15px; }
   .hero { grid-template-columns: minmax(0,1fr) 124px; }
   .idcard { width: 124px; }
-  .intro { min-height: 284px; }
+  .intro { min-height: 230px; }
   .sel { font-size: 46px; }
   .script { font-size: 32px; }
-  .strap { height: 130px; }
+  .strap { height: 76px; }
 }
 
 /* Desktop quick actions */
@@ -571,11 +558,11 @@ a, button { -webkit-tap-highlight-color: transparent; }
   main { width: min(680px, 100% - 64px); padding-top: 28px; }
   .side .lanyard { top: -28px; }
   .hero { grid-template-columns: minmax(0,1fr) 190px; margin-top: 28px; }
-  .intro { min-height: 360px; }
+  .intro { min-height: 300px; }
   .script { font-size: 58px; }
   .sel { font-size: 96px; }
   .lead { font-size: 19px; max-width: 46ch; }
-  .strap { height: 170px; width: 26px; }
+  .strap { height: 110px; width: 26px; }
   .idcard { width: 180px; border-radius: 20px; padding: 15px 7px 7px; }
   .id-face { gap: 9px; padding: 8px; border-radius: 14px; }
   .crimp { width: 30px; }
@@ -612,12 +599,13 @@ a, button { -webkit-tap-highlight-color: transparent; }
   }
   .side { position: sticky; top: 0; padding: 32px 0 40px; min-height: 100vh; display: flex; flex-direction: column; }
   .side .bar { align-self: flex-start; }
-  .side .lanyard { top: 0; right: 0; }
-  .side .strap { height: 96px; }
+  /* the card hangs to the right of the headline, so the headline starts right under the bar */
+  .side .lanyard { top: 0; right: -36px; }
+  .side .strap { height: 40px; }
   .hero { display: block; margin-top: 0; }
-  .intro { min-height: 0; padding-top: 300px; }
-  .script { font-size: 62px; }
-  .sel { font-size: 104px; }
+  .intro { min-height: 0; padding-top: 60px; }
+  .script { font-size: 54px; }
+  .sel { font-size: 88px; }
   .lead { margin-top: 22px; }
   .quick { display: flex; }
   .content { padding: 48px 0 24px; }
@@ -631,13 +619,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .front b { font-size: 21px; }
   .front small { font-size: 14px; }
 }
-@media (min-width: 1080px) and (max-height: 820px) {
-  .side .strap { height: 40px; }
-  .side .lanyard { right: -36px; }
-  .intro { padding-top: 232px; }
-  .sel { font-size: 88px; }
-  .script { font-size: 54px; }
-}
 @media (min-width: 1400px) {
   .folders { gap: 34px 22px; }
   .folder { height: 210px; }
@@ -647,7 +628,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .sel-box, .sel-cursor { animation: none; transition: none; }
-  .lanyard, .bubble.pop { animation: none; }
+  .lanyard { animation: none; }
   .sheen { transform: none; }
   .idcard { cursor: auto; }
   .cursor { transition: none; }

@@ -41,7 +41,6 @@
       copied: "Link disalin",
       mailCopied: "Email disalin",
       mailTip: "Salin email",
-      say: ["Halo, aku Reza 👋", "Lagi magang di Telkom", "Doyan ngulik data", "Anak SI UNHAS 🎓", "Yuk ngobrol soal data"]
     },
     en: {
       script: "from numbers to",
@@ -83,7 +82,6 @@
       copied: "Link copied",
       mailCopied: "Email copied",
       mailTip: "Copy email",
-      say: ["Hey, I'm Reza 👋", "Interning at Telkom", "I nerd out on data", "UNHAS grad 🎓", "Let's talk data"]
     }
   };
 
@@ -271,8 +269,6 @@
   } catch (e) { /* storage blocked */ }
 
   const langBtn = document.getElementById("lang");
-  const say = document.getElementById("say");
-  let n = 0;
 
   const apply = () => {
     const t = T[lang];
@@ -282,8 +278,6 @@
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
     langBtn.dataset.on = lang;
     renderViz();
-    n = 0;
-    if (say) { say.textContent = t.say[0]; say.parentElement.style.width = ""; }
     typeLead();
   };
 
@@ -355,27 +349,7 @@
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // ---------- Rotating speech bubble ----------
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Greeting bubble: text fades out, the bubble eases to the new width, text fades back in
-  if (say && !calm) {
-    const bub = say.parentElement;
-    setInterval(() => {
-      const lines = T[lang].say;
-      n = (n + 1) % lines.length;
-      say.style.opacity = "0";
-      setTimeout(() => {
-        const from = bub.offsetWidth;
-        bub.style.width = "auto";
-        say.textContent = lines[n];
-        const to = bub.offsetWidth;
-        bub.style.width = `${from}px`;
-        void bub.offsetWidth;
-        bub.style.width = `${to}px`;
-        setTimeout(() => { say.style.opacity = "1"; }, 300);
-      }, 220);
-    }, 2800);
-  }
 
   // ---------- Multiplayer cursors roam across every folder ----------
   const deck = document.querySelector(".folders");
