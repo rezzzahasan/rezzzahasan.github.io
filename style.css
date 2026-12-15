@@ -489,14 +489,13 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 /* Shark mascot walking along the footer */
 .shark-lane { position: relative; align-self: stretch; height: 70px; margin: -6px 0 2px; }
 .shark { position: absolute; left: 0; bottom: 0; width: 68px; will-change: transform; }
-.shark-btn { display: block; width: 68px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.shark-btn { position: relative; }
+.shark-btn { position: relative; display: block; width: 68px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .shark-body { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; }
 .shark-body img { position: absolute; inset: 0; width: 68px; height: 64px; }
-.shark .w2 { opacity: 0; }
-.shark .wv { opacity: 0; }
+.shark .w2, .shark .wv, .shark.step .w1 { opacity: 0; }
+.shark.step .w2 { opacity: 1; }
 .shark.r .w1, .shark.r .w2 { scale: -1 1; }
-.shark.hi .w1, .shark.hi .w2 { opacity: 0 !important; }
+.shark.hi .w1, .shark.hi .w2 { opacity: 0; }
 .shark.hi .wv { opacity: 1; }
 .shark.hi .shark-body { animation: sway .5s ease-in-out 3 alternate; }
 @keyframes sway { from { rotate: -6deg; } to { rotate: 6deg; } }

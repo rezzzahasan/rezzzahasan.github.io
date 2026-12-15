@@ -461,7 +461,7 @@
   const shark = document.getElementById("shark");
   if (shark) {
     const lane = shark.parentElement, body = shark.querySelector(".shark-body");
-    const w2 = shark.querySelector(".w2"), shadow = shark.querySelector(".shark-shadow");
+    const shadow = shark.querySelector(".shark-shadow");
     const SPEED = 0.034, STRIDE = 30; // px per ms, px per step
     let x = 0, dir = 1, ph = 0, last = 0, hold = 0, seen = false, raf = 0;
     const max = () => lane.clientWidth - shark.offsetWidth;
@@ -469,7 +469,7 @@
     const pose = () => {
       const s = Math.sin(ph), lift = Math.abs(s) * 3.2;
       body.style.transform = `translateY(${-lift}px) rotate(${s * 3.5}deg)`;
-      w2.style.opacity = 1 / (1 + Math.exp(-7 * s));
+      shark.classList.toggle("step", s > 0); // swap poses at foot-down, never blend them
       shadow.style.transform = `scale(${1 - lift / 14})`;
       shadow.style.opacity = 0.9 - lift / 12;
       shark.style.transform = `translate3d(${x}px,0,0)`;
