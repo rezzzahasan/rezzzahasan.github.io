@@ -200,10 +200,12 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
     inset 0 1px 0 rgba(255,255,255,.2), inset 0 -1px 0 rgba(0,0,0,.6),
     inset 0 0 0 1px rgba(255,255,255,.06), inset 0 0 0 3px rgba(0,0,0,.25),
     0 1px 1px rgba(0,0,0,.25), 0 10px 16px -8px rgba(0,0,0,.4), 0 28px 38px -22px rgba(0,0,0,.45);
-  transform-origin: 50% 4px; touch-action: pan-y; cursor: grab;
+  transform-origin: 50% 4px; touch-action: none; cursor: grab;
   -webkit-user-select: none; user-select: none;
 }
 .idcard.drag { cursor: grabbing; }
+/* pulled down: hook and card slide along the stretched strap */
+.lanyard > .hook, .lanyard > .idcard { translate: 0 var(--ext, 0px); }
 .slot {
   position: absolute; left: 50%; top: 4px; translate: -50% 0;
   width: 30px; height: 6px; border-radius: 3px;

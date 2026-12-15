@@ -578,7 +578,9 @@
   addEventListener("resize", size);
 
   const f = (v) => v.toFixed(1);
+  let ext = 0;                // how far the strap is pulled longer (px)
   function drawStrap(ang, vel) {
+    const H0 = H; H = H0 + ext;
     const r = ang * Math.PI / 180;
     const dx = Math.sin(r), dy = Math.cos(r);           // world "down" in the strap's frame
     const lag = Math.max(-H * 0.3, Math.min(H * 0.3, vel * H * 0.0016));
@@ -596,6 +598,7 @@
     shadeP[0].setAttribute("d", db); shadeP[1].setAttribute("d", df);
     frontP.forEach((p) => p.setAttribute("d", df));
     textP.setAttribute("d", curve(-s, -e, true));
+    H = H0;
   }
   drawStrap(0, 0);
 
@@ -605,7 +608,9 @@
   let b = 0, vb = 0;          // card angle relative to strap
   let tw = 0;                 // card twist (rotateY)
   let t = 0, last = 0, raf = 0, visible = true;
-  let drag = null;            // { off, prevA, prevT }
+  let drag = null;            // { off, prevA, prevT, d0, prevE }
+  let ve = 0;                 // stretch velocity
+  const KL = 95, CL = 5.5;    // stretch spring: bouncy on release
   const K = 16, C = 1.1, KB = 70, CB = 7;
   const clamp = (v, m) => Math.max(-m, Math.min(m, v));
 
@@ -613,6 +618,9 @@
     const r = lan.offsetParent.getBoundingClientRect();
     return { x: r.left + lan.offsetLeft + lan.offsetWidth / 2, y: r.top + lan.offsetTop };
   };
+  const distAt = (e) => { const p = pivot(); return Math.hypot(e.clientX - p.x, e.clientY - p.y); };
+  // rubber band: easy at first, stiffer the further it goes
+  const band = (raw) => raw > 0 ? 70 * (1 - Math.exp(-raw / 70)) : Math.max(raw * 0.15, -6);
   const angleAt = (e) => {
     const p = pivot();
     return -Math.atan2(e.clientX - p.x, e.clientY - p.y) * 180 / Math.PI;
@@ -630,6 +638,8 @@
       acc = -K * (a - 1) - C * va + breeze;
       va += acc * dt; a += va * dt;
     }
+    if (!drag) { ve += (-KL * ext - CL * ve) * dt; ext += ve * dt; if (Math.abs(ext) < 0.05 && Math.abs(ve) < 0.5) { ext = 0; ve = 0; } }
+    lan.style.setProperty("--ext", `${ext.toFixed(1)}px`);
     a = clamp(a, 50);
     const accB = -KB * b - CB * vb - (drag ? 0 : acc) * 0.45;
     vb += accB * dt; b = clamp(b + vb * dt, 28);
@@ -647,8 +657,8 @@
     if (e.button > 0) return;
     card.setPointerCapture(e.pointerId);
     card.classList.add("drag");
-    drag = { off: a - angleAt(e), prevA: a, prevT: performance.now() };
-    va = 0;
+    drag = { off: a - angleAt(e), prevA: a, prevT: performance.now(), d0: distAt(e) - ext, prevE: ext };
+    va = 0; ve = 0;
   });
   card.addEventListener("pointermove", (e) => {
     if (!drag) return;
@@ -656,12 +666,14 @@
     const na = clamp(angleAt(e) + drag.off, 50);
     const dt = Math.max((now - drag.prevT) / 1000, 1 / 120);
     va = va * 0.5 + ((na - drag.prevA) / dt) * 0.5;
-    a = na; drag.prevA = na; drag.prevT = now;
+    const ne = band(distAt(e) - drag.d0);
+    ve = ve * 0.5 + ((ne - drag.prevE) / dt) * 0.5;
+    a = na; ext = ne; drag.prevA = na; drag.prevE = ne; drag.prevT = now;
   });
   const release = () => {
     if (!drag) return;
     drag = null; card.classList.remove("drag");
-    va = clamp(va, 400);
+    va = clamp(va, 400); ve = clamp(ve, 600);
   };
   card.addEventListener("pointerup", release);
   card.addEventListener("pointercancel", release);
