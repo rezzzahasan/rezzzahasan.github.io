@@ -183,9 +183,16 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 .idcard {
   position: relative; width: 140px; margin-top: -9px;
   padding: 13px 5px 5px; border-radius: 16px;
-  background: linear-gradient(160deg, #2e2f33 0%, #141518 45%, #0b0b0d 100%);
+  /* textured matte plastic: fine grain + soft light from the top-left + a satin edge */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px,
+    radial-gradient(120% 70% at 20% 0%, rgba(255,255,255,.13), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, #34353a 0%, #18191c 45%, #0c0c0e 100%);
+  background-blend-mode: soft-light, normal, normal, normal;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.2), inset 0 -1px 0 rgba(0,0,0,.6),
+    inset 0 0 0 1px rgba(255,255,255,.06), inset 0 0 0 3px rgba(0,0,0,.25),
     0 1px 1px rgba(0,0,0,.25), 0 10px 16px -8px rgba(0,0,0,.4), 0 28px 38px -22px rgba(0,0,0,.45);
   transform-origin: 50% 4px; touch-action: pan-y; cursor: grab;
   -webkit-user-select: none; user-select: none;
@@ -201,7 +208,7 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
   background: linear-gradient(180deg, #fff, #f7f7f5); border-radius: 11px; padding: 6px;
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
 }
-.idcard .photo { display: block; object-fit: cover; background: #d6e4f5; width: 100%; height: auto; aspect-ratio: 1; border-radius: 7px; -webkit-user-drag: none; pointer-events: none; }
+.idcard .photo { display: block; object-fit: cover; background: #e00000; width: 100%; height: auto; aspect-ratio: 1; border-radius: 7px; -webkit-user-drag: none; pointer-events: none; }
 .id-info { display: grid; justify-items: start; gap: 4px; padding: 0 2px; }
 .id-name { margin: 0; font-weight: 900; font-size: 15px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
 .id-role { margin: 0; background: var(--ink); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .06em; padding: 3px 6px; border-radius: 4px; }

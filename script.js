@@ -38,7 +38,7 @@
       coffee: "Ada proyek? Chat aku aja",
       close: "Tutup",
       copied: "Link disalin",
-      say: ["halo, aku Reza", "magang di Telkom", "suka bikin dashboard", "lulusan Unhas"]
+      say: ["halo, aku Reza 👋", "lagi magang di Telkom", "doyan ngulik data", "anak SI Unhas 🎓", "yuk ngobrol soal data"]
     },
     en: {
       script: "from numbers to",
@@ -77,7 +77,7 @@
       coffee: "Got a project? Just text me",
       close: "Close",
       copied: "Link copied",
-      say: ["hi, I'm Reza", "intern at Telkom", "I love dashboards", "Unhas graduate"]
+      say: ["hey, I'm Reza 👋", "interning at Telkom", "I nerd out on data", "Unhas grad 🎓", "let's talk data"]
     }
   };
 
