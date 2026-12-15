@@ -8,8 +8,7 @@
       lViz: "# Dashboard Tableau",
       vizHint: "geser →",
       vizOpen: "Coba interaktif",
-      vizAll: "Lihat semua viz",
-      vizAllSub: "di Tableau Public",
+      vizAll: "Lihat semua",
       vizLink: "Buka di Tableau Public",
       vizLoad: "Memuat dashboard…",
       lExp: "# Pengalaman",
@@ -48,8 +47,7 @@
       lViz: "# Tableau Dashboards",
       vizHint: "swipe →",
       vizOpen: "Try it live",
-      vizAll: "See all vizzes",
-      vizAllSub: "on Tableau Public",
+      vizAll: "See all",
       vizLink: "Open on Tableau Public",
       vizLoad: "Loading dashboard…",
       lExp: "# Experience",
@@ -298,14 +296,11 @@
         </span>
       </button>`;
     }).join("");
-    track.innerHTML = cards + `
-      <a class="viz all" href="${TABLEAU_PROFILE}" target="_blank" rel="noopener">
-        <span class="frame-tag" aria-hidden="true">&nbsp;</span>
-        <span class="viz-card"><span class="all-in"><span class="plus" aria-hidden="true">↗</span><b>${esc(t.vizAll)}</b><small>${esc(t.vizAllSub)}</small></span></span>
-      </a>`;
+    track.innerHTML = cards;
+    const more = document.getElementById("viz-more");
+    if (more) { more.href = TABLEAU_PROFILE; more.firstChild.textContent = t.vizAll + " "; }
     const box = track.closest(".vizzes");
-    box.classList.toggle("solo", !VIZ.length);
-    box.classList.toggle("few", VIZ.length < 2);
+        box.classList.toggle("few", VIZ.length < 2);
   }
 
   langBtn.addEventListener("click", () => {
@@ -486,6 +481,63 @@
   if (!lan) return;
   const card = lan.querySelector(".idcard");
   const face = lan.querySelector(".id-face");
+
+  // Flexible strap: two fabric strands (back + front) drawn as SVG curves.
+  // Each leaves the top hanging straight down (as from the neck) and bends
+  // towards the clip, lagging behind the swing, so it never looks rigid.
+  const strap = lan.querySelector(".strap");
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "strap-svg");
+  svg.innerHTML = `
+    <g class="back">
+      <path stroke="#123f8c"/><path stroke="rgba(255,255,255,.22)" stroke-dasharray="3 2"/>
+      <path stroke="#1a56b5"/><path stroke="rgba(0,0,0,.08)" stroke-dasharray="1 2"/>
+    </g>
+    <g class="front">
+      <path stroke="#1755b8"/><path stroke="rgba(255,255,255,.45)" stroke-dasharray="3 2"/>
+      <path stroke="#2d7ff9"/><path stroke="rgba(255,255,255,.07)" stroke-dasharray="1 2"/>
+      <path stroke="rgba(255,255,255,.16)"/>
+    </g>
+    <path id="strap-text" stroke="none"/>
+    <text dominant-baseline="central"><textPath href="#strap-text" startOffset="8">REZA HASAN · DATA ANALYST · REZA HASAN · DATA ANALYST · REZA HASAN</textPath></text>`;
+  strap.appendChild(svg);
+  strap.classList.add("flex");
+  const backP = [...svg.querySelectorAll(".back path")];
+  const frontP = [...svg.querySelectorAll(".front path")];
+  const textP = svg.querySelector("#strap-text");
+  let H = 0, W = 0;
+  const size = () => {
+    H = strap.offsetHeight; W = strap.offsetWidth;
+    const sw = W * 0.82, pad = W * 3;
+    svg.setAttribute("width", pad * 2); svg.setAttribute("height", H);
+    svg.setAttribute("viewBox", `${-pad} 0 ${pad * 2} ${H}`);
+    const widths = [sw, sw - 2.5, sw - 5, sw - 5, sw * 0.3];
+    [...backP, ...frontP].forEach((p, i) => p.setAttribute("stroke-width", widths[i < 4 ? i : i - 4]));
+  };
+  size();
+  addEventListener("resize", size);
+
+  const f = (v) => v.toFixed(1);
+  function drawStrap(ang, vel) {
+    const r = ang * Math.PI / 180;
+    const dx = Math.sin(r), dy = Math.cos(r);           // world "down" in the strap's frame
+    const lag = Math.max(-H * 0.3, Math.min(H * 0.3, vel * H * 0.0016));
+    const curve = (x0, x1, rev) => {
+      const p1 = [x0 + dx * H * 0.45, dy * H * 0.45];
+      const p2 = [x1 + lag, H * 0.6];
+      return rev
+        ? `M${f(x1)} ${f(H)}C${f(p2[0])} ${f(p2[1])} ${f(p1[0])} ${f(p1[1])} ${f(x0)} 0`
+        : `M${f(x0)} 0C${f(p1[0])} ${f(p1[1])} ${f(p2[0])} ${f(p2[1])} ${f(x1)} ${f(H)}`;
+    };
+    const s = W * 0.55, e = W * 0.22;
+    const db = curve(s, e), df = curve(-s, -e);
+    backP.forEach((p) => p.setAttribute("d", db));
+    frontP.forEach((p) => p.setAttribute("d", df));
+    textP.setAttribute("d", curve(-s, -e, true));
+  }
+  drawStrap(0, 0);
+
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   let a = 2, va = 0;          // strap angle (deg) and velocity
@@ -523,6 +575,7 @@
     tw += (clamp(va * 0.18, 28) - tw) * Math.min(1, dt * 8);
 
     lan.style.transform = `rotate(${a.toFixed(2)}deg)`;
+    drawStrap(a, va);
     card.style.transform = `perspective(700px) rotate(${b.toFixed(2)}deg) rotateY(${tw.toFixed(2)}deg)`;
     face.style.setProperty("--sx", `${clamp((a + b) * 2.2 - tw * 1.6, 45).toFixed(1)}%`);
     if (visible && !document.hidden) raf = requestAnimationFrame(frame);
