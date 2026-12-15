@@ -4,7 +4,7 @@
     id: {
       script: "dari angka jadi",
       big: "insight.",
-      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Lulusan Sistem Informasi Unhas, sekarang magang di Telkom Indonesia.</b>",
+      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Lulusan Sistem Informasi UNHAS, sekarang magang di Telkom Indonesia.</b>",
       lViz: "# Dashboard Tableau",
       vizHint: "geser →",
       vizOpen: "Coba interaktif",
@@ -39,7 +39,7 @@
       coffee: "Ada proyek? Chat aku aja",
       close: "Tutup",
       copied: "Link disalin",
-      say: ["halo, aku Reza 👋", "lagi magang di Telkom", "doyan ngulik data", "anak SI Unhas 🎓", "yuk ngobrol soal data"]
+      say: ["Halo, aku Reza 👋", "Lagi magang di Telkom", "Doyan ngulik data", "Anak SI UNHAS 🎓", "Yuk ngobrol soal data"]
     },
     en: {
       script: "from numbers to",
@@ -79,7 +79,7 @@
       coffee: "Got a project? Just text me",
       close: "Close",
       copied: "Link copied",
-      say: ["hey, I'm Reza 👋", "interning at Telkom", "I nerd out on data", "Unhas grad 🎓", "let's talk data"]
+      say: ["Hey, I'm Reza 👋", "Interning at Telkom", "I nerd out on data", "UNHAS grad 🎓", "Let's talk data"]
     }
   };
 
@@ -278,7 +278,7 @@
     langBtn.dataset.on = lang;
     renderViz();
     n = 0;
-    if (say) say.textContent = t.say[0];
+    if (say) { say.textContent = t.say[0]; say.parentElement.style.width = ""; }
     typeLead();
   };
 
@@ -352,15 +352,24 @@
 
   // ---------- Rotating speech bubble ----------
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Greeting bubble: text fades out, the bubble eases to the new width, text fades back in
   if (say && !calm) {
+    const bub = say.parentElement;
     setInterval(() => {
       const lines = T[lang].say;
       n = (n + 1) % lines.length;
-      say.parentElement.classList.remove("pop");
-      void say.offsetWidth;
-      say.textContent = lines[n];
-      say.parentElement.classList.add("pop");
-    }, 2600);
+      say.style.opacity = "0";
+      setTimeout(() => {
+        const from = bub.offsetWidth;
+        bub.style.width = "auto";
+        say.textContent = lines[n];
+        const to = bub.offsetWidth;
+        bub.style.width = `${from}px`;
+        void bub.offsetWidth;
+        bub.style.width = `${to}px`;
+        setTimeout(() => { say.style.opacity = "1"; }, 300);
+      }, 220);
+    }, 2800);
   }
 
   // ---------- Multiplayer cursors roam across every folder ----------
