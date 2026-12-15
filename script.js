@@ -4,7 +4,7 @@
     id: {
       script: "dari angka jadi",
       big: "insight.",
-      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Lulusan Sistem Informasi UNHAS<img class=\"uni-logo\" src=\"img/unhas.png\" alt=\"\" width=\"201\" height=\"240\" />, sekarang magang di Telkom Indonesia.</b>",
+      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Hello world! Saya Reza, lulusan Sistem Informasi UNHAS<img class=\"uni-logo\" src=\"img/unhas.png\" alt=\"\" width=\"201\" height=\"240\" />, sekarang magang di Telkom Indonesia.</b>",
       lViz: "# Dashboard Tableau",
       vizHint: "geser →",
       vizOpen: "Coba interaktif",
@@ -62,7 +62,7 @@
     en: {
       script: "from numbers to",
       big: "insight.",
-      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Information Systems graduate from Hasanuddin University<img class=\"uni-logo\" src=\"img/unhas.png\" alt=\"\" width=\"201\" height=\"240\" />, now interning at Telkom Indonesia.</b>",
+      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Hello world! I'm Reza, an Information Systems graduate from Hasanuddin University<img class=\"uni-logo\" src=\"img/unhas.png\" alt=\"\" width=\"201\" height=\"240\" />, now interning at Telkom Indonesia.</b>",
       lViz: "# Tableau Dashboards",
       vizHint: "swipe →",
       vizOpen: "Try it live",
