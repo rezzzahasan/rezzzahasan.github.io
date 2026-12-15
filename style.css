@@ -322,6 +322,20 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .dark .badge span { width: 7px; height: 7px; border-radius: 50%; background: #e23a1f; }
 .dark h2 { margin: 12px 0 6px; font-size: clamp(26px, 7vw, 32px); line-height: 1.05; letter-spacing: -0.02em; }
 .co { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+/* Education timeline (read-only card: outline, no shadow) */
+.edu { background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px 18px 6px; }
+.edu-list { list-style: none; margin: 0; padding: 0; }
+.edu-list li { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding-bottom: 16px; }
+.edu-list li:not(:last-child)::before {
+  content: ""; position: absolute; left: 19px; top: 40px; bottom: 2px; border-left: 2px dashed #d9d9d4;
+}
+.edu-list b { display: block; font-size: 16px; line-height: 1.3; }
+.edu-list span:not(.edu-dot) { display: block; font-size: 14px; font-weight: 600; }
+.edu-list small { display: block; color: var(--muted); font-size: 13px; }
+.edu-dot { display: grid; place-items: center; width: 40px; height: 40px; }
+.edu-dot:empty::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); }
+.edu-uni img { width: 34px; height: 40px; object-fit: contain; }
+.lead .uni-logo { display: inline-block; width: auto; height: 1.15em; margin: 0 1px 0 5px; vertical-align: -0.2em; }
 .co-logo { display: grid; place-items: center; width: 38px; height: 36px; flex: none; }
 .co-logo img { width: 100%; height: 100%; object-fit: contain; }
 .dark > p { margin: 0; color: var(--muted); font-size: 15px; }
