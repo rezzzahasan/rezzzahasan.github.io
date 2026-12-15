@@ -644,6 +644,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   /* the card hangs to the right of the headline, so the headline starts right under the bar */
   .side .lanyard { top: 0; right: -36px; }
   .side .strap { height: 40px; }
+  .side .idcard { width: 154px; border-radius: 18px; padding: 13px 6px 6px; }
   .hero { display: block; margin-top: 0; }
   .intro { min-height: 0; padding-top: 60px; }
   .script { font-size: 54px; }
