@@ -77,9 +77,10 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
   transition: --gx .6s cubic-bezier(.34, 1.56, .64, 1), --gy .6s cubic-bezier(.34, 1.56, .64, 1);
 }
 @keyframes pull {
+  /* pulled out bigger, then it shrinks back and settles snugly around the whole word */
   0%, 22% { --gx: 0px; --gy: 0px; }
-  42%, 58% { --gx: -34px; --gy: -14px; }
-  70% { --gx: 6px; --gy: 3px; }
+  40%, 56% { --gx: 28px; --gy: 10px; }
+  70% { --gx: -4px; --gy: -2px; }
   78%, 100% { --gx: 0px; --gy: 0px; }
 }
 .sel-box i { position: absolute; width: 9px; height: 9px; background: #fff; border: 1.5px solid var(--sel); pointer-events: auto; touch-action: none; }
