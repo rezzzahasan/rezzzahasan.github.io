@@ -89,8 +89,8 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 }
 @keyframes pull {
   0%, 22% { --gx: 0px; --gy: 0px; }
-  42%, 58% { --gx: 40px; --gy: 18px; }
-  70% { --gx: -6px; --gy: -3px; }
+  42%, 58% { --gx: -34px; --gy: -14px; }
+  70% { --gx: 6px; --gy: 3px; }
   78%, 100% { --gx: 0px; --gy: 0px; }
 }
 .sel-box i { position: absolute; width: 9px; height: 9px; background: #fff; border: 1.5px solid var(--sel); pointer-events: auto; touch-action: none; }
@@ -116,6 +116,10 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 .sel-box.drag .sel-cursor { display: none; }
 .lead { margin: 6px 0 0; max-width: 40ch; font-size: 17px; color: var(--muted); }
 .lead b { color: var(--ink); }
+.lead .type { display: inline-block; min-height: 1.3em; }
+.caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: var(--sel); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Lanyard ID card */
 .side { position: relative; }
@@ -229,8 +233,8 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 }
 .claude {
   position: absolute; right: -10px; top: -14px; width: 38px; height: 38px;
-  display: grid; place-items: center; background: #fff; border-radius: 50%;
-  box-shadow: 0 4px 10px -3px rgba(0,0,0,.35); rotate: 12deg;
+  display: grid; place-items: center; rotate: 12deg;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.25));
 }
 .claude svg { width: 30px; height: 30px; display: block; }
 
