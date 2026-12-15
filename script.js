@@ -4,7 +4,7 @@
     id: {
       script: "dari angka jadi",
       big: "insight.",
-      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Lulusan Sistem Informasi Unhas, sekarang magang di Telkom Indonesia.</b>",
+      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Lulusan Sistem Informasi UNHAS, sekarang magang di Telkom Indonesia.</b>",
       lViz: "# Dashboard Tableau",
       vizHint: "geser →",
       vizOpen: "Coba interaktif",
@@ -39,7 +39,7 @@
       coffee: "Ada proyek? Chat aku aja",
       close: "Tutup",
       copied: "Link disalin",
-      say: ["Halo, aku Reza 👋", "Lagi magang di Telkom", "Doyan ngulik data", "Anak SI Unhas 🎓", "Yuk ngobrol soal data"]
+      say: ["Halo, aku Reza 👋", "Lagi magang di Telkom", "Doyan ngulik data", "Anak SI UNHAS 🎓", "Yuk ngobrol soal data"]
     },
     en: {
       script: "from numbers to",
@@ -79,7 +79,7 @@
       coffee: "Got a project? Just text me",
       close: "Close",
       copied: "Link copied",
-      say: ["Hey, I'm Reza 👋", "Interning at Telkom", "I nerd out on data", "Unhas grad 🎓", "Let's talk data"]
+      say: ["Hey, I'm Reza 👋", "Interning at Telkom", "I nerd out on data", "UNHAS grad 🎓", "Let's talk data"]
     }
   };
 
