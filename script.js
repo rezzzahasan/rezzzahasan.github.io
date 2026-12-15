@@ -286,13 +286,14 @@
       const p = vizParts(v.url);
       if (!p) return "";
       return `
-      <button class="viz${i === 0 ? " star" : ""}" type="button" data-viz="${i}">
-        <span class="frame-tag">${esc(v.tag ? v.tag[lang] : "")}</span>
+      <button class="viz" type="button" data-viz="${i}">
         <span class="viz-card">
+          <span class="feat-top">${v.tag ? `<em class="feat-badge">${esc(vt(v.tag))}</em>` : "<span></span>"}<span class="viz-logo" aria-hidden="true"><img src="img/tools/tableau.svg" alt="" width="26" height="26" /></span></span>
+          <b class="feat-title">${esc(vt(v.title))}</b>
           <span class="thumb">
             <img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()" />
           </span>
-          <span class="viz-meta"><b>${esc(vt(v.title))}</b><small>${esc(t.vizOpen)} <span aria-hidden="true">→</span></small></span>
+          <span class="feat-cta">${esc(t.vizOpen)} <span aria-hidden="true">→</span></span>
         </span>
       </button>`;
     }).join("");
@@ -490,6 +491,8 @@
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("class", "strap-svg");
   svg.innerHTML = `
+    <path class="shade" stroke="rgba(0,0,0,.16)" transform="translate(2 3)"/>
+    <path class="shade" stroke="rgba(0,0,0,.16)" transform="translate(2 3)"/>
     <g class="back">
       <path stroke="#123f8c"/><path stroke="rgba(255,255,255,.22)" stroke-dasharray="3 2"/>
       <path stroke="#1a56b5"/><path stroke="rgba(0,0,0,.08)" stroke-dasharray="1 2"/>
@@ -506,12 +509,16 @@
   const backP = [...svg.querySelectorAll(".back path")];
   const frontP = [...svg.querySelectorAll(".front path")];
   const textP = svg.querySelector("#strap-text");
+  const shadeP = [...svg.querySelectorAll(".shade")];
+  const TOP = 80; // strands run this far above the box, off the top of the screen
   let H = 0, W = 0;
   const size = () => {
     H = strap.offsetHeight; W = strap.offsetWidth;
     const sw = W * 0.82, pad = W * 3;
-    svg.setAttribute("width", pad * 2); svg.setAttribute("height", H);
-    svg.setAttribute("viewBox", `${-pad} 0 ${pad * 2} ${H}`);
+    svg.setAttribute("width", pad * 2); svg.setAttribute("height", H + TOP);
+    svg.setAttribute("viewBox", `${-pad} ${-TOP} ${pad * 2} ${H + TOP}`);
+    svg.style.top = `${-TOP}px`;
+    shadeP.forEach((p) => p.setAttribute("stroke-width", sw + 1));
     const widths = [sw, sw - 2.5, sw - 5, sw - 5, sw * 0.3];
     [...backP, ...frontP].forEach((p, i) => p.setAttribute("stroke-width", widths[i < 4 ? i : i - 4]));
   };
@@ -526,13 +533,15 @@
     const curve = (x0, x1, rev) => {
       const p1 = [x0 + dx * H * 0.45, dy * H * 0.45];
       const p2 = [x1 + lag, H * 0.6];
+      const up = `${f(x0 - dx * TOP)} ${f(-dy * TOP)}`;
       return rev
-        ? `M${f(x1)} ${f(H)}C${f(p2[0])} ${f(p2[1])} ${f(p1[0])} ${f(p1[1])} ${f(x0)} 0`
-        : `M${f(x0)} 0C${f(p1[0])} ${f(p1[1])} ${f(p2[0])} ${f(p2[1])} ${f(x1)} ${f(H)}`;
+        ? `M${f(x1)} ${f(H)}C${f(p2[0])} ${f(p2[1])} ${f(p1[0])} ${f(p1[1])} ${f(x0)} 0L${up}`
+        : `M${up}L${f(x0)} 0C${f(p1[0])} ${f(p1[1])} ${f(p2[0])} ${f(p2[1])} ${f(x1)} ${f(H)}`;
     };
     const s = W * 0.55, e = W * 0.22;
     const db = curve(s, e), df = curve(-s, -e);
     backP.forEach((p) => p.setAttribute("d", db));
+    shadeP[0].setAttribute("d", db); shadeP[1].setAttribute("d", df);
     frontP.forEach((p) => p.setAttribute("d", df));
     textP.setAttribute("d", curve(-s, -e, true));
   }
