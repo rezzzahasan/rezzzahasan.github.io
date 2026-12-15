@@ -54,6 +54,8 @@
       auto: "Otomasi VBA &amp; Apps Script",
       lContact: "# Kontak",
       coffee: "Ada proyek? Chat aku aja",
+      sharkSay: "Yuk ngobrol! 👋",
+      sharkAria: "Maskot hiu, ketuk untuk menyapa",
       close: "Tutup",
       copied: "Link disalin",
       mailCopied: "Email disalin",
@@ -112,6 +114,8 @@
       auto: "VBA &amp; Apps Script automation",
       lContact: "# Contact",
       coffee: "Got a project? Just text me",
+      sharkSay: "Let's chat! 👋",
+      sharkAria: "Shark mascot, tap to say hi",
       close: "Close",
       copied: "Link copied",
       mailCopied: "Email copied",
@@ -451,6 +455,50 @@
       h.addEventListener("pointerup", drop);
       h.addEventListener("pointercancel", drop);
     });
+  }
+
+  // ---------- Shark mascot: strolls along the footer, waves + offers a chat when tapped ----------
+  const shark = document.getElementById("shark");
+  if (shark) {
+    const lane = shark.parentElement, img = shark.querySelector("img");
+    const pics = ["walk1", "walk2"].map((n) => `img/shark/${n}.webp`);
+    new Image().src = "img/shark/wave.webp"; new Image().src = pics[1];
+    let x = 0, dir = 1, step = 0, last = 0, acc = 0, hold = 0, seen = false, raf = 0;
+    const max = () => lane.clientWidth - shark.offsetWidth;
+    const draw = () => {
+      shark.style.transform = `translateX(${x}px)`;
+      shark.classList.toggle("r", dir > 0);
+    };
+    const tick = (t) => {
+      raf = 0;
+      if (!seen) return;
+      const dt = Math.min(64, t - (last || t)); last = t;
+      if (!shark.classList.contains("hi")) {
+        x += dir * dt * 0.035;
+        if (x >= max()) { x = max(); dir = -1; }
+        if (x <= 0) { x = 0; dir = 1; }
+        acc += dt;
+        if (acc > 260) { acc = 0; step ^= 1; img.src = pics[step]; shark.classList.toggle("up", !!step); }
+        draw();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const go = () => { if (!calm && seen && !raf) { last = 0; raf = requestAnimationFrame(tick); } };
+    const wave = (ms) => {
+      clearTimeout(hold);
+      // keep the speech bubble inside the column near either edge
+      const say = shark.querySelector(".shark-say"), half = say.offsetWidth / 2 - shark.offsetWidth / 2;
+      say.style.setProperty("--sx", `${Math.max(0, half - x) - Math.max(0, half - (max() - x))}px`);
+      shark.classList.add("hi"); shark.classList.remove("up");
+      img.src = "img/shark/wave.webp";
+      if (ms) hold = setTimeout(rest, ms);
+    };
+    const rest = () => { shark.classList.remove("hi"); img.src = pics[step]; };
+    shark.querySelector(".shark-btn").addEventListener("click", () => wave(4000));
+    shark.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") wave(0); });
+    shark.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hold = setTimeout(rest, 1200); });
+    if (calm) { x = Math.max(0, max()); dir = -1; draw(); }
+    new IntersectionObserver(([en]) => { seen = en.isIntersecting; go(); }).observe(lane);
   }
 
   // ---------- Toast ----------
