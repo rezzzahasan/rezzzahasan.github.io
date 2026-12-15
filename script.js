@@ -460,26 +460,31 @@
   // ---------- Shark mascot: strolls along the footer, waves + offers a chat when tapped ----------
   const shark = document.getElementById("shark");
   if (shark) {
-    const lane = shark.parentElement, img = shark.querySelector("img");
-    const pics = ["walk1", "walk2"].map((n) => `img/shark/${n}.webp`);
-    new Image().src = "img/shark/wave.webp"; new Image().src = pics[1];
-    let x = 0, dir = 1, step = 0, last = 0, acc = 0, hold = 0, seen = false, raf = 0;
+    const lane = shark.parentElement, body = shark.querySelector(".shark-body");
+    const w2 = shark.querySelector(".w2"), shadow = shark.querySelector(".shark-shadow");
+    const SPEED = 0.034, STRIDE = 30; // px per ms, px per step
+    let x = 0, dir = 1, ph = 0, last = 0, hold = 0, seen = false, raf = 0;
     const max = () => lane.clientWidth - shark.offsetWidth;
-    const draw = () => {
-      shark.style.transform = `translateX(${x}px)`;
+    // gait: smooth bob + lean, the two walk poses cross-fade, the shadow shrinks as the body lifts
+    const pose = () => {
+      const s = Math.sin(ph), lift = Math.abs(s) * 3.2;
+      body.style.transform = `translateY(${-lift}px) rotate(${s * 3.5}deg)`;
+      w2.style.opacity = 1 / (1 + Math.exp(-7 * s));
+      shadow.style.transform = `scale(${1 - lift / 14})`;
+      shadow.style.opacity = 0.9 - lift / 12;
+      shark.style.transform = `translate3d(${x}px,0,0)`;
       shark.classList.toggle("r", dir > 0);
     };
     const tick = (t) => {
       raf = 0;
       if (!seen) return;
-      const dt = Math.min(64, t - (last || t)); last = t;
+      const dt = Math.min(50, t - (last || t)); last = t;
       if (!shark.classList.contains("hi")) {
-        x += dir * dt * 0.035;
+        const d = dt * SPEED;
+        x += dir * d; ph += (d / STRIDE) * Math.PI;
         if (x >= max()) { x = max(); dir = -1; }
         if (x <= 0) { x = 0; dir = 1; }
-        acc += dt;
-        if (acc > 260) { acc = 0; step ^= 1; img.src = pics[step]; shark.classList.toggle("up", !!step); }
-        draw();
+        pose();
       }
       raf = requestAnimationFrame(tick);
     };
@@ -489,15 +494,15 @@
       // keep the speech bubble inside the column near either edge
       const say = shark.querySelector(".shark-say"), half = say.offsetWidth / 2 - shark.offsetWidth / 2;
       say.style.setProperty("--sx", `${Math.max(0, half - x) - Math.max(0, half - (max() - x))}px`);
-      shark.classList.add("hi"); shark.classList.remove("up");
-      img.src = "img/shark/wave.webp";
+      body.style.transform = ""; shadow.style.transform = ""; shadow.style.opacity = "";
+      shark.classList.add("hi");
       if (ms) hold = setTimeout(rest, ms);
     };
-    const rest = () => { shark.classList.remove("hi"); img.src = pics[step]; };
+    const rest = () => shark.classList.remove("hi");
     shark.querySelector(".shark-btn").addEventListener("click", () => wave(4000));
     shark.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") wave(0); });
     shark.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hold = setTimeout(rest, 1200); });
-    if (calm) { x = Math.max(0, max()); dir = -1; draw(); }
+    if (calm) { x = Math.max(0, max()); dir = -1; pose(); }
     new IntersectionObserver(([en]) => { seen = en.isIntersecting; go(); }).observe(lane);
   }
 
