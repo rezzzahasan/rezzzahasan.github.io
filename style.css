@@ -10,7 +10,11 @@
   --purple: #7b2fe0;
   --green: #12803c;
   --red: #d2381f;
-  --brown: #6b4632;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --hover: transform .3s var(--ease), box-shadow .3s var(--ease);
+  --line: 2px solid var(--ink);
+  --pop: 3px 3px 0 var(--ink);
+  --pop-hi: 5px 5px 0 var(--ink);
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; overflow-x: clip; }
@@ -34,8 +38,8 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 /* Top bar */
 .bar {
   display: inline-flex; align-items: center; gap: 8px;
-  background: #fff; border-radius: 14px; padding: 6px 6px 6px 10px;
-  box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 18px -10px rgba(0,0,0,.25);
+  background: #fff; border: var(--line); border-radius: 12px; padding: 6px 6px 6px 10px;
+  box-shadow: var(--pop);
 }
 .logo {
   display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px;
@@ -234,8 +238,7 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 .label { margin: 30px 0 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
 
 /* Tableau gallery: swipeable "frames" like on a design canvas */
-.label-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.label-row { margin: 30px 0 10px; }
+.label-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 30px 0 10px; }
 .label-row .label { margin: 0; }
 .label-row .hint { font-size: 13px; font-weight: 700; color: var(--sel); }
 .label-row:has(+ .vizzes.few) .hint { display: none; }
@@ -251,12 +254,12 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 }
 .viz-card {
   position: relative; display: grid; gap: 10px; flex: 1; text-align: left;
-  background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px 18px 16px;
-  box-shadow: 5px 5px 0 var(--ink); transition: var(--hover);
+  background: #fff; border: var(--line); border-radius: 20px; padding: 18px 18px 16px;
+  box-shadow: var(--pop-hi); transition: var(--hover);
 }
-@media (hover: hover) and (pointer: fine) { .viz:hover .viz-card { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); } }
 .viz-card .feat-badge { text-transform: uppercase; }
-.viz-logo { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 12px; background: #e9eef6; }
+.viz-logo, .feat-app { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #e9eef6; }
+.viz-logo { flex: none; }
 .thumb {
   position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden;
   background:
@@ -274,10 +277,9 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; background: #fff; }
 .viz-more {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px;
-  border-radius: 99px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 800; white-space: nowrap;
-  box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 14px -10px rgba(0,0,0,.35); transition: var(--hover);
+  background: #fff; color: var(--ink); font-size: 13px; font-weight: 800; white-space: nowrap;
 }
-.viz-more span { display: grid; place-items: center; width: 20px; height: 20px; margin-right: -6px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 11px; }
+.viz-more span { display: grid; place-items: center; width: 20px; height: 20px; margin-right: -4px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 11px; }
 .viz-tools { display: flex; align-items: center; gap: 12px; }
 .vizzes.few { margin: 0; }
 .vizzes.few .viz-track { padding: 0; overflow: visible; }
@@ -293,13 +295,11 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 /* Featured project card */
 .feat {
   display: grid; gap: 8px; width: 100%; text-align: left; cursor: pointer;
-  background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px 18px 16px;
-  box-shadow: 5px 5px 0 var(--ink); transition: var(--hover);
+  background: #fff; border: var(--line); border-radius: 20px; padding: 18px 18px 16px;
+  box-shadow: var(--pop-hi); transition: var(--hover);
 }
-@media (hover: hover) and (pointer: fine) { .feat:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); } }
 .feat-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .feat-badge { font-style: normal; background: var(--blue); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .05em; padding: 4px 10px; border-radius: 99px; }
-.feat-app { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #e9eef6; }
 .feat-app .mini-phone { width: 18px; height: 32px; border-width: 2.5px; border-radius: 5px; }
 .feat-title { font-size: clamp(26px, 7vw, 32px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
 .feat-sub { color: var(--muted); font-size: 15px; }
@@ -311,8 +311,8 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 
 /* Dark featured card */
 .dark {
-  background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 20px; padding: 18px;
-  box-shadow: 5px 5px 0 var(--ink);
+  background: #fff; border: var(--line); border-radius: 20px; padding: 18px;
+  box-shadow: var(--pop-hi);
 }
 .dark .badge {
   display: inline-flex; align-items: center; gap: 7px; margin: 0;
@@ -325,8 +325,8 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .co { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 /* Education: degree on top, earlier schools as a compact list (same card style as Telkom) */
 .edu {
-  background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px;
-  box-shadow: 5px 5px 0 var(--ink);
+  background: #fff; border: var(--line); border-radius: 20px; padding: 18px;
+  box-shadow: var(--pop-hi);
 }
 .edu-main { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: start; }
 .edu-logo { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: #f3f3f1; }
@@ -351,8 +351,8 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
   .edu-logo.big img { width: 60px; height: 64px; }
 }
 .exp-more {
-  margin-top: 18px; background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 4px 18px 18px;
-  box-shadow: 5px 5px 0 var(--ink);
+  margin-top: 18px; background: #fff; border: var(--line); border-radius: 20px; padding: 4px 18px 18px;
+  box-shadow: var(--pop-hi);
 }
 .exp-more .edu-sub { margin-top: 0; border-top: 0; }
 .exp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
@@ -375,9 +375,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .cta {
   color: #fff;
   display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 54px;
-  background: var(--blue); border-radius: 14px; font-weight: 800; font-size: 17px;
-  box-shadow: inset 0 -3px 0 rgba(0,0,0,.25);
-  transition: var(--hover);
+  background: var(--blue); font-weight: 800; font-size: 17px;
 }
 
 /* Folder cards */
@@ -450,25 +448,25 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 @keyframes marquee { to { transform: translateX(-100%); } }
 .tools li { display: grid; justify-items: center; align-content: start; gap: 6px; width: 78px; font-size: 12.5px; font-weight: 700; text-align: center; line-height: 1.2; }
 .ico {
-  display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px;
-  background: #fff; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  display: grid; place-items: center; width: 54px; height: 54px; border-radius: 12px;
+  background: #fff; border: var(--line);
 }
 .ico img { width: 32px; height: 32px; object-fit: contain; }
 
 /* Skill stickers */
 .stickers { list-style: none; padding: 0 3px 3px 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .stickers li {
-  background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 12px;
-  font-weight: 700; font-size: 15px; box-shadow: 3px 3px 0 var(--ink);
+  background: #fff; border: var(--line); border-radius: 99px; padding: 7px 14px;
+  font-weight: 700; font-size: 15px;
 }
 
 /* Contact */
 .coffee {
   display: grid; grid-template-columns: 58px 1fr auto; gap: 14px; align-items: center;
-  background: #0b7a63; color: #fff; border-radius: 16px; padding: 12px 18px 12px 12px;
-  rotate: -1deg; box-shadow: 0 14px 24px -16px rgba(0,0,0,.6);
+  background: #0b7a63; color: #fff; border: var(--line); border-radius: 20px; padding: 12px 18px 12px 12px;
+  box-shadow: var(--pop-hi); transition: var(--hover);
 }
-.cup { width: 58px; height: 58px; border-radius: 14px; background: #25d366; display: grid; place-items: center; box-shadow: inset 0 -2px 0 rgba(0,0,0,.12); }
+.cup { width: 58px; height: 58px; border-radius: 12px; background: #25d366; display: grid; place-items: center; box-shadow: inset 0 -2px 0 rgba(0,0,0,.12); }
 .cup svg { width: 34px; height: 34px; fill: #fff; }
 .coffee b { display: block; font-size: 18px; }
 .coffee small { color: #d6f5e8; font-size: 14px; }
@@ -476,8 +474,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
 .pills a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
-  background: #fff; border-radius: 12px; font-weight: 700;
-  box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 16px -10px rgba(0,0,0,.3);
+  background: #fff; font-weight: 700;
 }
 /* Footer: email + copyright, sits under the content column */
 .foot {
@@ -507,7 +504,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .shark-say {
   position: absolute; bottom: calc(100% + 6px); left: calc(50% + var(--sx, 0px)); translate: -50% 6px; white-space: nowrap;
   padding: 8px 12px; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px;
-  border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  border: var(--line); box-shadow: var(--pop);
   opacity: 0; pointer-events: none; transition: opacity .2s ease, translate .25s var(--ease);
 }
 .shark-say::after { content: ""; position: absolute; left: calc(50% - var(--sx, 0px)); top: 100%; translate: -50% -50%; width: 10px; height: 10px; background: #fff; border: solid var(--ink); border-width: 0 2px 2px 0; rotate: 45deg; margin-top: 1px; }
@@ -576,8 +573,7 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
 .quick { display: none; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
 .quick a {
   display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px;
-  border-radius: 12px; font-weight: 800; background: #fff;
-  box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 16px -10px rgba(0,0,0,.3); transition: var(--hover);
+  font-weight: 800; background: #fff;
 }
 .quick a.wa { background: var(--ink); color: #fff; }
 
@@ -585,24 +581,11 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
    Everything you can tap: 2px ink outline + hard offset shadow, lifts on hover.
    Things you only read (skill chips, tool tiles): same outline, no shadow.
    Radius: 20px cards, 12px buttons and tiles, round chips. */
-:root { --ease: cubic-bezier(.2, .8, .2, 1); --hover: transform .3s var(--ease), box-shadow .3s var(--ease); --line: 2px solid var(--ink); --pop: 3px 3px 0 var(--ink); --pop-hi: 5px 5px 0 var(--ink); }
-.bar, .pills a, .viz-more, .quick a {
-  border: var(--line); border-radius: 12px; box-shadow: var(--pop);
-  transition: var(--hover);
+.pills a, .viz-more, .quick a, .cta { border: var(--line); border-radius: 12px; box-shadow: var(--pop); transition: var(--hover); }
+@media (hover: hover) and (pointer: fine) {
+  .pills a:hover, .viz-more:hover, .quick a:hover, .cta:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-hi); }
+  .viz:hover .viz-card, .feat:hover, .coffee:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
 }
-.bar { transition: none; }
-@media (hover: hover) and (pointer: fine) { .pills a:hover, .viz-more:hover, .quick a:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-hi); } }
-.viz-more span { margin-right: -4px; border-radius: 6px; }
-.cta { border: var(--line); border-radius: 12px; box-shadow: var(--pop); transition: var(--hover); }
-@media (hover: hover) and (pointer: fine) { .cta:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-hi); } }
-.coffee {
-  border: var(--line); border-radius: 20px; rotate: 0deg; box-shadow: 5px 5px 0 var(--ink);
-  transition: var(--hover);
-}
-@media (hover: hover) and (pointer: fine) { .coffee:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); } }
-.coffee .cup { border-radius: 12px; }
-.stickers li { border-radius: 99px; box-shadow: none; padding: 7px 14px; }
-.ico { border-radius: 12px; box-shadow: none; }
 
 /* Press: same on phone and desktop — the thing sinks into its shadow */
 .pills a:active, .viz-more:active, .quick a:active, .cta:active {

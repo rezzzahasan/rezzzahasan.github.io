@@ -307,12 +307,14 @@
   } catch (e) { /* storage blocked */ }
 
   const langBtn = document.getElementById("lang");
+  const mail = document.getElementById("mail");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const apply = () => {
     const t = T[lang];
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach((el) => { if (t[el.dataset.i18n] != null) el.innerHTML = t[el.dataset.i18n]; });
-    const mailEl = document.getElementById("mail"); if (mailEl) mailEl.title = t.mailTip;
+    if (mail) mail.title = t.mailTip;
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
     langBtn.dataset.on = lang;
     renderViz();
@@ -324,7 +326,7 @@
   function typeLead() {
     clearTimeout(typeTimer);
     const el = document.querySelector(".lead .type");
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || calm) return;
     const full = el.textContent;
     el.innerHTML = `<span class="sr-only">${esc(full)}</span><span class="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>`;
     const out = el.querySelector(".typed");
@@ -341,10 +343,9 @@
   }
 
   function renderViz() {
-    const track = vizTrack;
-    if (!track) return;
+    if (!vizTrack) return;
     const t = T[lang];
-    const cards = VIZ.map((v, i) => {
+    vizTrack.innerHTML = VIZ.map((v, i) => {
       const p = vizParts(v.url);
       if (!p) return "";
       return `
@@ -359,11 +360,9 @@
         </span>
       </button>`;
     }).join("");
-    track.innerHTML = cards;
     const more = document.getElementById("viz-more");
     if (more) { more.href = TABLEAU_PROFILE; more.firstChild.textContent = t.vizAll + " "; }
-    const box = track.closest(".vizzes");
-        box.classList.toggle("few", VIZ.length < 2);
+    vizTrack.closest(".vizzes").classList.toggle("few", VIZ.length < 2);
   }
 
   langBtn.addEventListener("click", () => {
@@ -386,8 +385,6 @@
   // ---------- Footer year ----------
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
-
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- Multiplayer cursors roam across every folder ----------
   const deck = document.querySelector(".folders");
@@ -464,7 +461,10 @@
     const shadow = shark.querySelector(".shark-shadow");
     const SPEED = 0.034, STRIDE = 30; // px per ms, px per step
     let x = 0, dir = 1, ph = 0, last = 0, hold = 0, seen = false, raf = 0;
-    const max = () => lane.clientWidth - shark.offsetWidth;
+    let maxX = 0;
+    const measure = () => { maxX = Math.max(0, lane.clientWidth - shark.offsetWidth); };
+    measure(); new ResizeObserver(measure).observe(lane);
+    const turn = (d) => { dir = d; shark.classList.toggle("r", d > 0); };
     // gait: smooth bob + lean, the two walk poses cross-fade, the shadow shrinks as the body lifts
     const pose = () => {
       const s = Math.sin(ph), lift = Math.abs(s) * 3.2;
@@ -473,7 +473,6 @@
       shadow.style.transform = `scale(${1 - lift / 14})`;
       shadow.style.opacity = 0.9 - lift / 12;
       shark.style.transform = `translate3d(${x}px,0,0)`;
-      shark.classList.toggle("r", dir > 0);
     };
     const tick = (t) => {
       raf = 0;
@@ -482,8 +481,8 @@
       if (!shark.classList.contains("hi")) {
         const d = dt * SPEED;
         x += dir * d; ph += (d / STRIDE) * Math.PI;
-        if (x >= max()) { x = max(); dir = -1; }
-        if (x <= 0) { x = 0; dir = 1; }
+        if (x >= maxX) { x = maxX; turn(-1); }
+        if (x <= 0) { x = 0; turn(1); }
         pose();
       }
       raf = requestAnimationFrame(tick);
@@ -493,7 +492,7 @@
       clearTimeout(hold);
       // keep the speech bubble inside the column near either edge
       const say = shark.querySelector(".shark-say"), half = say.offsetWidth / 2 - shark.offsetWidth / 2;
-      say.style.setProperty("--sx", `${Math.max(0, half - x) - Math.max(0, half - (max() - x))}px`);
+      say.style.setProperty("--sx", `${Math.max(0, half - x) - Math.max(0, half - (maxX - x))}px`);
       body.style.transform = ""; shadow.style.transform = ""; shadow.style.opacity = "";
       shark.classList.add("hi");
       if (ms) hold = setTimeout(rest, ms);
@@ -502,27 +501,22 @@
     shark.querySelector(".shark-btn").addEventListener("click", () => wave(4000));
     shark.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") wave(0); });
     shark.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hold = setTimeout(rest, 1200); });
-    if (calm) { x = Math.max(0, max()); dir = -1; pose(); }
+    turn(1);
+    if (calm) { x = maxX; turn(-1); pose(); }
     new IntersectionObserver(([en]) => { seen = en.isIntersecting; go(); }).observe(lane);
   }
 
   // ---------- Toast ----------
   const toast = document.getElementById("toast");
-  const show = (msg) => {
-    toast.textContent = msg;
-    toast.classList.add("on");
-    setTimeout(() => toast.classList.remove("on"), 2200);
-  };
+  const flash = (el, cls) => { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 2200); };
+  const show = (msg) => { toast.textContent = msg; flash(toast, "on"); };
 
   // ---------- Email: tap copies the address (mail apps are often not set up) ----------
-  const mail = document.getElementById("mail");
   if (mail) mail.addEventListener("click", async (e) => {
     try {
       await navigator.clipboard.writeText(mail.textContent.trim());
       e.preventDefault();
-      mail.title = T[lang].mailTip;
-      mail.classList.add("done"); show(T[lang].mailCopied);
-      setTimeout(() => mail.classList.remove("done"), 2200);
+      flash(mail, "done"); show(T[lang].mailCopied);
     } catch (err) { /* no clipboard: let mailto open */ }
   });
 
@@ -670,7 +664,7 @@
   let tw = 0;                 // card twist (rotateY)
   let t = 0, last = 0, raf = 0, visible = true;
   let drag = null;            // { off, prevA, prevT, d0, prevE }
-  let ve = 0;                 // stretch velocity
+  let ve = 0, lastExt = "";   // stretch velocity, last written --ext
   const KL = 95, CL = 5.5;    // stretch spring: bouncy on release
   const K = 16, C = 1.1, KB = 70, CB = 7;
   const clamp = (v, m) => Math.max(-m, Math.min(m, v));
@@ -698,9 +692,11 @@
       const breeze = 6 * Math.sin(t * 1.25) + 3 * Math.sin(t * 2.1 + 1);
       acc = -K * (a - 1) - C * va + breeze;
       va += acc * dt; a += va * dt;
+      ve += (-KL * ext - CL * ve) * dt; ext += ve * dt;
+      if (Math.abs(ext) < 0.05 && Math.abs(ve) < 0.5) { ext = 0; ve = 0; }
     }
-    if (!drag) { ve += (-KL * ext - CL * ve) * dt; ext += ve * dt; if (Math.abs(ext) < 0.05 && Math.abs(ve) < 0.5) { ext = 0; ve = 0; } }
-    lan.style.setProperty("--ext", `${ext.toFixed(1)}px`);
+    const e = ext.toFixed(1);
+    if (e !== lastExt) { lastExt = e; lan.style.setProperty("--ext", `${e}px`); } // only restyle when the stretch changes
     a = clamp(a, 50);
     const accB = -KB * b - CB * vb - (drag ? 0 : acc) * 0.45;
     vb += accB * dt; b = clamp(b + vb * dt, 28);
