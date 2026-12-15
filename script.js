@@ -41,7 +41,6 @@
       copied: "Link disalin",
       mailCopied: "Email disalin",
       mailTip: "Salin email",
-      themeTip: "Ganti mode malam / terang",
       say: ["Halo, aku Reza 👋", "Lagi magang di Telkom", "Doyan ngulik data", "Anak SI UNHAS 🎓", "Yuk ngobrol soal data"]
     },
     en: {
@@ -84,7 +83,6 @@
       copied: "Link copied",
       mailCopied: "Email copied",
       mailTip: "Copy email",
-      themeTip: "Switch night / light mode",
       say: ["Hey, I'm Reza 👋", "Interning at Telkom", "I nerd out on data", "UNHAS grad 🎓", "Let's talk data"]
     }
   };
@@ -335,24 +333,6 @@
     const box = track.closest(".vizzes");
         box.classList.toggle("few", VIZ.length < 2);
   }
-
-  // ---------- Night mode ----------
-  const themeBtn = document.getElementById("theme");
-  const root = document.documentElement;
-  const setTheme = (t, save) => {
-    root.classList.add("theming");
-    root.dataset.theme = t;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = t === "dark" ? "#121213" : "#f3f3f1";
-    if (save) { try { localStorage.setItem("theme", t); } catch (e) { /* ignore */ } }
-    setTimeout(() => root.classList.remove("theming"), 400);
-  };
-  if (themeBtn) themeBtn.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
-  // follow the phone/PC setting live, until the visitor picks one
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-    let saved = null; try { saved = localStorage.getItem("theme"); } catch (err) { /* ignore */ }
-    if (!saved) setTheme(e.matches ? "dark" : "light", false);
-  });
 
   langBtn.addEventListener("click", () => {
     lang = lang === "id" ? "en" : "id";
