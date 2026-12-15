@@ -488,19 +488,15 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .shark { position: absolute; left: 0; bottom: 0; width: 68px; will-change: transform; }
 .shark-btn { position: relative; display: block; width: 68px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .shark-body { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; }
-.shark-body img { position: absolute; inset: 0; width: 68px; height: 64px; }
-.shark .w2, .shark .wv, .shark.step .w1 { opacity: 0; }
-.shark.step .w2 { opacity: 1; }
-.shark.r .w1, .shark.r .w2 { scale: -1 1; }
-.shark.hi .w1, .shark.hi .w2 { opacity: 0; }
-.shark.hi .wv { opacity: 1; }
+/* flat 2D shark drawn in SVG: ink outline + hard offset shadow like the cards; faces right, flips when walking left */
+.shark-art { display: block; width: 68px; height: 64px; overflow: visible; filter: drop-shadow(3px 3px 0 var(--ink)); }
+.shark:not(.r) .shark-art { scale: -1 1; }
+/* wave: the back fin pops up beside the head and waves */
+.shark.hi .sk-legF, .shark.hi .sk-legB, .shark.hi .sk-finF, .shark.hi .sk-tail { transform: none; }
+.shark.hi .sk-finB { transform-origin: 27px 39px; animation: fin-wave .3s ease-in-out infinite alternate; }
+@keyframes fin-wave { from { transform: rotate(75deg); } to { transform: rotate(120deg); } }
 .shark.hi .shark-body { animation: sway .5s ease-in-out 3 alternate; }
-@keyframes sway { from { rotate: -6deg; } to { rotate: 6deg; } }
-/* soft contact shadow under the feet */
-.shark-shadow {
-  position: absolute; left: 14px; right: 14px; bottom: -3px; height: 8px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0,0,0,.28), rgba(0,0,0,0)); opacity: .9;
-}
+@keyframes sway { from { rotate: -4deg; } to { rotate: 4deg; } }
 .shark-say {
   position: absolute; bottom: calc(100% + 6px); left: calc(50% + var(--sx, 0px)); translate: -50% 6px; white-space: nowrap;
   padding: 8px 12px; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px;
@@ -509,7 +505,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 }
 .shark-say::after { content: ""; position: absolute; left: calc(50% - var(--sx, 0px)); top: 100%; translate: -50% -50%; width: 10px; height: 10px; background: #fff; border: solid var(--ink); border-width: 0 2px 2px 0; rotate: 45deg; margin-top: 1px; }
 .shark.hi .shark-say { opacity: 1; translate: -50% 0; pointer-events: auto; }
-@media (prefers-reduced-motion: reduce) { .shark.hi .shark-body { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .shark.hi .shark-body { animation: none; } .shark.hi .sk-finB { animation: none; transform: rotate(100deg); } }
 
 .mail {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; overflow-wrap: anywhere;

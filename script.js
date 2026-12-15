@@ -458,20 +458,21 @@
   const shark = document.getElementById("shark");
   if (shark) {
     const lane = shark.parentElement, body = shark.querySelector(".shark-body");
-    const shadow = shark.querySelector(".shark-shadow");
+    const part = (c) => shark.querySelector(`.sk-${c}`);
+    const legF = part("legF"), legB = part("legB"), finF = part("finF"), finB = part("finB"), tail = part("tail");
+    const rot = (el, deg, x, y) => el.setAttribute("transform", `rotate(${deg.toFixed(1)} ${x} ${y})`);
     const SPEED = 0.034, STRIDE = 30; // px per ms, px per step
     let x = 0, dir = 1, ph = 0, last = 0, hold = 0, seen = false, raf = 0;
     let maxX = 0;
     const measure = () => { maxX = Math.max(0, lane.clientWidth - shark.offsetWidth); };
     measure(); new ResizeObserver(measure).observe(lane);
     const turn = (d) => { dir = d; shark.classList.toggle("r", d > 0); };
-    // gait: smooth bob + lean, the two walk poses cross-fade, the shadow shrinks as the body lifts
+    // gait: legs swing in opposite phase, fins and tail follow, body bobs at each foot-down
     const pose = () => {
-      const s = Math.sin(ph), lift = Math.abs(s) * 3.2;
-      body.style.transform = `translateY(${-lift}px) rotate(${s * 3.5}deg)`;
-      shark.classList.toggle("step", s > 0); // swap poses at foot-down, never blend them
-      shadow.style.transform = `scale(${1 - lift / 14})`;
-      shadow.style.opacity = 0.9 - lift / 12;
+      const s = Math.sin(ph), lift = Math.abs(Math.cos(ph)) * 2.6;
+      rot(legF, s * 24, 48.5, 56); rot(legB, -s * 24, 34.5, 56);
+      rot(finF, -s * 14, 38, 42); rot(finB, s * 10, 26, 40); rot(tail, s * 7, 25, 56);
+      body.style.transform = `translateY(${-lift}px) rotate(${s * 2.5}deg)`;
       shark.style.transform = `translate3d(${x}px,0,0)`;
     };
     const tick = (t) => {
@@ -493,7 +494,7 @@
       // keep the speech bubble inside the column near either edge
       const say = shark.querySelector(".shark-say"), half = say.offsetWidth / 2 - shark.offsetWidth / 2;
       say.style.setProperty("--sx", `${Math.max(0, half - x) - Math.max(0, half - (maxX - x))}px`);
-      body.style.transform = ""; shadow.style.transform = ""; shadow.style.opacity = "";
+      body.style.transform = "";
       shark.classList.add("hi");
       if (ms) hold = setTimeout(rest, ms);
     };
