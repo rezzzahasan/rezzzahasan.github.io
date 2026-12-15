@@ -36,7 +36,6 @@
       cta: "Lihat CV saya",
       lFolder: "# Karya",
       lFeat: "# Proyek unggulan",
-      share: "Bagikan",
       featBadge: "STUDI KASUS",
       featSub: "Web app kasir, stok, dan upah untuk bengkel keluarga. Dipakai pemilik dan 2 kasir.",
       s1: "Masalah", s2: "Proses", s3: "Insight",
@@ -57,7 +56,6 @@
       sharkSay: "Yuk ngobrol! 👋",
       sharkAria: "Maskot hiu, ketuk untuk menyapa",
       close: "Tutup",
-      copied: "Link disalin",
       mailCopied: "Email disalin",
       mailTip: "Salin email",
     },
@@ -96,7 +94,6 @@
       cta: "View my CV",
       lFolder: "# Work",
       lFeat: "# Featured project",
-      share: "Share",
       featBadge: "CASE STUDY",
       featSub: "A cashier, stock and wage web app for my family's repair shop. Used by the owner and 2 cashiers.",
       s1: "Problem", s2: "Process", s3: "Insight",
@@ -117,7 +114,6 @@
       sharkSay: "Let's chat! 👋",
       sharkAria: "Shark mascot, tap to say hi",
       close: "Close",
-      copied: "Link copied",
       mailCopied: "Email copied",
       mailTip: "Copy email",
     }
@@ -519,16 +515,6 @@
       e.preventDefault();
       flash(mail, "done"); show(T[lang].mailCopied);
     } catch (err) { /* no clipboard: let mailto open */ }
-  });
-
-  // ---------- Share ----------
-  document.getElementById("share").addEventListener("click", async () => {
-    const url = location.href;
-    try {
-      if (navigator.share) { await navigator.share({ title: "Reza Hasan", url }); return; }
-    } catch (e) { /* cancelled or blocked */ }
-    try { await navigator.clipboard.writeText(url); show(T[lang].copied); }
-    catch (e) { show(url); }
   });
 
   // ---------- Folder sheet ----------

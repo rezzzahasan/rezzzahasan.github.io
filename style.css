@@ -46,17 +46,12 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
   background: var(--ink); color: #fff; font-weight: 800; font-size: 15px;
 }
 .bar b { font-weight: 700; margin-right: 6px; }
-.share {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; justify-content: center;
-  border: 0; border-radius: 10px; padding: 0 14px; background: var(--blue); color: #fff; font-weight: 700;
-}
 .lang {
   display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 3px;
   border: 0; border-radius: 10px; background: #ececea;
 }
 .lang span { display: grid; place-items: center; min-width: 32px; height: 38px; border-radius: 8px; font-size: 13px; font-weight: 800; color: var(--muted); }
 .lang[data-on="id"] [data-l="id"], .lang[data-on="en"] [data-l="en"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
-.share svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0,1fr) 150px; column-gap: 12px; margin-top: 18px; align-items: start; }
@@ -555,7 +550,6 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
 .toast.on { opacity: 1; translate: -50% 0; }
 
 @media (max-width: 400px) {
-  .share { font-size: 0; gap: 0; padding: 0 11px; }
   .bar b { font-size: 15px; }
   .hero { grid-template-columns: minmax(0,1fr) 124px; }
   .idcard { width: 124px; }
