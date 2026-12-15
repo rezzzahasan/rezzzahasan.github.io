@@ -4,7 +4,7 @@
     id: {
       script: "dari angka jadi",
       big: "insight.",
-      lead: "Data Analyst &amp; Web Developer.<br /><b>Lulusan Sistem Informasi Unhas, sekarang magang di Telkom Indonesia.</b>",
+      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Lulusan Sistem Informasi Unhas, sekarang magang di Telkom Indonesia.</b>",
       lViz: "# Dashboard Tableau",
       vizHint: "geser →",
       vizOpen: "Coba interaktif",
@@ -43,7 +43,7 @@
     en: {
       script: "from numbers to",
       big: "insight.",
-      lead: "Data Analyst &amp; Web Developer.<br /><b>Information Systems graduate from Hasanuddin University, now interning at Telkom Indonesia.</b>",
+      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Information Systems graduate from Hasanuddin University, now interning at Telkom Indonesia.</b>",
       lViz: "# Tableau Dashboards",
       vizHint: "swipe →",
       vizOpen: "Try it live",
@@ -277,7 +277,29 @@
     renderViz();
     n = 0;
     if (say) say.textContent = t.say[0];
+    typeLead();
   };
+
+  // ---------- Typewriter on "Data Analyst & Web Developer." (types, waits, erases, repeats) ----------
+  let typeTimer = 0;
+  function typeLead() {
+    clearTimeout(typeTimer);
+    const el = document.querySelector(".lead .type");
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const full = el.textContent;
+    el.innerHTML = `<span class="sr-only">${esc(full)}</span><span class="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>`;
+    const out = el.querySelector(".typed");
+    let i = 0, dir = 1;
+    const step = () => {
+      i += dir;
+      out.textContent = full.slice(0, i);
+      let wait = dir > 0 ? 55 + Math.random() * 60 : 28;
+      if (dir > 0 && i >= full.length) { dir = -1; wait = 4200; }
+      else if (dir < 0 && i <= 0) { dir = 1; wait = 700; }
+      typeTimer = setTimeout(step, wait);
+    };
+    typeTimer = setTimeout(step, 500);
+  }
 
   function renderViz() {
     const track = vizTrack;
