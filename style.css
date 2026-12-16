@@ -187,27 +187,10 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
     inset 0 1px 0 rgba(255,255,255,.2), inset 0 -1px 0 rgba(0,0,0,.6),
     inset 0 0 0 1px rgba(255,255,255,.06), inset 0 0 0 3px rgba(0,0,0,.25),
     0 1px 1px rgba(0,0,0,.25), 0 10px 16px -8px rgba(0,0,0,.4), 0 28px 38px -22px rgba(0,0,0,.45);
-  transform-origin: 50% 4px; touch-action: none; cursor: grab; transform-style: preserve-3d;
+  transform-origin: 50% 4px; touch-action: none; cursor: grab;
   -webkit-user-select: none; user-select: none;
 }
 .idcard.drag { cursor: grabbing; }
-/* 3D: the front (photo side) and the back face sit a hair in front of / behind the plastic holder */
-.idcard .id-face, .idcard .claude { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.idcard .id-face { transform: translateZ(1px); }
-.idcard .claude { transform: translateZ(2px); }
-.id-back {
-  position: absolute; inset: 13px 5px 5px; border-radius: 11px; padding: 8px 7px;
-  display: grid; align-content: center; justify-items: center; gap: 3px; text-align: center;
-  background: linear-gradient(180deg, #fff, #f2f2ef); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
-  transform: rotateY(180deg) translateZ(1px); -webkit-backface-visibility: hidden; backface-visibility: hidden;
-}
-.id-back p { margin: 0; }
-.id-logo { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 900; font-size: 14px; margin-bottom: 3px; }
-.id-bname { font-weight: 900; font-size: 11px; line-height: 1.1; letter-spacing: -0.01em; }
-.id-line { font-size: 7.5px; font-weight: 700; color: var(--muted); line-height: 1.25; }
-.id-qr { width: 58%; margin: 6px 0 2px; fill: var(--ink); }
-.id-note { font-size: 7px; font-weight: 700; color: var(--muted); }
-.idcard:focus-visible { outline-offset: 5px; }
 /* pulled down: hook and card slide along the stretched strap */
 .lanyard > .hook, .lanyard > .idcard { translate: 0 var(--ext, 0px); }
 .slot {
@@ -638,11 +621,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .quick { max-width: 440px; }
   .strap { height: 110px; width: 26px; }
   .idcard { width: 180px; border-radius: 20px; padding: 15px 7px 7px; }
-  .id-back { inset: 15px 7px 7px; border-radius: 14px; gap: 4px; }
-  .id-logo { width: 28px; height: 28px; font-size: 17px; }
-  .id-bname { font-size: 14px; }
-  .id-line { font-size: 9.5px; }
-  .id-note { font-size: 9px; }
   .id-face { gap: 9px; padding: 8px; border-radius: 14px; }
   .crimp { width: 30px; }
     .id-name { font-size: 19px; }
@@ -683,10 +661,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .side .lanyard { top: 0; right: -36px; }
   .side .strap { height: 40px; }
   .side .idcard { width: 154px; border-radius: 18px; padding: 13px 6px 6px; }
-  .side .id-back { inset: 13px 6px 6px; }
-  .side .id-bname { font-size: 12px; }
-  .side .id-line { font-size: 8.5px; }
-  .side .id-note { font-size: 8px; }
   .hero { display: block; margin-top: 0; }
   .intro { min-height: 0; padding-top: 60px; }
   .script { font-size: 54px; }
@@ -717,7 +691,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .sel-box, .sel-cursor { animation: none; transition: none; }
   .lanyard { animation: none; }
   .sheen { transform: none; }
-  .idcard { cursor: pointer; }
+  .idcard { cursor: auto; }
   .cursor { transition: none; }
   dialog[open] { animation: none; }
   .folder, .paper, .cta, .coffee, .toast, .viz-card, .feat, .viz-more, .pills a, .quick a, .mail { transition: none; }

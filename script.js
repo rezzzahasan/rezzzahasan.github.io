@@ -35,10 +35,6 @@
       t2: "Excel, Power BI, dan tools internal Telkom.",
       cta: "Lihat CV saya",
       cvShort: "Lihat CV",
-      cardAria: "Kartu ID, ketuk atau geser ke samping untuk memutar",
-      cardL1: "S1 Sistem Informasi · UNHAS",
-      cardL2: "Magang · Telkom Indonesia",
-      cardNote: "Scan untuk buka portofolio",
       lFolder: "# Karya",
       lFeat: "# Proyek unggulan",
       featBadge: "STUDI KASUS",
@@ -98,10 +94,6 @@
       t2: "Excel, Power BI and Telkom's internal tools.",
       cta: "View my CV",
       cvShort: "View CV",
-      cardAria: "ID card, tap or swipe sideways to spin it",
-      cardL1: "BSc Information Systems · UNHAS",
-      cardL2: "Intern · Telkom Indonesia",
-      cardNote: "Scan to open my portfolio",
       lFolder: "# Work",
       lFeat: "# Featured project",
       featBadge: "CASE STUDY",
@@ -655,14 +647,7 @@
   }
   drawStrap(0, 0);
 
-  // Flip with keyboard (Enter/Space). Motion users get a spin, reduced motion a plain swap.
-  let flip = () => { card.classList.toggle("back"); card.style.transform = card.classList.contains("back") ? "rotateY(180deg)" : ""; };
-  card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
-
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    card.addEventListener("click", () => flip());
-    return;
-  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   let a = 2, va = 0;          // strap angle (deg) and velocity
   let b = 0, vb = 0;          // card angle relative to strap
@@ -670,7 +655,6 @@
   let t = 0, last = 0, raf = 0, visible = true;
   let drag = null;            // { off, prevA, prevT, d0, prevE }
   let ve = 0, lastExt = "";   // stretch velocity, last written --ext
-  let spin = 0, vs = 0, tgt = null; // 3D spin around the vertical axis (deg), its speed, flip target
   const KL = 95, CL = 5.5;    // stretch spring: bouncy on release
   const K = 16, C = 1.1, KB = 70, CB = 7;
   const clamp = (v, m) => Math.max(-m, Math.min(m, v));
@@ -707,17 +691,10 @@
     const accB = -KB * b - CB * vb - (drag ? 0 : acc) * 0.45;
     vb += accB * dt; b = clamp(b + vb * dt, 28);
     tw += (clamp(va * 0.18, 28) - tw) * Math.min(1, dt * 8);
-    if (!(drag && drag.mode === "spin")) {
-      // settle on the nearest face (front 0°, back 180°); a fast spin coasts through a few turns first
-      const goal = tgt ?? Math.round(spin / 180) * 180;
-      const k = Math.abs(vs) > 500 && tgt == null ? 4 : 34;
-      vs += (-k * (spin - goal) - 5 * vs) * dt; spin += vs * dt;
-      if (Math.abs(spin - goal) < 0.2 && Math.abs(vs) < 2) { spin = goal; vs = 0; tgt = null; }
-    }
 
     lan.style.transform = `rotate(${a.toFixed(2)}deg)`;
     drawStrap(a, va);
-    card.style.transform = `perspective(700px) rotate(${b.toFixed(2)}deg) rotateY(${(tw + spin).toFixed(2)}deg)`;
+    card.style.transform = `perspective(700px) rotate(${b.toFixed(2)}deg) rotateY(${tw.toFixed(2)}deg)`;
     face.style.setProperty("--sx", `${clamp((a + b) * 2.2 - tw * 1.6, 45).toFixed(1)}%`);
     if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
@@ -727,28 +704,12 @@
     if (e.button > 0) return;
     card.setPointerCapture(e.pointerId);
     card.classList.add("drag");
-    drag = { off: a - angleAt(e), prevA: a, prevT: performance.now(), d0: distAt(e) - ext, prevE: ext,
-             x0: e.clientX, y0: e.clientY, s0: spin, prevX: e.clientX, mode: null };
-    va = 0; ve = 0; tgt = null;
+    drag = { off: a - angleAt(e), prevA: a, prevT: performance.now(), d0: distAt(e) - ext, prevE: ext };
+    va = 0; ve = 0;
   });
   card.addEventListener("pointermove", (e) => {
     if (!drag) return;
     const now = performance.now();
-    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
-    // first few px decide: sideways = spin the card in 3D, otherwise swing/pull the lanyard
-    if (!drag.mode) {
-      if (Math.hypot(dx, dy) < 6) return;
-      drag.mode = Math.abs(dx) > Math.abs(dy) * 1.2 ? "spin" : "swing";
-      drag.off = a - angleAt(e); drag.d0 = distAt(e) - ext; drag.prevT = now; drag.prevX = e.clientX;
-      return;
-    }
-    if (drag.mode === "spin") {
-      const st = Math.max((now - drag.prevT) / 1000, 1 / 120);
-      const ns = drag.s0 + dx * 1.3;
-      vs = vs * 0.5 + ((ns - spin) / st) * 0.5;
-      spin = ns; drag.prevT = now;
-      return;
-    }
     const na = clamp(angleAt(e) + drag.off, 50);
     const dt = Math.max((now - drag.prevT) / 1000, 1 / 120);
     va = va * 0.5 + ((na - drag.prevA) / dt) * 0.5;
@@ -756,11 +717,8 @@
     ve = ve * 0.5 + ((ne - drag.prevE) / dt) * 0.5;
     a = na; ext = ne; drag.prevA = na; drag.prevE = ne; drag.prevT = now;
   });
-  flip = () => { tgt = Math.round(spin / 180) * 180 + 180; vs = 0; start(); };
   const release = () => {
     if (!drag) return;
-    if (!drag.mode) flip();                 // a tap flips the card over
-    if (drag.mode === "spin") vs = clamp(vs, 1400);
     drag = null; card.classList.remove("drag");
     va = clamp(va, 400); ve = clamp(ve, 600);
   };
