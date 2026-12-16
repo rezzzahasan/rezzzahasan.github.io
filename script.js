@@ -14,34 +14,31 @@
       lExp: "# Pengalaman",
       lEdu: "# Pendidikan",
       expBefore: "Pengalaman sebelumnya",
-      exp1Role: "Microsoft Office Specialist Bootcamp",
-      exp1Meta: "KarirNex · Agu 2026",
-      exp1Desc: "Analisis data dan dashboard interaktif di Excel, plus otomasi laporan ke PowerPoint dengan makro VBA.",
       exp2Role: "Project Manager &amp; Designer",
       exp2Meta: "Infinite Learning (MSIB Batch 6) · Feb – Jul 2024",
       exp2Desc: "Memimpin tim proyek, mendesain UI di Figma, dan membangun front-end dengan React dan Tailwind CSS.",
       exp3Role: "UI/UX Designer Intern",
       exp3Meta: "Niagahoster · Des 2023 – Jan 2024",
-      exp3Desc: "Riset pengguna, menyusun user journey, dan usability testing untuk menguji solusi desain.",
+      exp3Desc: "Melakukan riset pengguna, menyusun user journey, dan menguji desain lewat usability testing.",
       eduUni: "S1 Sistem Informasi · IPK 3,66",
       eduBadge: "LULUS JULI 2026",
       eduBefore: "Sebelumnya",
       eduSmkMeta: "SMK · Makassar",
-      eduMtsMeta: "MTs · Bone Bolango, Gorontalo",
-      eduSdMeta: "SD · Minahasa, Sulawesi Utara",
       badge: "SEDANG MAGANG",
-      role: "<b>Data Analyst &amp; Visualization Intern.</b> Unit Performance, Risk &amp; Quality (PRQ), Nov 2026 sampai sekarang.",
+      role: "<b>Data Analyst &amp; Visualization Intern.</b> Unit Performance, Risk &amp; Quality (PRQ), sejak Nov 2026.",
       t1: "Menyiapkan data dan membuat dashboard serta laporan untuk memantau performa, risiko, dan kualitas.",
-      t2: "Excel, Power BI, dan tools internal Telkom.",
+      t2: "Excel, Power BI, dan aplikasi internal Telkom.",
       cta: "Lihat CV saya",
       cvShort: "Lihat CV",
       lFolder: "# Karya",
       lFeat: "# Proyek unggulan",
       featBadge: "STUDI KASUS",
       featSub: "Web app kasir, stok, dan upah untuk bengkel keluarga. Dipakai pemilik dan 2 kasir.",
-      s1: "Masalah", s2: "Proses", s3: "Insight",
+      s1: "Masalah", s2: "Proses", s3: "Hasil",
       featCta: "Baca studi kasus",
-      nProj: "4 proyek",
+      caseOpen: "Baca studi kasus",
+      nProj: "3 proyek",
+      nWeb: "2 proyek",
       nData: "2 proyek",
       you: "Designer",
       hr: "Analyst",
@@ -53,8 +50,8 @@
       analysis: "Analisis data",
       auto: "Otomasi VBA &amp; Apps Script",
       lContact: "# Kontak",
-      coffee: "Ada proyek? Chat aku aja",
-      sharkSay: "Yuk ngobrol! 👋",
+      coffee: "Ada lowongan atau proyek? Chat saya",
+      sharkSay: "Yuk, ngobrol! 👋",
       sharkAria: "Maskot hiu, ketuk untuk menyapa",
       close: "Tutup",
       mailCopied: "Email disalin",
@@ -73,23 +70,18 @@
       lExp: "# Experience",
       lEdu: "# Education",
       expBefore: "Earlier experience",
-      exp1Role: "Microsoft Office Specialist Bootcamp",
-      exp1Meta: "KarirNex · Aug 2026",
-      exp1Desc: "Data analysis and interactive dashboards in Excel, plus automated PowerPoint reports with VBA macros.",
       exp2Role: "Project Manager &amp; Designer",
       exp2Meta: "Infinite Learning (MSIB Batch 6) · Feb – Jul 2024",
       exp2Desc: "Led the project team, designed the UI in Figma and built the front end with React and Tailwind CSS.",
       exp3Role: "UI/UX Designer Intern",
       exp3Meta: "Niagahoster · Dec 2023 – Jan 2024",
-      exp3Desc: "User research, user journeys and usability testing to check design solutions.",
+      exp3Desc: "Ran user research, mapped user journeys and tested designs through usability testing.",
       eduUni: "Bachelor of Information Systems · GPA 3.66",
       eduBadge: "GRADUATED JULY 2026",
       eduBefore: "Before that",
       eduSmkMeta: "Vocational high school · Makassar",
-      eduMtsMeta: "Islamic junior high · Bone Bolango, Gorontalo",
-      eduSdMeta: "Primary school · Minahasa, North Sulawesi",
       badge: "CURRENT INTERNSHIP",
-      role: "<b>Data Analyst &amp; Visualization Intern.</b> Performance, Risk &amp; Quality (PRQ) unit, Nov 2026 to present.",
+      role: "<b>Data Analyst &amp; Visualization Intern.</b> Performance, Risk &amp; Quality (PRQ) unit, since Nov 2026.",
       t1: "Preparing data and building dashboards and reports to monitor performance, risk and quality.",
       t2: "Excel, Power BI and Telkom's internal tools.",
       cta: "View my CV",
@@ -98,9 +90,11 @@
       lFeat: "# Featured project",
       featBadge: "CASE STUDY",
       featSub: "A cashier, stock and wage web app for my family's repair shop. Used by the owner and 2 cashiers.",
-      s1: "Problem", s2: "Process", s3: "Insight",
+      s1: "Problem", s2: "Process", s3: "Result",
       featCta: "Read the case study",
-      nProj: "4 projects",
+      caseOpen: "Read the case study",
+      nProj: "3 projects",
+      nWeb: "2 projects",
       nData: "2 projects",
       you: "Designer",
       hr: "Analyst",
@@ -112,7 +106,7 @@
       analysis: "Data analysis",
       auto: "VBA &amp; Apps Script automation",
       lContact: "# Contact",
-      coffee: "Got a project? Just text me",
+      coffee: "Hiring or have a project? Message me",
       sharkSay: "Let's chat! 👋",
       sharkAria: "Shark mascot, tap to say hi",
       close: "Close",
@@ -143,9 +137,15 @@
             "Filter jabatan supaya pembaca bisa menyaring datanya sendiri."
           ] }
       ]},
-      maestro: { title: "Web App", items: [
-        { t: "Aplikasi Penjualan Maestro Motor", s: "Vibe coding · Self-hosted · Mulai Okt 2026",
-          d: "Web app kasir, stok, dan upah untuk bengkel dan toko sparepart keluarga. Dibangun sesuai kebutuhan pemilik, bukan sebaliknya.",
+      web: { title: "Web App", items: [
+        { t: "Aplikasi Penjualan Maestro Motor", s: "Dibangun dengan bantuan AI · Self-hosted · Mulai Okt 2026",
+          d: "Web app kasir, stok, dan upah untuk bengkel keluarga. Dipakai pemilik dan 2 kasir.", go: "maestro" },
+        { img: "img/ratu-boga.webp", t: "Ratu Boga", s: "Web development",
+          d: "Mendesain dan membangun halaman utama website Ratu Boga." }
+      ]},
+      maestro: { title: "Studi kasus", items: [
+        { t: "Aplikasi Penjualan Maestro Motor", s: "Dibangun dengan bantuan AI · Self-hosted · Mulai Okt 2026",
+          d: "Web app kasir, stok, dan upah untuk bengkel dan toko sparepart keluarga. Dirancang mengikuti cara kerja pemilik, bukan memaksa pemilik mengikuti aplikasi.",
           cs: [
             { k: "Masalah", p: "Toko belum punya pencatatan. Nota hanya dibuat kalau pelanggan minta.",
               pts: [
@@ -153,13 +153,13 @@
                 "Jasa Service yang sudah dibayar langsung oleh pelanggan kadang ditagih lagi ke toko.",
                 "Untuk memastikan siapa bekerja dan jam berapa, pemilik harus memutar ulang CCTV."
               ] },
-            { k: "Proses", p: "Dibangun mulai Oktober 2026 setelah lulus, dengan vibe coding (dibantu AI) di laptop, lalu di-deploy sendiri memakai domain gratis dan laptop sebagai server.",
+            { k: "Proses", p: "Dibangun mulai Oktober 2026 setelah lulus, dengan bantuan AI di laptop, lalu di-deploy sendiri memakai domain gratis dan laptop sebagai server.",
               pts: [
                 "Toko pernah mencoba aplikasi kasir berbayar, tapi fiturnya terlalu banyak dan membingungkan. Jadi aplikasi ini hanya berisi fitur yang benar-benar dipakai.",
                 "Diuji langsung oleh penggunanya: pemilik dan dua kasir yang bergantian hari.",
                 "Tiap revisi berangkat dari pertanyaan sederhana: bagian mana yang susah saat input data, cek stok, dan di kasir, sampai apakah tulisan dan warnanya cukup jelas."
               ] },
-            { k: "Insight", p: "Sekarang alur uang dan barang di toko jauh lebih jelas.",
+            { k: "Hasil", p: "Sekarang alur uang dan barang di toko jauh lebih jelas.",
               pts: [
                 "Penjualan barang, jasa Service, stok masuk dan keluar, retur, serta upah karyawan tercatat di satu tempat.",
                 "Stok bisa dicek sebelum order, dan pembayaran upah Service tercatat sehingga mudah dicocokkan.",
@@ -179,9 +179,7 @@
         { img: "img/Niagahoster.webp", t: "Niagahoster", s: "Redesign · Project-Based Internship, Des 2023 – Jan 2024",
           d: "Redesign landing page dan alur checkout supaya pembelian paket hosting lebih mudah." },
         { img: "img/HiColleagues.webp", t: "HiColleagues", s: "Redesign landing page",
-          d: "Redesign landing page di Figma dengan susunan dan hierarki visual yang lebih jelas." },
-        { img: "img/ratu-boga.webp", t: "Ratu Boga", s: "Web development",
-          d: "Mendesain dan membangun halaman utama website Ratu Boga." }
+          d: "Redesign landing page di Figma dengan susunan dan hierarki visual yang lebih jelas." }
       ]},
       cert: { title: "Sertifikat", items: [
         { img: "img/cert-karirnex.webp", t: "Microsoft Office Specialist: Excel, Word & PowerPoint", s: "KarirNex · Agu 2026 · Predikat EXPERT" },
@@ -211,9 +209,15 @@
             "A job filter so readers can slice the data themselves."
           ] }
       ]},
-      maestro: { title: "Web App", items: [
-        { t: "Maestro Motor Sales App", s: "Vibe coding · Self-hosted · Started Oct 2026",
-          d: "A cashier, stock and wage web app for my family's motorcycle repair and parts shop. Built around what the owner needs, not the other way round.",
+      web: { title: "Web App", items: [
+        { t: "Maestro Motor Sales App", s: "Built with AI assistance · Self-hosted · Started Oct 2026",
+          d: "A cashier, stock and wage web app for my family's repair shop. Used by the owner and 2 cashiers.", go: "maestro" },
+        { img: "img/ratu-boga.webp", t: "Ratu Boga", s: "Web development",
+          d: "Designed and built the core pages of the Ratu Boga website." }
+      ]},
+      maestro: { title: "Case study", items: [
+        { t: "Maestro Motor Sales App", s: "Built with AI assistance · Self-hosted · Started Oct 2026",
+          d: "A cashier, stock and wage web app for my family's motorcycle repair and parts shop. Designed around how the owner works, instead of making the owner adapt to the app.",
           cs: [
             { k: "Problem", p: "The shop kept no records. Receipts were written only when a customer asked for one.",
               pts: [
@@ -221,13 +225,13 @@
                 "Service jobs already paid for by the customer were sometimes claimed again from the shop.",
                 "To check who worked and when, the owner had to rewind the CCTV footage."
               ] },
-            { k: "Process", p: "Started in October 2026 after graduating. Vibe coded (AI-assisted) on my laptop, then self-deployed on a free domain with the laptop as the server.",
+            { k: "Process", p: "Started in October 2026 after graduating. Built with AI assistance on my laptop, then self-deployed on a free domain with the laptop as the server.",
               pts: [
                 "The shop had tried a paid POS app, but it had so many features it confused the owner. This app only has the features the shop actually uses.",
                 "Tested by its real users: the owner and two cashiers who work on different days.",
                 "Every revision started from simple questions: what's hard when entering data, checking stock or at the till, down to whether the text and colours are clear enough."
               ] },
-            { k: "Insight", p: "Money and stock at the shop are now far clearer.",
+            { k: "Result", p: "Money and stock at the shop are now far clearer.",
               pts: [
                 "Sales of parts and service jobs, stock in and out, returns and staff wages all live in one place.",
                 "Stock can be checked before ordering, and service wage payments are recorded, so they're easy to reconcile.",
@@ -247,9 +251,7 @@
         { img: "img/Niagahoster.webp", t: "Niagahoster", s: "Redesign · Project-Based Internship, Dec 2023 – Jan 2024",
           d: "Redesigned the landing page and checkout flow to make buying hosting packages easier." },
         { img: "img/HiColleagues.webp", t: "HiColleagues", s: "Landing page redesign",
-          d: "Landing page redesign in Figma with a clearer layout and visual hierarchy." },
-        { img: "img/ratu-boga.webp", t: "Ratu Boga", s: "Web development",
-          d: "Designed and built the core pages of the Ratu Boga website." }
+          d: "Landing page redesign in Figma with a clearer layout and visual hierarchy." }
       ]},
       cert: { title: "Certificates", items: [
         { img: "img/cert-karirnex.webp", t: "Microsoft Office Specialist: Excel, Word & PowerPoint", s: "KarirNex · Aug 2026 · EXPERT level" },
@@ -316,29 +318,7 @@
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
     langBtn.dataset.on = lang;
     renderViz();
-    typeLead();
   };
-
-  // ---------- Typewriter on "Data Analyst & Web Developer." (types, waits, erases, repeats) ----------
-  let typeTimer = 0;
-  function typeLead() {
-    clearTimeout(typeTimer);
-    const el = document.querySelector(".lead .type");
-    if (!el || calm) return;
-    const full = el.textContent;
-    el.innerHTML = `<span class="sr-only">${esc(full)}</span><span class="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>`;
-    const out = el.querySelector(".typed");
-    let i = 0, dir = 1;
-    const step = () => {
-      i += dir;
-      out.textContent = full.slice(0, i);
-      let wait = dir > 0 ? 55 + Math.random() * 60 : 28;
-      if (dir > 0 && i >= full.length) { dir = -1; wait = 4200; }
-      else if (dir < 0 && i <= 0) { dir = 1; wait = 700; }
-      typeTimer = setTimeout(step, wait);
-    };
-    typeTimer = setTimeout(step, 500);
-  }
 
   function renderViz() {
     if (!vizTrack) return;
@@ -525,9 +505,8 @@
   const body = document.getElementById("sheet-body");
   const title = document.getElementById("sheet-title");
 
-  document.querySelectorAll("[data-open]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const f = folders[lang][btn.dataset.open];
+  const openSheet = (key) => {
+      const f = folders[lang][key];
       title.textContent = f.title;
       body.innerHTML = f.items.map((i) => `
         <article class="item">
@@ -542,10 +521,13 @@
               <p>${esc(c.p)}</p>
               ${ptsList(c.pts)}
             </li>`).join("")}</ol>` : ""}
+          ${i.go ? `<button class="item-go" type="button" data-go="${esc(i.go)}">${esc(T[lang].caseOpen)} <span aria-hidden="true">→</span></button>` : ""}
         </article>`).join("");
-      sheet.showModal();
-    });
-  });
+      if (!sheet.open) sheet.showModal();
+      sheet.scrollTop = 0;
+  };
+  document.querySelectorAll("[data-open]").forEach((btn) => btn.addEventListener("click", () => openSheet(btn.dataset.open)));
+  body.addEventListener("click", (e) => { const go = e.target.closest("[data-go]"); if (go) openSheet(go.dataset.go); });
   // Tableau viz opens in the same sheet; the iframe loads only on tap
   vizTrack.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-viz]");
