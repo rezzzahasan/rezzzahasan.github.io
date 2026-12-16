@@ -4,7 +4,7 @@
     id: {
       script: "dari angka jadi",
       big: "insight.",
-      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Hello world! Saya Reza, lulusan Sistem Informasi UNHAS<img class=\"uni-logo\" src=\"img/unhas.png\" alt=\"\" width=\"201\" height=\"240\" />, sekarang magang di Telkom Indonesia.</b>",
+      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Hello world! Saya Reza, lulusan Sistem Informasi UNHAS<img class=\"uni-logo\" src=\"img/unhas.webp\" alt=\"\" width=\"201\" height=\"240\" />, sekarang magang di Telkom Indonesia.</b>",
       lViz: "# Dashboard Tableau",
       vizHint: "geser →",
       vizOpen: "Coba interaktif",
@@ -34,6 +34,7 @@
       t1: "Menyiapkan data dan membuat dashboard serta laporan untuk memantau performa, risiko, dan kualitas.",
       t2: "Excel, Power BI, dan tools internal Telkom.",
       cta: "Lihat CV saya",
+      cvShort: "Lihat CV",
       lFolder: "# Karya",
       lFeat: "# Proyek unggulan",
       featBadge: "STUDI KASUS",
@@ -62,7 +63,7 @@
     en: {
       script: "from numbers to",
       big: "insight.",
-      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Hello world! I'm Reza, an Information Systems graduate from Hasanuddin University<img class=\"uni-logo\" src=\"img/unhas.png\" alt=\"\" width=\"201\" height=\"240\" />, now interning at Telkom Indonesia.</b>",
+      lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Hello world! I'm Reza, an Information Systems graduate from Hasanuddin University<img class=\"uni-logo\" src=\"img/unhas.webp\" alt=\"\" width=\"201\" height=\"240\" />, now interning at Telkom Indonesia.</b>",
       lViz: "# Tableau Dashboards",
       vizHint: "swipe →",
       vizOpen: "Try it live",
@@ -92,6 +93,7 @@
       t1: "Preparing data and building dashboards and reports to monitor performance, risk and quality.",
       t2: "Excel, Power BI and Telkom's internal tools.",
       cta: "View my CV",
+      cvShort: "View CV",
       lFolder: "# Work",
       lFeat: "# Featured project",
       featBadge: "CASE STUDY",
@@ -123,7 +125,7 @@
   const folders = {
     id: {
       data: { title: "Analisis Data", items: [
-        { img: "img/karirnex-dashboard.jpg", t: "Analisis Penjualan Omnichannel: 10.000 Transaksi",
+        { img: "img/karirnex-dashboard.webp", t: "Analisis Penjualan Omnichannel: 10.000 Transaksi",
           s: "Excel · PivotTable · VBA · Bootcamp KarirNex, Agu 2026",
           d: "Studi kasus toko oleh-oleh dengan tiga sheet yang saling terhubung: 2.500 pelanggan, 10.000 transaksi, dan 54.961 baris detail produk (data latihan, bukan data toko asli). Saya mengolahnya dari data mentah sampai jadi dashboard dan laporan yang siap dibaca.",
           pts: [
@@ -167,31 +169,31 @@
           ] }
       ]},
       uiux: { title: "UI/UX", items: [
-        { img: "img/yukuliah.jpg", t: "YuKuliah: Aplikasi Rekomendasi Kampus", s: "Skripsi · Design Thinking · Figma, 2026",
+        { img: "img/yukuliah.webp", t: "YuKuliah: Aplikasi Rekomendasi Kampus", s: "Skripsi · Design Thinking · Figma, 2026",
           d: "Ada 4.416 perguruan tinggi aktif di Indonesia, dan calon mahasiswa sering kebanjiran informasi. YuKuliah membantu mereka menemukan jurusan dan kampus yang cocok lewat tes minat RIASEC, pencarian kampus, serta info pendaftaran dan beasiswa.",
           pts: [
             "Wawancara 5 calon pengguna, lalu menyusun persona, user flow, sitemap, dan design system.",
             "Prototipe dari wireframe sampai high-fidelity di Figma.",
             "Uji usability dengan SUS pada 20 responden: skor 84,75, kategori Excellent (grade A)."
           ] },
-        { img: "img/Niagahoster.png", t: "Niagahoster", s: "Redesign · Project-Based Internship, Des 2023 – Jan 2024",
+        { img: "img/Niagahoster.webp", t: "Niagahoster", s: "Redesign · Project-Based Internship, Des 2023 – Jan 2024",
           d: "Redesign landing page dan alur checkout supaya pembelian paket hosting lebih mudah." },
-        { img: "img/HiColleagues.png", t: "HiColleagues", s: "Redesign landing page",
+        { img: "img/HiColleagues.webp", t: "HiColleagues", s: "Redesign landing page",
           d: "Redesign landing page di Figma dengan susunan dan hierarki visual yang lebih jelas." },
-        { img: "img/ratu-boga.png", t: "Ratu Boga", s: "Web development",
+        { img: "img/ratu-boga.webp", t: "Ratu Boga", s: "Web development",
           d: "Mendesain dan membangun halaman utama website Ratu Boga." }
       ]},
       cert: { title: "Sertifikat", items: [
-        { img: "img/cert-karirnex.jpg", t: "Microsoft Office Specialist: Excel, Word & PowerPoint", s: "KarirNex · Agu 2026 · Predikat EXPERT" },
-        { img: "img/cert-msib.jpg", t: "Studi Independen Web Development (MSIB Batch 6)", s: "Infinite Learning · Feb – Jun 2024" },
-        { img: "img/Certificate-Niagahoster.png", t: "UI/UX Designer Project-Based Internship", s: "Niagahoster × Rakamin · Des 2023 – Jan 2024" },
-        { img: "img/Certificate-MySkill.png", t: "Figma for UI/UX Design", s: "MySkill · Feb 2024" },
-        { img: "img/cert-myskill-dashboard.jpg", t: "Designing Dashboard UI", s: "MySkill · Jan 2024" }
+        { img: "img/cert-karirnex.webp", t: "Microsoft Office Specialist: Excel, Word & PowerPoint", s: "KarirNex · Agu 2026 · Predikat EXPERT" },
+        { img: "img/cert-msib.webp", t: "Studi Independen Web Development (MSIB Batch 6)", s: "Infinite Learning · Feb – Jun 2024" },
+        { img: "img/Certificate-Niagahoster.webp", t: "UI/UX Designer Project-Based Internship", s: "Niagahoster × Rakamin · Des 2023 – Jan 2024" },
+        { img: "img/Certificate-MySkill.webp", t: "Figma for UI/UX Design", s: "MySkill · Feb 2024" },
+        { img: "img/cert-myskill-dashboard.webp", t: "Designing Dashboard UI", s: "MySkill · Jan 2024" }
       ]}
     },
     en: {
       data: { title: "Data Analysis", items: [
-        { img: "img/karirnex-dashboard.jpg", t: "Omnichannel Sales Analysis: 10,000 Transactions",
+        { img: "img/karirnex-dashboard.webp", t: "Omnichannel Sales Analysis: 10,000 Transactions",
           s: "Excel · PivotTable · VBA · KarirNex Bootcamp, Aug 2026",
           d: "A case study of a souvenir shop with three linked sheets: 2,500 customers, 10,000 transactions and 54,961 product lines (practice data, not a real store's). I took it from raw data all the way to a dashboard and a ready-to-read report.",
           pts: [
@@ -235,26 +237,26 @@
           ] }
       ]},
       uiux: { title: "UI/UX", items: [
-        { img: "img/yukuliah.jpg", t: "YuKuliah: Campus Recommendation App", s: "Undergraduate thesis · Design Thinking · Figma, 2026",
+        { img: "img/yukuliah.webp", t: "YuKuliah: Campus Recommendation App", s: "Undergraduate thesis · Design Thinking · Figma, 2026",
           d: "Indonesia has 4,416 active universities, and future students are often buried in information. YuKuliah helps them find a fitting major and campus through a RIASEC interest test, campus search, and admission and scholarship info.",
           pts: [
             "Interviewed 5 potential users, then built personas, user flows, a sitemap and a design system.",
             "Prototyped from wireframes to high fidelity in Figma.",
             "Usability-tested with SUS on 20 respondents: a score of 84.75, rated Excellent (grade A)."
           ] },
-        { img: "img/Niagahoster.png", t: "Niagahoster", s: "Redesign · Project-Based Internship, Dec 2023 – Jan 2024",
+        { img: "img/Niagahoster.webp", t: "Niagahoster", s: "Redesign · Project-Based Internship, Dec 2023 – Jan 2024",
           d: "Redesigned the landing page and checkout flow to make buying hosting packages easier." },
-        { img: "img/HiColleagues.png", t: "HiColleagues", s: "Landing page redesign",
+        { img: "img/HiColleagues.webp", t: "HiColleagues", s: "Landing page redesign",
           d: "Landing page redesign in Figma with a clearer layout and visual hierarchy." },
-        { img: "img/ratu-boga.png", t: "Ratu Boga", s: "Web development",
+        { img: "img/ratu-boga.webp", t: "Ratu Boga", s: "Web development",
           d: "Designed and built the core pages of the Ratu Boga website." }
       ]},
       cert: { title: "Certificates", items: [
-        { img: "img/cert-karirnex.jpg", t: "Microsoft Office Specialist: Excel, Word & PowerPoint", s: "KarirNex · Aug 2026 · EXPERT level" },
-        { img: "img/cert-msib.jpg", t: "Independent Study in Web Development (MSIB Batch 6)", s: "Infinite Learning · Feb – Jun 2024" },
-        { img: "img/Certificate-Niagahoster.png", t: "UI/UX Designer Project-Based Internship", s: "Niagahoster × Rakamin · Dec 2023 – Jan 2024" },
-        { img: "img/Certificate-MySkill.png", t: "Figma for UI/UX Design", s: "MySkill · Feb 2024" },
-        { img: "img/cert-myskill-dashboard.jpg", t: "Designing Dashboard UI", s: "MySkill · Jan 2024" }
+        { img: "img/cert-karirnex.webp", t: "Microsoft Office Specialist: Excel, Word & PowerPoint", s: "KarirNex · Aug 2026 · EXPERT level" },
+        { img: "img/cert-msib.webp", t: "Independent Study in Web Development (MSIB Batch 6)", s: "Infinite Learning · Feb – Jun 2024" },
+        { img: "img/Certificate-Niagahoster.webp", t: "UI/UX Designer Project-Based Internship", s: "Niagahoster × Rakamin · Dec 2023 – Jan 2024" },
+        { img: "img/Certificate-MySkill.webp", t: "Figma for UI/UX Design", s: "MySkill · Feb 2024" },
+        { img: "img/cert-myskill-dashboard.webp", t: "Designing Dashboard UI", s: "MySkill · Jan 2024" }
       ]}
     }
   };
@@ -268,7 +270,7 @@
   const TABLEAU_PROFILE = `${PROFILE}/vizzes`;
   const VIZ = [
     { url: "https://public.tableau.com/views/TB_H071211010_MuhamadRezaHasan/Dashboard1",
-      img: "img/tableau/dashboard-penjualan-ritel.jpg?v=1", // own screenshot; leave out to use Tableau's thumbnail
+      img: "img/tableau/dashboard-penjualan-ritel.webp?v=1", // own screenshot; leave out to use Tableau's thumbnail
       title: { id: "Dashboard Penjualan Ritel", en: "Retail Sales Dashboard" },
       tag: { id: "Tugas Besar Visualisasi Informasi", en: "Information Visualization project" },
       id: "Menjawab 4 pertanyaan bisnis: perbandingan penjualan distributor Chicago, Los Angeles, dan New Orleans, tren penjualan bulanan 2023, performa penjualan per negara, dan produk terlaris 3 bulan terakhir.",
@@ -395,7 +397,8 @@
       at[i] = k;
       const f = cards[k];
       const x = Math.min(f.offsetLeft + f.offsetWidth * (0.2 + Math.random() * 0.55), deck.clientWidth - c.offsetWidth - 4);
-      const y = f.offsetTop + f.offsetHeight * (0.22 + Math.random() * 0.45);
+      // stay over the papers (top part), never on the folder title
+      const y = f.offsetTop + f.offsetHeight * (0.1 + Math.random() * 0.18);
       c.style.setProperty("--x", `${Math.round(x)}px`);
       c.style.setProperty("--y", `${Math.round(y)}px`);
     };
