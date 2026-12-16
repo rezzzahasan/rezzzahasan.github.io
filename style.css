@@ -408,7 +408,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
   clip-path: polygon(0 12%, 42% 12%, 50% 0, 100% 0, 100% 100%, 0 100%);
 }
 .front b { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
-.front small { font-size: 13px; opacity: .85; }
+.front small { font-size: 13px; }
 .mini-phone { width: 24px; height: 44px; border: 3px solid var(--ink); border-radius: 6px; background: linear-gradient(var(--blue) 0 30%, #e9eef6 30%); }
 .mini-bars { width: 46px; height: 40px; background:
   linear-gradient(var(--blue),var(--blue)) 2px 100%/8px 40% no-repeat,
@@ -426,7 +426,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
   background: inherit; clip-path: polygon(0 0, 100% 45%, 50% 55%, 40% 100%);
 }
 .c-blue { background: #FF8E4C; color: #1A1A1A; }
-.c-purple { background: #2F6BFF; color: #fff; }
+.c-purple { background: #2563EB; color: #fff; }
 .c-blue, .c-purple { box-shadow: 0 0 0 2px #fff, 0 3px 8px rgba(0,0,0,.18); }
 
 /* Tool icons: one row, looping marquee */
@@ -494,7 +494,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 @keyframes sway { from { rotate: -4deg; } to { rotate: 4deg; } }
 .shark-say {
   position: absolute; bottom: calc(100% + 6px); left: calc(50% + var(--sx, 0px)); translate: -50% 6px; white-space: nowrap;
-  padding: 8px 12px; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px;
+  display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px;
   border: var(--line); box-shadow: var(--pop);
   opacity: 0; pointer-events: none; transition: opacity .2s ease, translate .25s var(--ease);
 }
@@ -522,6 +522,14 @@ dialog {
 /* keep the page behind an open sheet from scrolling (iOS) */
 html:has(dialog[open]) { overflow: hidden; }
 dialog::backdrop { background: rgba(20,20,20,.45); }
+/* Phone: sheet docks to the bottom like iOS, with a grabber, slides up */
+@media (max-width: 699px) {
+  dialog, dialog.wide { width: 100%; max-width: 100%; margin: auto 0 0; max-height: 90vh; max-height: 90dvh; border-radius: 22px 22px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  dialog[open] { animation: sheet-up .32s var(--ease); }
+  .sheet-head { padding-top: 22px; }
+  .sheet-head::before { content: ""; position: absolute; left: 50%; top: 7px; translate: -50% 0; width: 38px; height: 5px; border-radius: 3px; background: #d6d6d2; }
+}
+@keyframes sheet-up { from { transform: translateY(100%); } }
 .sheet-head { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; background: #fff; border-bottom: 1px solid #ececea; }
 .sheet-head h3 { margin: 0; font-size: 20px; }
 #close { width: 44px; height: 44px; border: 0; border-radius: 12px; background: #f0f0ee; font-size: 16px; }
@@ -559,8 +567,11 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   .strap { height: 76px; }
 }
 
-/* Desktop quick actions */
-.quick { display: none; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+/* Quick actions under the greeting. Phone/tablet: WhatsApp + CV only (LinkedIn/GitHub stay in Kontak) */
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; grid-column: 1 / -1; }
+.quick a { justify-content: center; }
+.quick a.cv { gap: 4px; }
+.quick a:nth-child(n+3) { display: none; }
 .quick a {
   display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px;
   font-weight: 800; background: #fff;
@@ -592,7 +603,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .js .reveal { opacity: 0; translate: 0 24px; transition: opacity .6s ease, translate .6s var(--ease), var(--hover); }
 /* children of a .stagger block come in one after another */
 /* keep each item's own hover transition (transform/box-shadow) alongside the entrance */
-.js .stagger > :not(.cursor) { --d: calc(var(--i, 0) * 70ms + 80ms); opacity: 0; translate: 0 16px; transition: opacity .5s ease var(--d), translate .6s var(--ease) var(--d), var(--hover); }
+/* own var name: --d is the folder back colour */
+.js .stagger > :not(.cursor) { --sd: calc(var(--i, 0) * 70ms + 80ms); opacity: 0; translate: 0 16px; transition: opacity .5s ease var(--sd), translate .6s var(--ease) var(--sd), var(--hover); }
 .js .stagger.in > :not(.cursor) { opacity: 1; translate: 0 0; }
 .js .reveal.in { opacity: 1; translate: 0 0; }
 .coffee.reveal.in { transition: opacity .6s ease, translate .6s var(--ease), var(--hover); }
@@ -606,6 +618,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .script { font-size: 58px; }
   .sel { font-size: 96px; }
   .lead { font-size: 19px; max-width: 46ch; }
+  .quick { max-width: 440px; }
   .strap { height: 110px; width: 26px; }
   .idcard { width: 180px; border-radius: 20px; padding: 15px 7px 7px; }
   .id-face { gap: 9px; padding: 8px; border-radius: 14px; }
@@ -653,7 +666,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .script { font-size: 54px; }
   .sel { font-size: 88px; }
   .lead { margin-top: 22px; }
-  .quick { display: flex; }
+  .quick { display: flex; flex-wrap: wrap; max-width: none; }
+  .quick a { padding: 0 15px; }
+  .quick a:nth-child(3) { display: inline-flex; }
   .content { padding: 48px 0 24px; }
   .content > .label:first-child { margin-top: 0; }
   .folders { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
@@ -678,6 +693,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .sheen { transform: none; }
   .idcard { cursor: auto; }
   .cursor { transition: none; }
+  dialog[open] { animation: none; }
   .folder, .paper, .cta, .coffee, .toast, .viz-card, .feat, .viz-more, .pills a, .quick a, .mail { transition: none; }
   .tools { flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; margin-inline: 0; }
   .tools-row { animation: none; flex-wrap: wrap; flex: 1 1 100%; padding: 0 16px; }
