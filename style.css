@@ -363,6 +363,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .dark > p { margin: 0; color: var(--muted); font-size: 15px; }
 .dark > p b { color: var(--ink); }
 .ticks { list-style: none; padding: 0; margin: 14px 0 16px; display: grid; gap: 10px; color: var(--ink); font-size: 15px; }
+.ticks:last-child { margin-bottom: 0; }
 .ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
 .ticks svg { width: 20px; height: 20px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-top: 1px; }
 .cta {
