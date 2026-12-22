@@ -567,14 +567,22 @@
       <a class="cta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t.vizLink)} <span aria-hidden="true">↗</span></a>`;
     sheet.classList.add("wide");
     showSheet();
-    // The picture stays until the live dashboard is in. A blocked iframe still fires "load",
-    // so a tiny request to the same host tells whether Tableau can be reached at all.
+    // The picture stays until Tableau says the dashboard is drawn. The iframe "load" event comes
+    // seconds too early, and also fires when Tableau is blocked, so it is not used here.
     const box = body.querySelector(".viz-frame"), frame = box.querySelector("iframe"), wait = box.querySelector(".viz-wait");
-    const loaded = new Promise((ok) => frame.addEventListener("load", ok, { once: true }));
+    const stop = new AbortController();
+    const finish = () => { stop.abort(); clearTimeout(slow); clearTimeout(giveUp); };
+    const ready = () => { finish(); box.classList.add("ready"); wait.remove(); };
     const slow = setTimeout(() => { wait.textContent = t.vizSlow; }, 10000);
-    fetch(p.thumb, { mode: "no-cors" }).then(() => loaded).then(() => {
-      box.classList.add("ready"); wait.remove();
-    }, () => { frame.remove(); box.classList.add("fail"); wait.textContent = t.vizFail; }).finally(() => clearTimeout(slow));
+    const giveUp = setTimeout(ready, 25000); // no signal at all: show Tableau's own screen
+    addEventListener("message", (e) => {
+      if (e.source === frame.contentWindow && String(e.data).startsWith("tableau.completed")) ready();
+    }, { signal: stop.signal });
+    sheet.addEventListener("close", finish, { once: true, signal: stop.signal });
+    // tiny request to the same host: fails at once when Tableau can't be reached
+    fetch(p.thumb, { mode: "no-cors" }).catch(() => {
+      finish(); frame.remove(); box.classList.add("fail"); wait.textContent = t.vizFail;
+    });
   });
   sheet.addEventListener("close", () => {
     if (entry) { entry = false; history.back(); }
