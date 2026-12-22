@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261217i" />
+  <link rel="stylesheet" href="style.css?v=20261222a" />
 </head>
 <body>
   <main>
@@ -29,7 +29,7 @@
     <!-- Top bar -->
     <div class="bar">
       <span class="logo">r</span><b>rzzhasan</b>
-      <button id="lang" class="lang" type="button" aria-label="Ganti bahasa / Change language"><span data-l="id">ID</span><span data-l="en">EN</span></button>
+      <button id="lang" class="lang" type="button"><b class="sr">Ganti bahasa / Change language: </b><span data-l="id">ID</span> <span data-l="en">EN</span></button>
     </div>
 
     <!-- Hero -->
@@ -158,7 +158,7 @@
     <ul class="stickers reveal stagger">
       <li data-i18n="analysis">Analisis data</li><li data-i18n="dataviz">Visualisasi data</li><li>Dashboard</li><li>Web Development (HTML, CSS, JS)</li><li data-i18n="auto">Otomasi VBA &amp; Apps Script</li><li>UI/UX Design</li><li>Design Thinking</li>
     </ul>
-    <p class="label" role="heading" aria-level="2"># Tools</p>
+    <div class="label-row"><p class="label" role="heading" aria-level="2"># Tools</p><button id="tools-toggle" class="tools-toggle" type="button" aria-label="Hentikan gerakan logo"><i aria-hidden="true"></i></button></div>
     <div class="tools reveal">
       <ul class="tools-row"><li><span class="ico" aria-hidden="true"><img src="img/tools/excel.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Microsoft Excel</li><li><span class="ico" aria-hidden="true"><img src="img/tools/sheets.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Google Sheets</li><li><span class="ico" aria-hidden="true"><img src="img/tools/powerbi.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Power BI</li><li><span class="ico" aria-hidden="true"><img src="img/tools/tableau.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Tableau</li><li><span class="ico" aria-hidden="true"><img src="img/tools/figma.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Figma</li><li><span class="ico" aria-hidden="true"><img src="img/tools/photoshop.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Photoshop</li><li><span class="ico" aria-hidden="true"><img src="img/tools/claudecode.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Claude Code</li><li><span class="ico" aria-hidden="true"><img src="img/tools/codex.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Codex</li><li><span class="ico" aria-hidden="true"><img src="img/tools/antigravity.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Antigravity</li></ul>
       <ul class="tools-row" aria-hidden="true"><li><span class="ico" aria-hidden="true"><img src="img/tools/excel.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Microsoft Excel</li><li><span class="ico" aria-hidden="true"><img src="img/tools/sheets.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Google Sheets</li><li><span class="ico" aria-hidden="true"><img src="img/tools/powerbi.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Power BI</li><li><span class="ico" aria-hidden="true"><img src="img/tools/tableau.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Tableau</li><li><span class="ico" aria-hidden="true"><img src="img/tools/figma.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Figma</li><li><span class="ico" aria-hidden="true"><img src="img/tools/photoshop.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Photoshop</li><li><span class="ico" aria-hidden="true"><img src="img/tools/claudecode.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Claude Code</li><li><span class="ico" aria-hidden="true"><img src="img/tools/codex.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Codex</li><li><span class="ico" aria-hidden="true"><img src="img/tools/antigravity.svg" alt="" width="34" height="34" loading="lazy" decoding="async" /></span>Antigravity</li></ul>
@@ -192,12 +192,12 @@
 
 
   <!-- Folder contents -->
-  <dialog id="sheet">
+  <dialog id="sheet" aria-labelledby="sheet-title">
     <div class="sheet-head"><h3 id="sheet-title"></h3><button id="close" type="button" aria-label="Tutup" data-i18n-aria="close">✕</button></div>
     <div id="sheet-body"></div>
   </dialog>
   <p id="toast" class="toast" role="status"></p>
 
-  <script src="script.js?v=20261217i"></script>
+  <script src="script.js?v=20261222a"></script>
 </body>
 </html>

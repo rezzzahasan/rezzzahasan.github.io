@@ -46,6 +46,7 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
   background: var(--ink); color: #fff; font-weight: 800; font-size: 15px;
 }
 .bar b { font-weight: 700; margin-right: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lang {
   display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 3px;
   border: 0; border-radius: 10px; background: #ececea;
@@ -282,7 +283,15 @@ main { width: min(520px, 100% - 32px); margin: 0 auto; padding: 20px 0 8px; }
 dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .viz-frame { position: relative; height: min(72vh, 820px); margin-top: 10px; border-radius: 14px; overflow: hidden; background: #f6f6f4; border: 1px solid #ececea; }
 .viz-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.viz-wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); font-weight: 600; }
+.viz-frame iframe { opacity: 0; }
+.viz-frame.ready iframe { opacity: 1; }
+.viz-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.viz-frame.ready .viz-poster { display: none; }
+/* Tableau unreachable: picture on top, message under it */
+.viz-frame.fail { height: auto; }
+.viz-frame.fail .viz-poster { position: static; display: block; height: auto; }
+.viz-wait { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; text-align: center; }
+.viz-frame.fail .viz-wait { position: static; margin: 12px; }
 .viz-desc { margin: 0; color: var(--muted); }
 
 /* Featured project card */
@@ -439,6 +448,10 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
   animation: marquee 32s linear infinite;
 }
 @media (hover: hover) and (pointer: fine) { .tools:hover .tools-row { animation-play-state: paused; } }
+.tools.paused .tools-row { animation-play-state: paused; }
+.tools-toggle { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: #fff; }
+.tools-toggle i { width: 12px; height: 13px; border: solid var(--ink); border-width: 0 4px; }
+.label-row:has(+ .tools.paused) .tools-toggle i { width: 0; height: 0; margin-left: 3px; border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: var(--ink); }
 @keyframes marquee { to { transform: translateX(-100%); } }
 .tools li { display: grid; justify-items: center; align-content: start; gap: 6px; width: 78px; font-size: 12.5px; font-weight: 700; text-align: center; line-height: 1.2; }
 .ico {
@@ -525,7 +538,7 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
 @media (max-width: 699px) {
   dialog, dialog.wide { width: 100%; max-width: 100%; margin: auto 0 0; max-height: 90vh; max-height: 90dvh; border-radius: 22px 22px 0 0; padding-bottom: env(safe-area-inset-bottom); }
   dialog[open] { animation: sheet-up .32s var(--ease); }
-  .sheet-head { padding-top: 22px; }
+  .sheet-head { padding-top: 22px; touch-action: none; user-select: none; -webkit-user-select: none; }
   .sheet-head::before { content: ""; position: absolute; left: 50%; top: 7px; translate: -50% 0; width: 38px; height: 5px; border-radius: 3px; background: #d6d6d2; }
 }
 @keyframes sheet-up { from { transform: translateY(100%); } }
@@ -566,6 +579,15 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
   .script { font-size: 32px; }
   .strap { height: 76px; }
 }
+/* Very small phones: keep the ID card clear of the headline */
+@media (max-width: 359px) {
+  .hero { grid-template-columns: minmax(0,1fr) 104px; }
+  .idcard { width: 104px; }
+  .sel { font-size: 42px; }
+  .script { font-size: 27px; }
+  .id-name { font-size: 12.5px; }
+  .id-role { font-size: 8px; padding: 3px 5px; white-space: nowrap; }
+}
 
 /* Quick actions under the greeting. Phone/tablet: WhatsApp + CV only (LinkedIn/GitHub stay in Kontak) */
 .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; grid-column: 1 / -1; }
@@ -582,7 +604,7 @@ dialog::backdrop { background: rgba(20,20,20,.45); }
    Everything you can tap: 2px ink outline + hard offset shadow, lifts on hover.
    Things you only read (skill chips, tool tiles): same outline, no shadow.
    Radius: 20px cards, 12px buttons and tiles, round chips. */
-.pills a, .viz-more, .quick a, .cta { border: var(--line); border-radius: 12px; box-shadow: var(--pop); transition: var(--hover); }
+.pills a, .viz-more, .quick a, .cta, .tools-toggle { border: var(--line); border-radius: 12px; box-shadow: var(--pop); transition: var(--hover); }
 @media (hover: hover) and (pointer: fine) {
   .pills a:hover, .viz-more:hover, .quick a:hover, .cta:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-hi); }
   .viz:hover .viz-card, .feat:hover, .coffee:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
@@ -697,6 +719,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .folder, .paper, .cta, .coffee, .toast, .viz-card, .feat, .viz-more, .pills a, .quick a, .mail { transition: none; }
   .tools { flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; margin-inline: 0; }
   .tools-row { animation: none; flex-wrap: wrap; flex: 1 1 100%; padding: 0 16px; }
-  .tools-row[aria-hidden] { display: none; }
+  .tools-row[aria-hidden], .tools-toggle { display: none; }
   .js .reveal, .js .stagger > :not(.cursor) { opacity: 1; translate: none; transition: none; }
 }
