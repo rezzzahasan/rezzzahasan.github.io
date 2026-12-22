@@ -11,6 +11,10 @@
       vizAll: "Lihat semua",
       vizLink: "Buka di Tableau Public",
       vizLoad: "Memuat dashboard…",
+      vizSlow: "Masih memuat. Kalau lama, buka lewat tombol di bawah.",
+      vizFail: "Versi interaktif tidak bisa dimuat di sini. Ini gambarnya, atau buka lewat tombol di bawah.",
+      toolsPause: "Hentikan gerakan logo",
+      toolsPlay: "Jalankan gerakan logo",
       lExp: "# Pengalaman",
       lEdu: "# Pendidikan",
       expBefore: "Pengalaman sebelumnya",
@@ -66,6 +70,10 @@
       vizAll: "See all",
       vizLink: "Open on Tableau Public",
       vizLoad: "Loading dashboard…",
+      vizSlow: "Still loading. If it takes too long, use the button below.",
+      vizFail: "The interactive version can't load here. This is a picture of it, or use the button below.",
+      toolsPause: "Pause the moving logos",
+      toolsPlay: "Play the moving logos",
       lExp: "# Experience",
       lEdu: "# Education",
       expBefore: "Earlier experience",
@@ -308,6 +316,12 @@
   const mail = document.getElementById("mail");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Tools marquee: button stops and restarts the moving logos
+  const toolsBtn = document.getElementById("tools-toggle");
+  const tools = document.querySelector(".tools");
+  const labelTools = () => toolsBtn.setAttribute("aria-label", T[lang][tools.classList.contains("paused") ? "toolsPlay" : "toolsPause"]);
+  toolsBtn.addEventListener("click", () => { tools.classList.toggle("paused"); labelTools(); });
+
   const apply = () => {
     const t = T[lang];
     document.documentElement.lang = lang;
@@ -315,6 +329,7 @@
     if (mail) mail.title = t.mailTip;
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
     langBtn.dataset.on = lang;
+    labelTools();
     renderViz();
   };
 
@@ -325,7 +340,7 @@
       const p = vizParts(v.url);
       if (!p) return "";
       return `
-      <button class="viz" type="button" data-viz="${i}"${v.img ? ` aria-label="${esc(vt(v.title))}"` : ""}>
+      <button class="viz" type="button" data-viz="${i}"${v.img ? ` aria-label="${esc(t.vizOpen)}: ${esc(vt(v.title))}"` : ""}>
         <span class="viz-card${v.img ? " own" : ""}">
           ${v.img ? "" : `<span class="feat-top">${v.tag ? `<em class="feat-badge">${esc(vt(v.tag))}</em>` : "<span></span>"}<span class="viz-logo" aria-hidden="true"><img src="img/tools/tableau.svg" alt="" width="26" height="26" /></span></span>
           <b class="feat-title">${esc(vt(v.title))}</b>`}
@@ -521,9 +536,19 @@
             </li>`).join("")}</ol>` : ""}
           ${i.go ? `<button class="item-go" type="button" data-go="${esc(i.go)}">${esc(T[lang].caseOpen)} <span aria-hidden="true">→</span></button>` : ""}
         </article>`).join("");
-      if (!sheet.open) sheet.showModal();
-      sheet.scrollTop = 0;
+      showSheet();
   };
+  // An open sheet owns one history entry, so the phone's Back closes it instead of leaving the page
+  let entry = false;
+  const showSheet = () => {
+    if (!sheet.open) {
+      sheet.showModal();
+      history.pushState({ sheet: true }, "");
+      entry = true;
+    }
+    sheet.scrollTop = 0;
+  };
+  addEventListener("popstate", () => { if (entry) { entry = false; sheet.close(); } });
   document.querySelectorAll("[data-open]").forEach((btn) => btn.addEventListener("click", () => openSheet(btn.dataset.open)));
   body.addEventListener("click", (e) => { const go = e.target.closest("[data-go]"); if (go) openSheet(go.dataset.go); });
   // Tableau viz opens in the same sheet; the iframe loads only on tap
@@ -535,19 +560,61 @@
     const t = T[lang];
     title.textContent = vt(v.title);
     body.innerHTML = `
-      <div class="viz-frame"><p class="viz-wait">${esc(t.vizLoad)}</p>
-        <iframe src="${esc(p.embed)}" title="${esc(vt(v.title))}" loading="lazy" allowfullscreen></iframe></div>
+      <div class="viz-frame"><img class="viz-poster" src="${esc(v.img || p.thumb)}" alt="" />
+        <p class="viz-wait" role="status">${esc(t.vizLoad)}</p>
+        <iframe src="${esc(p.embed)}" title="${esc(vt(v.title))}" allowfullscreen></iframe></div>
       ${v[lang] ? `<p class="viz-desc">${esc(v[lang])}</p>` : ""}
       <a class="cta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t.vizLink)} <span aria-hidden="true">↗</span></a>`;
     sheet.classList.add("wide");
-    sheet.showModal();
+    showSheet();
+    // The picture stays until the live dashboard is in. A blocked iframe still fires "load",
+    // so a tiny request to the same host tells whether Tableau can be reached at all.
+    const box = body.querySelector(".viz-frame"), frame = box.querySelector("iframe"), wait = box.querySelector(".viz-wait");
+    const loaded = new Promise((ok) => frame.addEventListener("load", ok, { once: true }));
+    const slow = setTimeout(() => { wait.textContent = t.vizSlow; }, 10000);
+    fetch(p.thumb, { mode: "no-cors" }).then(() => loaded).then(() => {
+      box.classList.add("ready"); wait.remove();
+    }, () => { frame.remove(); box.classList.add("fail"); wait.textContent = t.vizFail; }).finally(() => clearTimeout(slow));
   });
   sheet.addEventListener("close", () => {
+    if (entry) { entry = false; history.back(); }
     if (sheet.classList.contains("wide")) { sheet.classList.remove("wide"); body.innerHTML = ""; }
   });
 
   document.getElementById("close").addEventListener("click", () => sheet.close());
   sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+
+  // Phone: drag the sheet header down to close, let go early and it springs back
+  const head = sheet.querySelector(".sheet-head");
+  const phone = matchMedia("(max-width: 699px)");
+  let pull = null;
+  const settle = (to, done) => {
+    if (calm) { sheet.style.transform = ""; if (done) done(); return; }
+    const from = getComputedStyle(sheet).transform;
+    sheet.style.transform = "";
+    const an = sheet.animate([{ transform: from }, { transform: to }], { duration: 200, easing: "ease-out" });
+    if (done) an.onfinish = done;
+  };
+  head.addEventListener("pointerdown", (e) => {
+    if (!phone.matches || e.button > 0 || e.target.closest("#close")) return;
+    pull = { y: e.clientY, t: performance.now(), d: 0 };
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener("pointermove", (e) => {
+    if (!pull) return;
+    pull.d = Math.max(0, e.clientY - pull.y);
+    sheet.style.transform = `translateY(${pull.d}px)`;
+  });
+  const letGo = (e) => {
+    if (!pull) return;
+    const { d, t } = pull;
+    pull = null;
+    const flick = d > 30 && d / (performance.now() - t) > 0.6;
+    if (e.type === "pointerup" && (d > 110 || flick)) settle("translateY(100%)", () => sheet.close());
+    else if (d) settle("none");
+  };
+  head.addEventListener("pointerup", letGo);
+  head.addEventListener("pointercancel", letGo);
 }
 
 /* ---------- Lanyard physics ----------
