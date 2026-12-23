@@ -325,7 +325,7 @@ dialog.wide { width: min(1100px, 100% - 24px); max-height: 92vh; }
 .dark .badge span { width: 7px; height: 7px; border-radius: 50%; background: #e23a1f; }
 .dark h2 { margin: 12px 0 6px; font-size: clamp(26px, 7vw, 32px); line-height: 1.05; letter-spacing: -0.02em; }
 .co { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-/* Education: degree on top, earlier schools as a compact list (same card style as Telkom) */
+/* Education card (same style as Telkom); .edu-sub/.edu-list are also used by "Pengalaman sebelumnya" */
 .edu {
   background: #fff; border: var(--line); border-radius: 20px; padding: 18px;
   box-shadow: var(--pop-hi);
