@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261223b" />
+  <link rel="stylesheet" href="style.css?v=20261226a" />
 </head>
 <body>
   <main>
@@ -126,8 +126,14 @@
     </section>
 
     <!-- Tableau Public gallery (filled from VIZ list in script.js) -->
-    <div class="label-row"><p class="label" role="heading" aria-level="2" data-i18n="lViz"># Dashboard Tableau</p><span class="viz-tools"><span class="hint" data-i18n="vizHint">geser →</span><a class="viz-more" id="viz-more" href="https://public.tableau.com/app/profile/muhamad.reza.hasan/vizzes" target="_blank" rel="noopener">Lihat semua <span aria-hidden="true">↗</span></a></span></div>
-    <section class="vizzes reveal" aria-label="Dashboard Tableau Public">
+    <div class="label-row" id="tableau">
+      <h2 class="label" id="tableau-title" data-i18n="lViz"># Dashboard Tableau</h2>
+      <span class="viz-tools">
+        <span class="hint" data-i18n="vizHint">geser →</span>
+        <a class="viz-more" id="viz-more" href="https://public.tableau.com/app/profile/muhamad.reza.hasan/vizzes" target="_blank" rel="noopener">Lihat semua <span aria-hidden="true">↗</span></a>
+      </span>
+    </div>
+    <section class="vizzes reveal" aria-labelledby="tableau-title">
       <div class="viz-track" id="viz-track"></div>
     </section>
 
@@ -190,6 +196,7 @@
   </dialog>
   <p id="toast" class="toast" role="status"></p>
 
-  <script src="script.js?v=20261223b"></script>
+  <script src="retail.js?v=20261226a"></script>
+  <script src="script.js?v=20261226a"></script>
 </body>
 </html>

@@ -7,12 +7,13 @@
       lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Hello world! Saya Reza, lulusan Sistem Informasi UNHAS<img class=\"uni-logo\" src=\"img/unhas.webp\" alt=\"\" width=\"201\" height=\"240\" />, sekarang magang di Telkom Indonesia.</b>",
       lViz: "# Dashboard Tableau",
       vizHint: "geser →",
-      vizOpen: "Coba interaktif",
+      vizOpen: "Buka Tableau",
+      vizDetails: "Lihat rincian",
       vizAll: "Lihat semua",
       vizLink: "Buka di Tableau Public",
       vizLoad: "Memuat dashboard…",
-      vizSlow: "Masih memuat. Kalau lama, buka lewat tombol di bawah.",
-      vizFail: "Versi interaktif tidak bisa dimuat di sini. Ini gambarnya, atau buka lewat tombol di bawah.",
+      vizSlow: "Masih memuat. Anda juga bisa membuka Tableau Public langsung.",
+      vizFail: "Tableau belum bisa dimuat. Pratinjau tetap tersedia di sini.",
       toolsPause: "Hentikan gerakan logo",
       toolsPlay: "Jalankan gerakan logo",
       lExp: "# Pengalaman",
@@ -64,12 +65,13 @@
       lead: "<span class=\"type\">Data Analyst &amp; Web Developer.</span><br /><b>Hello world! I'm Reza, an Information Systems graduate from Hasanuddin University<img class=\"uni-logo\" src=\"img/unhas.webp\" alt=\"\" width=\"201\" height=\"240\" />, now interning at Telkom Indonesia.</b>",
       lViz: "# Tableau Dashboards",
       vizHint: "swipe →",
-      vizOpen: "Try it live",
+      vizOpen: "Open Tableau",
+      vizDetails: "View details",
       vizAll: "See all",
       vizLink: "Open on Tableau Public",
       vizLoad: "Loading dashboard…",
-      vizSlow: "Still loading. If it takes too long, use the button below.",
-      vizFail: "The interactive version can't load here. This is a picture of it, or use the button below.",
+      vizSlow: "Still loading. You can also open Tableau Public directly.",
+      vizFail: "Tableau couldn't load. You can still view the preview here.",
       toolsPause: "Pause the moving logos",
       toolsPlay: "Play the moving logos",
       lExp: "# Experience",
@@ -269,16 +271,15 @@
 
   // ---------- Tableau Public vizzes ----------
   // To add a viz: copy its link from Tableau Public and add one entry.
-  // The first entry gets a selected-frame outline.
   const PROFILE = "https://public.tableau.com/app/profile/muhamad.reza.hasan";
   const TABLEAU_PROFILE = `${PROFILE}/vizzes`;
   const VIZ = [
     { url: "https://public.tableau.com/views/TB_H071211010_MuhamadRezaHasan/Dashboard1",
       img: "img/tableau/dashboard-penjualan-ritel.webp?v=1", // own screenshot; leave out to use Tableau's thumbnail
       title: { id: "Dashboard Penjualan Ritel", en: "Retail Sales Dashboard" },
-      tag: { id: "Tugas Besar Visualisasi Informasi", en: "Information Visualization project" },
-      id: "Menjawab 4 pertanyaan bisnis: perbandingan penjualan distributor Chicago, Los Angeles, dan New Orleans, tren penjualan bulanan 2023, performa penjualan per negara, dan produk terlaris 3 bulan terakhir.",
-      en: "Answers 4 business questions: how the Chicago, Los Angeles and New Orleans distributors compare, the monthly sales trend in 2023, sales by country, and the best-selling products of the last 3 months." },
+      retail: true,
+      id: "Proyek Visualisasi Informasi · Universitas Hasanuddin",
+      en: "Information Visualization project · Hasanuddin University" },
     // { url: "https://public.tableau.com/app/profile/muhamad.reza.hasan/viz/WorkbookName/SheetName",
     //   title: "Judul viz",
     //   id: "Satu kalimat isi viz.", en: "One sentence about the viz." },
@@ -335,6 +336,17 @@
     vizTrack.innerHTML = VIZ.map((v, i) => {
       const p = vizParts(v.url);
       if (!p) return "";
+      if (v.retail && customElements.get("retail-summary")) return `
+      <article class="viz viz-card" aria-label="${esc(vt(v.title))}">
+        <retail-summary></retail-summary>
+        <div class="viz-actions">
+          <button type="button" data-viz="${i}" data-details aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg>
+            ${esc(t.vizDetails)}
+          </button>
+          <button type="button" data-viz="${i}" aria-haspopup="dialog">${esc(t.vizOpen)} <span aria-hidden="true">→</span></button>
+        </div>
+      </article>`;
       return `
       <button class="viz" type="button" data-viz="${i}"${v.img ? ` aria-label="${esc(t.vizOpen)}: ${esc(vt(v.title))}"` : ""}>
         <span class="viz-card${v.img ? " own" : ""}">
@@ -547,7 +559,7 @@
   addEventListener("popstate", () => { if (entry) { entry = false; sheet.close(); } });
   document.querySelectorAll("[data-open]").forEach((btn) => btn.addEventListener("click", () => openSheet(btn.dataset.open)));
   body.addEventListener("click", (e) => { const go = e.target.closest("[data-go]"); if (go) openSheet(go.dataset.go); });
-  // Tableau viz opens in the same sheet; the iframe loads only on tap
+  // Keep the local breakdown usable without a connection to Tableau.
   vizTrack.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-viz]");
     if (!btn) return;
@@ -555,30 +567,45 @@
     const p = vizParts(v.url);
     const t = T[lang];
     title.textContent = vt(v.title);
+    const details = btn.hasAttribute("data-details");
     body.innerHTML = `
-      <div class="viz-frame"><img class="viz-poster" src="${esc(v.img || p.thumb)}" alt="" />
-        <p class="viz-wait" role="status">${esc(t.vizLoad)}</p>
-        <iframe src="${esc(p.embed)}" title="${esc(vt(v.title))}" allowfullscreen></iframe></div>
-      ${v[lang] ? `<p class="viz-desc">${esc(v[lang])}</p>` : ""}
-      <a class="cta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t.vizLink)} <span aria-hidden="true">↗</span></a>`;
+      <div class="viz-meta">
+        ${v[lang] ? `<p class="viz-desc">${esc(v[lang])}</p>` : ""}
+        <a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t.vizLink)} <span aria-hidden="true">↗</span></a>
+      </div>
+      ${details ? "<retail-details></retail-details>" : `
+        <div class="viz-frame">
+          <img class="viz-poster" src="${esc(v.img || p.thumb)}" alt="${esc(vt(v.title))}" />
+          <p class="viz-wait" role="status">${esc(t.vizLoad)}</p>
+          <iframe src="${esc(p.embed)}" title="${esc(vt(v.title))}" inert allowfullscreen></iframe>
+        </div>`}`;
     sheet.classList.add("wide");
     showSheet();
+    if (details) return;
     // The picture stays until Tableau says the dashboard is drawn. The iframe "load" event comes
     // seconds too early, and also fires when Tableau is blocked, so it is not used here.
     const box = body.querySelector(".viz-frame"), frame = box.querySelector("iframe"), wait = box.querySelector(".viz-wait");
     const stop = new AbortController();
     const finish = () => { stop.abort(); clearTimeout(slow); clearTimeout(giveUp); };
-    const ready = () => { finish(); box.classList.add("ready"); wait.remove(); };
+    const ready = () => { finish(); frame.inert = false; box.classList.add("ready"); wait.remove(); };
+    const fail = () => {
+      if (stop.signal.aborted) return;
+      finish();
+      frame.remove();
+      box.classList.add("fail");
+      wait.textContent = t.vizFail;
+      if (v.retail && customElements.get("retail-details")) {
+        box.replaceChildren(wait, document.createElement("retail-details"));
+      }
+    };
     const slow = setTimeout(() => { wait.textContent = t.vizSlow; }, 10000);
-    const giveUp = setTimeout(ready, 25000); // no signal at all: show Tableau's own screen
+    const giveUp = setTimeout(fail, 45000);
     addEventListener("message", (e) => {
       if (e.source === frame.contentWindow && String(e.data).startsWith("tableau.completed")) ready();
     }, { signal: stop.signal });
     sheet.addEventListener("close", finish, { once: true, signal: stop.signal });
     // tiny request to the same host: fails at once when Tableau can't be reached
-    fetch(p.thumb, { mode: "no-cors" }).catch(() => {
-      finish(); frame.remove(); box.classList.add("fail"); wait.textContent = t.vizFail;
-    });
+    fetch(p.thumb, { mode: "no-cors", signal: stop.signal }).catch(fail);
   });
   sheet.addEventListener("close", () => {
     if (entry) { entry = false; history.back(); }
